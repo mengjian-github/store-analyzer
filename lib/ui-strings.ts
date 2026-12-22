@@ -11,6 +11,10 @@ export type UiStrings = {
   footerIndependent: string;
   /** The URL tool */
   urlLabel: string;
+  modeUrl: string;
+  modePaste: string;
+  modeFile: string;
+  fileLabel: string;
   urlPlaceholder: string;
   urlHint: string;
   urlError: string;
@@ -79,6 +83,10 @@ const en: UiStrings = {
   footerIndependent: "Independent storefront analytics. Not affiliated with Shopify Inc.",
 
   urlLabel: "Store URL",
+  modeUrl: "Store address",
+  modePaste: "Paste HTML",
+  modeFile: "Saved page file",
+  fileLabel: "Saved page",
   urlPlaceholder: "https://allbirds.com",
   urlHint: "A public storefront address. We read its public pages only — no sign-in, nothing behind a login.",
   urlError: "Enter a public store address, for example https://allbirds.com.",
@@ -146,6 +154,10 @@ const en: UiStrings = {
 const zh: UiStrings = {
   ...en,
   urlPlaceholder: "https://allbirds.com",
+  modeUrl: "店铺地址",
+  modePaste: "粘贴 HTML",
+  modeFile: "保存的页面文件",
+  fileLabel: "保存的页面",
   urlHint: "填写公开的店铺地址。我们只读取它的公开页面——无需登录，不触及登录后的内容。",
   urlError: "请输入公开的店铺地址，例如 https://allbirds.com。",
   runLabel: "分析店铺",
