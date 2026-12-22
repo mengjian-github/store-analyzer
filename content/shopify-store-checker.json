@@ -1,0 +1,233 @@
+{
+  "title": "Free Shopify Store Checker — Store Analyzer",
+  "description": "Run a free Shopify store checker over any public storefront: platform, theme, app evidence, prices and currency, each finding labeled observed, likely or unknown.",
+  "h1": "Free Shopify Store Checker",
+  "heroText": "Paste a store's public URL and get an evidence report of what its markup actually shows: the platform, the theme name and version signals, app evidence, product prices and currency. Every finding is labeled observed, likely or unknown, with the snippet that supports it. Nothing is claimed about sales, traffic or a store's private catalog. Want one signal at a time? The [theme detector](/shopify-theme-detector/) and [app detector](/shopify-app-detector/) each focus on one.",
+  "ctas": [
+    {
+      "label": "Check a store now",
+      "href": "#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Run the store checker",
+      "body": "The checker reads only what the store publishes to any visitor: the HTML of public pages, no accounts and nothing behind a login. You give it one thing — the store's address — and it returns the report below the tool. The [built-in sample on the home page](/) shows a full report before you point it at a real store.",
+      "items": [
+        {
+          "title": "Platform",
+          "body": "Whether the storefront markup identifies Shopify, stated as observed when the evidence is in the page itself."
+        },
+        {
+          "title": "Theme",
+          "body": "The theme name and version signals the markup shows. A custom or unlisted theme is reported as unknown, not guessed."
+        },
+        {
+          "title": "Apps",
+          "body": "App evidence from script tags, meta tags and linked app assets, so you can see which integrations a store runs in public."
+        },
+        {
+          "title": "Prices and currency",
+          "body": "Product prices and the currency, read from the structured data product pages publish, with how many product links supported the read."
+        },
+        {
+          "title": "Sample coverage",
+          "body": "How many public pages the report could actually check, so a thin sample is never presented as a full picture."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the report is built",
+      "body": "Each row of the report carries its own label and its own evidence, so you can tell what the markup proves from what the checker infers. The three labels mean different things, and the difference matters when you quote a finding to a client or a team.",
+      "steps": [
+        {
+          "title": "Observed",
+          "body": "The value came straight from the page: a theme marker in the markup, a price in structured data, a script tag naming an app. The report shows the snippet, so you can check it yourself."
+        },
+        {
+          "title": "Likely",
+          "body": "The page does not state the value, but public markers point to it strongly — for example app assets that a known integration serves. It is still a judgment, and the report says which snippet led to it."
+        },
+        {
+          "title": "Unknown",
+          "body": "No public evidence exists: a custom theme, a removed app, prices behind a region switch. The report leaves it unknown rather than filling the gap with a guess."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "What the report covers",
+      "body": "The checklist below is the whole of what one run covers. Each row is labeled on its own and sourced to the markup that produced it, and the finished report can be exported as JSON or CSV for your own notes.",
+      "table": {
+        "caption": "The store checker's observable checklist",
+        "columns": [
+          "Check",
+          "What it reads",
+          "Label it can earn"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Platform",
+              "Storefront markers that identify Shopify",
+              "observed / unknown"
+            ],
+            "status": "working",
+            "recordKey": "check-platform"
+          },
+          {
+            "cells": [
+              "Theme name",
+              "Theme signals in public markup",
+              "observed / likely / unknown"
+            ],
+            "status": "working",
+            "recordKey": "check-theme-name"
+          },
+          {
+            "cells": [
+              "Theme version",
+              "Version hints the theme leaves in the page",
+              "observed / unknown"
+            ],
+            "status": "working",
+            "recordKey": "check-theme-version"
+          },
+          {
+            "cells": [
+              "Apps",
+              "Script tags, meta tags and linked app assets",
+              "observed / likely"
+            ],
+            "status": "working",
+            "recordKey": "check-app-evidence"
+          },
+          {
+            "cells": [
+              "Prices and currency",
+              "Structured product data on public pages",
+              "observed / unknown"
+            ],
+            "status": "working",
+            "recordKey": "check-prices-currency"
+          },
+          {
+            "cells": [
+              "Coverage",
+              "How many public pages the sample reached",
+              "observed"
+            ],
+            "status": "working",
+            "recordKey": "check-coverage"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it show sales, traffic or revenue figures?",
+      "answer": "No. Those numbers live in a store's private data, and no public page publishes them. This report sticks to what the markup shows and never claims private sales, actual traffic or a full catalog. If a figure depends on a guess, it does not appear here."
+    },
+    {
+      "question": "Do I need an account or a paid plan to run a check?",
+      "answer": "No. The full report, the local comparison of two results and the JSON and CSV export are free and anonymous, with no sign-in. Paid plans on the [pricing page](/pricing/) add saved report history, change diffs over time and store comparison across shops — useful once checking becomes part of your weekly work."
+    },
+    {
+      "question": "Why does a theme sometimes come back unknown?",
+      "answer": "Because the page itself gives nothing to read. Many stores run a custom theme or one that leaves no name in the markup, and no public evidence means no claim. The checker reports unknown instead of guessing, which is why its theme answers differ from a bare list of popular themes."
+    },
+    {
+      "question": "Is it safe to check a store I do not own?",
+      "answer": "Yes for anything a visitor can see. The checker requests public pages over HTTPS the same way a browser does, respects blocks and access restrictions, and never probes hidden endpoints or private areas. It reads markup; it does not execute scripts or interact with the store."
+    },
+    {
+      "question": "How is this different from the theme and app detector pages?",
+      "answer": "Those are single-signal tools: the theme detector reports only the theme, the app detector only the app evidence, and each is faster when that is all you need. This page runs the full checklist — platform, theme, apps, prices, currency and coverage — in one report."
+    },
+    {
+      "question": "Where does the app evidence come from?",
+      "answer": "From the store's own public pages: script tags, meta tags and links to app assets that the storefront serves. The same scripts are listed in Shopify's [App Store](https://apps.shopify.com/), which is what the integration makers publish. An app that runs only server-side, with no public traces, will not appear."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Store Analyzer",
+        "url": "https://store-analyzer.com/shopify-store-checker/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "description": "Free Shopify store checker: reads a public storefront's markup and reports platform, theme, app evidence, prices and currency, each finding labeled observed, likely or unknown.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Store Analyzer",
+          "url": "https://store-analyzer.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does it show sales, traffic or revenue figures?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Those numbers live in a store's private data, and no public page publishes them. This report sticks to what the markup shows and never claims private sales, actual traffic or a full catalog."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account or a paid plan to run a check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The full report, the local comparison of two results and the JSON and CSV export are free and anonymous, with no sign-in. Paid plans add saved report history, change diffs over time and multi-store comparison."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does a theme sometimes come back unknown?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the page itself gives nothing to read. A custom theme or one that leaves no name in the markup yields no public evidence, and the checker reports unknown instead of guessing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to check a store I do not own?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes for anything a visitor can see. The checker requests public pages over HTTPS the way a browser does, respects blocks, and never probes hidden endpoints or private areas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is this different from the theme and app detector pages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Those report one signal each — the theme, or the app evidence. This page runs the full checklist of platform, theme, apps, prices, currency and coverage in one report."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does the app evidence come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "From the store's own public pages: script tags, meta tags and links to app assets that the storefront serves."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

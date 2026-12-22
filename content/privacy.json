@@ -1,0 +1,39 @@
+{
+  "title": "Privacy Policy — Store Analyzer",
+  "description": "What Store Analyzer collects when you run a report, what it keeps, and what it never collects. Written in plain language.",
+  "h1": "Privacy Policy",
+  "heroText": "Store Analyzer is built to need as little of your data as possible. The [full store checker](/shopify-store-checker/) adds platform, prices, currency and coverage to the same report, and the [pricing page](/pricing/) explains what the paid plan adds. This privacy policy states what a report run collects, what the paid plan stores, and what the site never collects. Last updated: December 2026.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-runs-collect",
+      "title": "What a report run collects",
+      "body": "A free run needs only the public store URL you enter, or the HTML you paste. The page is fetched once over public HTTPS, parsed for its evidence report and not kept as a saved history. The site never executes scripts from analyzed pages and never reads anything behind a store's login."
+    },
+    {
+      "id": "what-is-stored",
+      "title": "What is stored",
+      "body": "If you create an account for the paid plan, the site keeps your email address, your plan status and the reports you save, so you can diff changes over time and compare stores. Free use creates no account and saves no report history. Payments are processed by Stripe; Store Analyzer never sees or stores your card details."
+    },
+    {
+      "id": "logs-and-rights",
+      "title": "Logs and your choices",
+      "body": "Standard server logs (request time, URL, status) are kept for security and abuse prevention. You can ask for deletion of your account and saved reports at any time through the contact form; include the email on the account so the request can be acted on. There is no advertising or cross-site tracking on this site."
+    },
+    {
+      "id": "contact-link",
+      "title": "Questions",
+      "body": "The [contact page](/contact/) carries a message form the site keeps for its owner. Write through it with what you ran and what you want deleted or corrected; the [terms](/terms/) cover acceptable use and the service's limits."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Store Analyzer",
+      "url": "https://store-analyzer.com/"
+    }
+  }
+}

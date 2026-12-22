@@ -1,0 +1,176 @@
+{
+  "title": "Store Analyzer — Free Shopify Store Evidence Report",
+  "description": "Run a free Shopify store analyzer on any public store URL: theme, apps, prices and currency, each finding labeled observed, likely or unknown with its evidence snippet.",
+  "h1": "Shopify Store Analyzer",
+  "heroText": "Paste a public store URL below and get an evidence report of its public markup: platform, theme, apps, prices and currency — every finding labeled observed, likely or unknown, with the snippet that supports it. Free to run, no sign-up.",
+  "ctas": [
+    {
+      "label": "Analyze a store now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Detect just a theme",
+      "href": "/shopify-theme-detector/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "What the tool reads and returns",
+      "body": "The analyzer reads only the public HTTPS markup of the store you point it at — no scripts are run, no pages behind a login are requested. The analysis runs in your browser, so the report is yours to keep.",
+      "items": [
+        {
+          "title": "Three ways to start",
+          "body": "Enter a public store URL, paste the page's HTML, or run the built-in sample store. Every path produces the same labeled evidence report."
+        },
+        {
+          "title": "What each finding carries",
+          "body": "Platform, visible theme name and version signals, public app evidence, prices with their currency, product links and sample coverage. Each row is observed, likely or unknown, with the source snippet beside it."
+        },
+        {
+          "title": "Take the report with you",
+          "body": "Export the finished report as JSON or CSV, or keep it open beside you while you review the store."
+        }
+      ],
+      "table": {
+        "caption": "What a report row looks like",
+        "columns": [
+          "Checklist area",
+          "What the report states",
+          "Label it can carry"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Platform",
+              "Whether the storefront markup identifies Shopify",
+              "Observed"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Theme",
+              "The visible theme name and any version signals",
+              "Observed, likely or unknown"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Apps",
+              "Public app evidence in script and meta tags",
+              "Observed, likely or unknown"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Prices and currency",
+              "Prices and currency from structured product data",
+              "Observed"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Sample coverage",
+              "Which pages the analysis could actually read",
+              "Observed or unknown"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "examples",
+      "title": "Reading a report",
+      "body": "A row is only as strong as its evidence. Here is how the three labels differ when you act on the report.",
+      "steps": [
+        {
+          "title": "Observed",
+          "body": "The markup itself shows it: the theme name in a meta tag, a price in the product's structured data, an app's script source. You can quote it to a client as-is."
+        },
+        {
+          "title": "Likely",
+          "body": "The evidence points one way but is not conclusive — a theme slug that matches a known theme, an app asset whose name is suggestive. Check the snippet before you rely on it. The [theme detector](/shopify-theme-detector/) and [app detector](/shopify-app-detector/) pages dig into just that one row."
+        },
+        {
+          "title": "Unknown",
+          "body": "A custom theme with no visible name, or a store that blocks the request. The report says unknown rather than guessing — that is the point."
+        },
+        {
+          "title": "A worked moment",
+          "body": "Before a redesign proposal, a designer runs the sample store, sees the theme row marked likely, exports the report as CSV and attaches the snippet in the client deck. Nothing estimated, nothing invented. For a full pass across the checklist, run the same URL through the [store checker](/shopify-store-checker/)."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What it will not tell you",
+      "body": "The report stays inside what the public markup can prove. That boundary is deliberate: it is what makes the findings quotable.",
+      "items": [
+        {
+          "title": "No traffic or revenue",
+          "body": "Sales figures and visitor counts are not in public markup, so the report never estimates them. A tool that shows such numbers is guessing."
+        },
+        {
+          "title": "Not a full catalog",
+          "body": "The analysis reads the pages it can reach from the URL you give it. It does not crawl a store's entire catalog or its hidden endpoints."
+        },
+        {
+          "title": "Custom themes read as unknown",
+          "body": "When a store runs a private theme with no public name, the theme row says unknown. That is the honest result, not a failure."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the report really free?",
+      "answer": "Yes. The core analysis, the local comparison and the JSON or CSV export are free, with no sign-up required to run a report. A paid plan only adds saved report history, change diffing and multi-store comparison — see [Pricing](/pricing/)."
+    },
+    {
+      "question": "What do observed, likely and unknown mean?",
+      "answer": "Observed means the markup itself shows the fact, with the snippet to prove it. Likely means the evidence points that way but is not conclusive. Unknown means the markup shows nothing usable — for example a custom theme with no public name."
+    },
+    {
+      "question": "Can it estimate a store's sales or traffic?",
+      "answer": "No. Those numbers are not in a store's public markup, so any tool quoting them is estimating. This tool states what the markup proves and marks the rest unknown."
+    },
+    {
+      "question": "Does it work on stores that are not on Shopify?",
+      "answer": "The report's first row identifies the platform. On a non-Shopify storefront that row says so, and the theme and app rows read whatever the markup shows."
+    },
+    {
+      "question": "Do you need my store's admin access or login?",
+      "answer": "No. The tool fetches only public HTTPS pages, exactly what a visitor's browser sees. It never asks for credentials and never requests pages behind a login."
+    },
+    {
+      "question": "Where does my data go?",
+      "answer": "The analysis runs in your browser. Only the public page you ask the tool to read is fetched; your pasted HTML and the finished report stay on your device unless you export them. Details are in the [privacy policy](/privacy/)."
+    },
+    {
+      "question": "Who runs Store Analyzer?",
+      "answer": "It is an independent site run by its owner, with no affiliation to Shopify or any theme or app maker it reports on. If a report row looks wrong, you can [write to us](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Store Analyzer",
+    "url": "https://store-analyzer.com/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free Shopify store analyzer that reads a store's public markup and returns an evidence report: platform, theme, apps, prices and currency, each finding labeled observed, likely or unknown with its source snippet."
+  }
+}

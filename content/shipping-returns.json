@@ -1,0 +1,117 @@
+{
+  "title": "Shipping and Returns — Store Analyzer",
+  "description": "Free Store Analyzer reports render in your browser and nothing ships. How delivery works, how cancellation works, and where refunds are handled.",
+  "h1": "Shipping and Returns",
+  "heroText": "Store Analyzer is a web tool, so nothing you order here is packed, mailed or couriered. This page explains what you receive instead, what happens when you cancel a paid plan, and where refunds are handled.",
+  "ctas": [
+    {
+      "label": "Run a free report",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "delivery",
+      "title": "What you receive",
+      "body": "Every report is delivered on the spot: you enter a public store URL, paste its HTML or run the built-in sample, and the evidence report renders in your browser within seconds. There is no package, no download link that expires and no shipment to track.",
+      "items": [
+        {
+          "title": "Reports appear on screen",
+          "body": "The full report — platform, theme, apps, prices, currency and each finding's source snippet — renders right on the page you ran it from."
+        },
+        {
+          "title": "Exports you keep",
+          "body": "Free reports can be exported as JSON or CSV, so the result is yours to archive in whatever system your work already lives in."
+        },
+        {
+          "title": "No account for the core",
+          "body": "The free report, the local comparison and the exports work anonymously. Nothing physical or digital is reserved for paid buyers at checkout."
+        }
+      ]
+    },
+    {
+      "id": "cancellation",
+      "title": "Cancelling a paid plan",
+      "body": "Paid plans are month-to-month or yearly subscriptions, not shipped goods, so there is nothing to send back. You can cancel at any time from your account, and your plan stays active until the end of the period you already paid for. Details on the [refund policy page](/refund/). What each plan costs and includes is listed on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "Refunds follow the published refund policy rather than a per-case promise. Because delivery is instant and the free tier lets you test the full core tool before paying, start there: run a free report first, and only subscribe once you know the reports fit your work. The [refund page](/refund/) and the [terms of service](/terms/) state exactly what is covered and how to request it."
+    },
+    {
+      "id": "analyzed-stores",
+      "title": "What about the stores you analyze?",
+      "body": "This page is about our own delivery. If you came here wondering whether a report covers a store's shipping and returns promises, the honest answer is no, not directly. Store Analyzer reads public markup only: it reports the platform it observes, theme and app evidence, and the product prices and currency the store's structured data exposes, each labeled observed, likely or unknown. A store's delivery estimates and return windows usually live outside what its public markup shows, so those findings stay unknown rather than guessed. To verify a specific store's shipping and returns terms, read the policy page the store itself publishes; our reports tell you which pages exist, not what they promise."
+    },
+    {
+      "id": "where-things-live",
+      "title": "Where each answer lives",
+      "body": "Each question on this site is answered in one place. This page owns delivery and cancellation of our own service; the other pages own the rest, and if none of them fits, write to us through the [contact page](/contact/).",
+      "table": {
+        "caption": "Site questions and where they are answered",
+        "columns": [
+          "Question",
+          "Answered on"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What the tool reports and how to run it",
+              "Home page"
+            ]
+          },
+          {
+            "cells": [
+              "Plan prices and limits",
+              "Pricing page"
+            ]
+          },
+          {
+            "cells": [
+              "Refund requests",
+              "Refund policy"
+            ]
+          },
+          {
+            "cells": [
+              "A result that looks wrong or a missing feature",
+              "Contact page"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will anything arrive by mail?",
+      "answer": "No. Store Analyzer sells nothing physical. A report renders in your browser the moment you run it, and paid plans add saved history and comparison in the same interface. There is no shipment, tracking number or delivery address to enter."
+    },
+    {
+      "question": "Can I cancel whenever I want?",
+      "answer": "Yes. Paid plans renew monthly or yearly and you can cancel at any time from your account. Cancellation stops the next renewal; the period you already paid for stays active to its end."
+    },
+    {
+      "question": "Do you handle returns of physical goods?",
+      "answer": "There are no physical goods to return. If a paid subscription did not fit, the refund policy page explains when a refund applies and how to request one; the terms of service govern the subscription itself."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Shipping and Returns",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Store Analyzer",
+      "url": "https://store-analyzer.com/"
+    }
+  }
+}

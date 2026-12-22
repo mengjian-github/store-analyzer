@@ -1,0 +1,44 @@
+{
+  "title": "Terms of Service — Store Analyzer",
+  "description": "The rules for using Store Analyzer: what the service does, what it does not promise, acceptable use, and how paid plans are billed and cancelled.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover the Store Analyzer service at store-analyzer.com. By using the site you accept them. Last updated: December 2026.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service does",
+      "body": "Store Analyzer reads the public markup of the Shopify storefront URLs you submit and returns an evidence report: findings labeled observed, likely or unknown, each with the snippet that supports it. It reports only what public markup shows. It does not provide sales figures, traffic estimates or a store's full catalog, and its reports are informational, not a guarantee about any store."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Submit only storefronts you may analyze, keep to the tool's rate limits, and do not use the site to attack, overload or bypass the access controls of any store or service. Automated scraping of this site's own pages and reports is not permitted without written permission."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans and billing",
+      "body": "Paid plans add saved report history, change diffs and multi-store comparison; monthly and yearly billing as shown on the pricing page, which carries the current prices and plan limits. Plans renew automatically until cancelled, cancelling stops the next charge and keeps access to the end of the paid period, and refunds follow the policy stated at checkout."
+    },
+    {
+      "id": "liability",
+      "title": "Disclaimers and liability",
+      "body": "The service is provided as is, without warranty. Findings describe public markup at the time of the run and can be out of date the moment a store changes. Store Analyzer is an independent site run by its owner, with no affiliation to Shopify or any theme or app maker it reports on. To the extent the law allows, liability is limited to the amount you paid in the current billing period."
+    },
+    {
+      "id": "contact-terms",
+      "title": "Contact",
+      "body": "Questions about these terms go through the form on the [contact page](/contact/). The [privacy policy](/privacy/) explains what data runs and accounts involve, and the [pricing page](/pricing/) carries the current plans and prices."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Store Analyzer",
+      "url": "https://store-analyzer.com/"
+    }
+  }
+}
