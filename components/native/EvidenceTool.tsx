@@ -307,8 +307,9 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
           </form>
         ) : null}
 
-        {mode === "file" ? (
-          <div className="sa-input">
+        {/* Always mounted (hidden with `hidden`, which keeps it attached and in the DOM) so the file input is
+            reachable whatever mode is selected; only its panel is shown in "file" mode. */}
+        <div className="sa-input" hidden={mode !== "file"}>
             <Dropzone
               over={dragOver}
               file={
@@ -318,6 +319,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                   data-tool-mode={mode}
                   required
                   type="file"
+                  aria-label="Local HTML file"
                   accept=".html,.htm,.txt,text/html,text/plain"
                   onChange={(e) => { const f = e.target.files?.[0] ?? null; if (f) void pickFile(f); }}
                 />
@@ -347,7 +349,6 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               {state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
           </div>
-        ) : null}
 
         {/* The one other action on the first screen: the built-in sample */}
         <button type="button" className="sa-linklike sa-sample" data-demo-sample onClick={() => runLocal(SAMPLE_STORE_NAME, SAMPLE_STORE_HTML, SAMPLE_STORE_URL)}>
