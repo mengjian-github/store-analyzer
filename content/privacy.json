@@ -8,27 +8,97 @@
     {
       "id": "what-runs-collect",
       "title": "What a report run collects",
-      "body": "A free run needs only the public store URL you enter, or the HTML you paste. The page is fetched once over public HTTPS, parsed for its evidence report and not kept as a saved history. The site never executes scripts from analyzed pages and never reads anything behind a store's login."
+      "body": "A free run needs only the public store URL you enter, or the HTML you paste. The page is fetched once over public HTTPS, parsed for its evidence report and not kept as a saved history. The site never executes scripts from analyzed pages and never reads anything behind a store's login.\n\nThe fetch happens in your request: the Worker requests the URL, hands the HTML to the analyzer and returns the report. Nothing about the store you checked is written to a queue or a profile. If the fetch fails — a timeout, a block page, a redirect loop — the failure is logged as a status code and a timestamp, and the HTML is dropped.",
+      "items": [
+        {
+          "title": "The address you give",
+          "body": "The store URL or pasted HTML. It is used for that one report and not saved as history on the free plan."
+        },
+        {
+          "title": "What the analyzer reads",
+          "body": "Markup, asset references, theme identifiers and script signatures visible in the public page source."
+        },
+        {
+          "title": "What it never touches",
+          "body": "Anything behind a store's login, any payment detail, and any script execution — the page is parsed as text, never run."
+        }
+      ]
     },
     {
       "id": "what-is-stored",
       "title": "What is stored",
-      "body": "If you create an account for the paid plan, the site keeps your email address, your plan status and the reports you save, so you can diff changes over time and compare stores. Free use creates no account and saves no report history. Payments are processed by Stripe; Store Analyzer never sees or stores your card details."
+      "body": "If you create an account for the paid plan, the site keeps your email address, your plan status and the reports you save, so you can diff changes over time and compare stores. Free use creates no account and saves no report history. Payments are processed by Stripe; Store Analyzer never sees or stores your card details.\n\nSaved reports live in the site's own database, keyed to your account, and are what the plan's limits count against. Deleting the account deletes the saved reports with it. Plan status is kept because the paid features check it before they run; it holds the tier name and the period end, nothing about what you searched.",
+      "items": [
+        {
+          "title": "Account record",
+          "body": "Email address, sign-in method, plan tier and renewal date — only when you create an account."
+        },
+        {
+          "title": "Saved reports",
+          "body": "Reports you choose to save on a paid plan, so you can compare a store against its last run."
+        },
+        {
+          "title": "Never stored",
+          "body": "Card numbers (Stripe handles the whole payment), pasted HTML from free runs, and any report you did not save."
+        }
+      ]
     },
     {
       "id": "logs-and-rights",
       "title": "Logs and your choices",
-      "body": "Standard server logs (request time, URL, status) are kept for security and abuse prevention. You can ask for deletion of your account and saved reports at any time through the contact form; include the email on the account so the request can be acted on. There is no advertising or cross-site tracking on this site."
+      "body": "Standard server logs (request time, URL, status) are kept for security and abuse prevention. You can ask for deletion of your account and saved reports at any time through the contact form; include the email on the account so the request can be acted on. There is no advertising or cross-site tracking on this site.\n\nThe logs carry no account identifier next to the request itself: they exist to catch abuse patterns, such as one address pulling thousands of store pages in an hour, and they are rotated rather than kept indefinitely. Analytics events the site sends are aggregate counts of page views and tool runs — no identifiers, no cross-site profile, nothing sold or shared.",
+      "items": [
+        {
+          "title": "What a log line holds",
+          "body": "Request time, path, response status and the network address, for security and abuse prevention only."
+        },
+        {
+          "title": "How to delete your data",
+          "body": "Write through the contact form with the account's email; the account and its saved reports are removed."
+        },
+        {
+          "title": "What is absent",
+          "body": "No advertising network, no cross-site tracking pixel, no data sold or shared with third parties."
+        }
+      ]
     },
     {
       "id": "contact-link",
       "title": "Questions",
-      "body": "The [contact page](/contact/) carries a message form the site keeps for its owner. Write through it with what you ran and what you want deleted or corrected; the [terms](/terms/) cover acceptable use and the service's limits."
+      "body": "The [contact page](/contact/) carries a message form the site keeps for its owner. Write through it with what you ran and what you want deleted or corrected; the [terms](/terms/) cover acceptable use and the service's limits.\n\nMessages sent through that form are stored in the site's own database and read by the site's owner — they are not routed to a marketing list. If your question is about a refund or a charge, say so in the message and include the address on the account so the answer can find you; the [refund policy](/refund/) states what is refundable and for how long.",
+      "items": [
+        {
+          "title": "Where to write",
+          "body": "The form on the contact page; it stores the message for the owner and confirms on screen that it was kept."
+        },
+        {
+          "title": "What to include",
+          "body": "The email on your account and what you ran, so a deletion or correction request can be acted on."
+        },
+        {
+          "title": "Related reading",
+          "body": "The terms cover acceptable use; the refund policy covers charges; the cookie policy covers what the site stores in your browser."
+        }
+      ]
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name.\n\nThe switch is the one control beside the upload area; leaving it on is what allows a stored copy to outlive the job, and turning it off means no copy survives the run at all. Either way the summary the site keeps carries no file name and no content — a job's length, its format and whether it succeeded, so the service can count runs against plan limits and notice failures. Files under a paid plan's saved-report feature are kept only as the report itself, not as the original file.",
+      "items": [
+        {
+          "title": "The switch beside upload",
+          "body": "On by default: the file is kept at most 7 days for quality testing, then deleted automatically. Off: it is deleted as soon as the job finishes."
+        },
+        {
+          "title": "What runs on your device",
+          "body": "Uploads no file at all; only the anonymous job summary (length, format, success) reaches the site."
+        },
+        {
+          "title": "What is never recorded",
+          "body": "A file's content or its name — in either mode, for either plan."
+        }
+      ]
     }
   ],
   "schema": {
@@ -40,5 +110,23 @@
       "name": "Store Analyzer",
       "url": "https://store-analyzer.com/"
     }
-  }
+  },
+  "faq": [
+    {
+      "question": "Do you keep the HTML I paste into the tool?",
+      "answer": "No. Pasted HTML and fetched page source are parsed for the report in the same request and are not written to storage on the free plan. Only reports you explicitly save on a paid plan are kept, keyed to your account."
+    },
+    {
+      "question": "Is there any advertising or tracking on this site?",
+      "answer": "No advertising network and no cross-site tracking. The site sends aggregate page-view and tool-run counts to its own endpoint — no identifiers, nothing sold or shared — and there is no third-party pixel on any page."
+    },
+    {
+      "question": "How do I get my account and reports deleted?",
+      "answer": "Write through the contact form on the contact page with the email address on the account. The account, its plan status and its saved reports are removed; standard security logs rotate on their own schedule and carry no account identifier next to a request."
+    },
+    {
+      "question": "What happens to a file I upload with the retention switch off?",
+      "answer": "It is deleted as soon as the job finishes. With the switch on (the default), it is kept for at most 7 days for quality testing and then deleted automatically. In both modes the site records only an anonymous job summary — never the file's content or name."
+    }
+  ]
 }

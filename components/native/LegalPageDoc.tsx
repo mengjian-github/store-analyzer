@@ -1,61 +1,47 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { renderCopy } from "./SectionFlow";
-import type { PageContent } from "@/lib/content";
-import type { SiteConfig, Route } from "@/lib/site-config";
+import { Header, Section, Faq, Points, Closing } from "@/components/Layout";
+import { ContentSections } from "./SectionFlow";
+import type { PageProps } from "./page-props";
 
-/** The reading-column shell the legal pages share; each page composes its own main. */
-export function LegalDoc({
-  route,
-  content,
-  config,
-  children,
-}: {
-  route: Route;
-  content: PageContent;
-  config: SiteConfig;
-  children?: React.ReactNode;
-}) {
-  const updated = (content as { lastCheckedAt?: string }).lastCheckedAt;
+/**
+ * Every document-style page (Privacy, Terms, Cookies, Refund, Shipping and
+ * Returns) shares this shell: the site chrome, one h1 naming the page, its
+ * approved lead, the frozen sections in order, the FAQ and a closing action
+ * back to the tool — the page's own copy, never invented here.
+ */
+export function LegalDoc({ route, content, config }: PageProps) {
+  const updated = content.lastCheckedAt ? new Date(content.lastCheckedAt) : null;
+  const toolRoute = config.routes.find((r) => r.tool !== undefined);
+  const toolNav = toolRoute ? config.nav.find((n) => n.href === toolRoute.path) : undefined;
   return (
     <>
-      <SiteHeader config={config} route={route} />
-      <main id="main" className="sa-page sa-page-narrow">
-        <header className="sa-doc-head">
-          <h1>{content.h1}</h1>
-          <p className="sa-doc-lede">{renderCopy(content.heroText)}</p>
+      <SiteHeader route={route} content={content} config={config} />
+      <main className="ss-main" id="main">
+        <Header
+          title={content.h1}
+          lede={content.heroText}
+          actions={
+            toolRoute ? <a className="ss-btn ss-btn-primary" href={toolRoute.path}>{toolNav?.label ?? "Open the tool"}</a> : undefined
+          }
+        />
+        <div className="ss-container">
           {updated ? (
             <p className="sa-doc-updated">
-              Last updated <time dateTime={updated}>{updated.slice(0, 10)}</time>
+              Last updated <time dateTime={content.lastCheckedAt as string}>{updated.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
             </p>
           ) : null}
-        </header>
-        {/* The approved copy: every section of content/<page>.json, in its order. */}
-        {content.sections?.map((s) => (
-          <section key={s.id} id={s.id} className="sa-doc-section">
-            <h2>{s.title}</h2>
-            <p>{renderCopy(s.body)}</p>
-            {s.items?.length ? (
-              <dl className="sa-doc-items">
-                {s.items.map((it, i) => (
-                  <div key={i}>
-                    <dt>{it.title}</dt>
-                    <dd>{renderCopy(it.body)}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
-            {s.steps?.length ? (
-              <ol className="sa-doc-steps">
-                {s.steps.map((step, i) => (
-                  <li key={i}>{renderCopy(step)}</li>
-                ))}
-              </ol>
-            ) : null}
-          </section>
-        ))}
-        {children}
+          <ContentSections content={content} />
+          {content.faq?.length ? (
+            <Section title={content.faqTitle ?? "Questions"} id="faq">
+              <Faq items={content.faq} />
+            </Section>
+          ) : null}
+          {content.closing ? <Closing>{content.closing}</Closing> : null}
+        </div>
       </main>
       <SiteFooter config={config} />
     </>
   );
 }
+
+export default LegalDoc;
