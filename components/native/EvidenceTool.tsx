@@ -311,20 +311,18 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
           <div className="sa-input">
             <Dropzone
               over={dragOver}
-              choose={
-                <>
-                  <input
-                    id="html-file"
-                    data-tool-input="html-file"
-                    data-tool-mode={mode}
-                    required
-                    type="file"
-                    accept=".html,.htm,.txt,text/html,text/plain"
-                    onChange={(e) => { const f = e.target.files?.[0] ?? null; if (f) void pickFile(f); }}
-                  />
-                  <label className="sa-choose" htmlFor="html-file">Choose file</label>
-                </>
+              file={
+                <input
+                  id="html-file"
+                  data-tool-input="html-file"
+                  data-tool-mode={mode}
+                  required
+                  type="file"
+                  accept=".html,.htm,.txt,text/html,text/plain"
+                  onChange={(e) => { const f = e.target.files?.[0] ?? null; if (f) void pickFile(f); }}
+                />
               }
+              choose="Choose file"
             >
               <div
                 className={`sa-drop${dragOver ? " is-over" : ""}`}
