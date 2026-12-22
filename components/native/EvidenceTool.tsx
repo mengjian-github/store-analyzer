@@ -266,6 +266,8 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                 className="sa-run"
                 aria-disabled={!ready || state === "working"}
                 aria-busy={state === "working"}
+                type="submit"
+                form={`${id ?? variant}-form`}
                 onClick={() => {
                   if (!ready) { resultRef.current?.closest(".ss-tool")?.querySelector<HTMLInputElement>(".sa-input-field")?.focus(); return; }
                   if (state === "working") return;
@@ -280,9 +282,10 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
         ) : null}
 
         {mode === "paste" ? (
-          <div className="sa-input">
+          <form className="sa-input" id={`${id ?? variant}-form`} onSubmit={(e) => { e.preventDefault(); if (ready && state !== "working") runLocal("pasted page", paste, "pasted page"); }}>
             <label className="sa-label" htmlFor={`${id ?? variant}-paste`}>Paste a page's HTML</label>
             <textarea
+              onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && ready && state !== "working") runLocal("pasted page", paste, "pasted page"); }}
               id={`${id ?? variant}-paste`}
               className="sa-input-field sa-paste"
               rows={6}
@@ -292,6 +295,8 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
             />
             <PrimaryAction
               className="sa-run"
+              type="submit"
+              form={`${id ?? variant}-form`}
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
               onClick={() => { if (ready && state !== "working") runLocal("pasted page", paste, "pasted page"); }}
