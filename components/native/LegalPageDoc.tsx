@@ -1,6 +1,5 @@
-import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { ContentSections } from "./SectionFlow";
+import { renderCopy } from "./SectionFlow";
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig, Route } from "@/lib/site-config";
 
@@ -30,28 +29,33 @@ export function LegalDoc({
             </p>
           ) : null}
         </header>
-        <ContentSections content={content} />
+        {/* The approved copy: every section of content/<page>.json, in its order. */}
+        {content.sections?.map((s) => (
+          <section key={s.id} id={s.id} className="sa-doc-section">
+            <h2>{s.title}</h2>
+            <p>{renderCopy(s.body)}</p>
+            {s.items?.length ? (
+              <dl className="sa-doc-items">
+                {s.items.map((it, i) => (
+                  <div key={i}>
+                    <dt>{it.title}</dt>
+                    <dd>{renderCopy(it.body)}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            {s.steps?.length ? (
+              <ol className="sa-doc-steps">
+                {s.steps.map((step, i) => (
+                  <li key={i}>{renderCopy(step)}</li>
+                ))}
+              </ol>
+            ) : null}
+          </section>
+        ))}
         {children}
       </main>
       <SiteFooter config={config} />
     </>
   );
-}
-
-
-function renderCopy(value: string) {
-  const text = String(value ?? "");
-  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
-  return chunks.map((chunk, index) => {
-    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
-    if (bold) return <strong key={index}>{bold[1]}</strong>;
-    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
-    if (!link) return chunk;
-    const label = link[1];
-    const href = link[2];
-    if (href.startsWith("https://")) {
-      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
-    }
-    return <a key={index} href={href} data-prose-link="">{label}</a>;
-  });
 }
