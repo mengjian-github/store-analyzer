@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Header, Section, Faq, Points, Closing } from "@/components/Layout";
+import { Section, Faq, Closing } from "@/components/Layout";
 import { ContentSections } from "./SectionFlow";
 import type { PageProps } from "./page-props";
 
@@ -9,34 +9,44 @@ import type { PageProps } from "./page-props";
  * approved lead, the frozen sections in order, the FAQ and a closing action
  * back to the tool — the page's own copy, never invented here.
  */
-export function LegalDoc({ route, content, config }: PageProps) {
-  const updated = content.lastCheckedAt ? new Date(content.lastCheckedAt) : null;
-  const toolRoute = config.routes.find((r) => r.tool !== undefined);
-  const toolNav = toolRoute ? config.nav.find((n) => n.href === toolRoute.path) : undefined;
+export function LegalDoc({ route, content, config, children }: PageProps & { children?: React.ReactNode }) {
+  const toolPath = config.routes.find((r) => r.routeArchetype === "tool" || r.routeArchetype === "home_tool")?.path
+    ?? config.nav.find((item) => item.href === "/shopify-theme-detector/")?.href
+    ?? "/";
+  const toolNav = config.nav.find((item) => item.href === toolPath);
   return (
     <>
-      <SiteHeader route={route} content={content} config={config} />
+      <SiteHeader config={config} route={route} />
       <main className="ss-main" id="main">
-        <Header
-          title={content.h1}
-          lede={content.heroText}
-          actions={
-            toolRoute ? <a className="ss-btn ss-btn-primary" href={toolRoute.path}>{toolNav?.label ?? "Open the tool"}</a> : undefined
-          }
-        />
         <div className="ss-container">
-          {updated ? (
-            <p className="sa-doc-updated">
-              Last updated <time dateTime={content.lastCheckedAt as string}>{updated.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
-            </p>
-          ) : null}
+          <header className="ss-page-head">
+            <h1>{content.h1}</h1>
+            <p className="ss-lede">{content.heroText}</p>
+            {content.ctas?.length ? (
+              <p className="ss-actions">
+                {content.ctas.map((cta) => (
+                  <a key={cta.href + cta.label} className="ss-btn ss-btn-primary" href={cta.href}>{cta.label}</a>
+                ))}
+              </p>
+            ) : toolNav ? (
+              <p className="ss-actions">
+                <a className="ss-btn ss-btn-primary" href={toolPath}>{toolNav.label}</a>
+              </p>
+            ) : null}
+          </header>
           <ContentSections content={content} />
-          {content.faq?.length ? (
-            <Section title={content.faqTitle ?? "Questions"} id="faq">
-              <Faq items={content.faq} />
+          {content.faq?.length && !content.sections.some((section) => section.id === "faq") ? (
+            <Section id="faq" title="Questions">
+              <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
             </Section>
           ) : null}
-          {content.closing ? <Closing>{content.closing}</Closing> : null}
+          {children ?? null}
+          <Closing
+            id="closing"
+            title="Run a free report on a store"
+            line="The analyzer reads a store's storefront and returns its report in one pass."
+            action={<a className="ss-btn ss-btn-primary" href="/">Analyze a store now</a>}
+          />
         </div>
       </main>
       <SiteFooter config={config} />
