@@ -1,0 +1,38 @@
+{
+  "title": "Cookie Policy — Store Analyzer",
+  "description": "How Store Analyzer uses cookies and local storage: no advertising trackers, anonymous free use without sign-in, and what changes when you sign in.",
+  "h1": "Cookie Policy",
+  "heroText": "This page explains what Store Analyzer stores in your browser and why. The short version: the free tool sets nothing it does not need, and there are no advertising or cross-site trackers.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What we store",
+      "body": "Anonymous use of the tools needs no cookies at all: a report runs, you read it, and nothing identifies you. Two kinds of local storage appear in specific cases.",
+      "items": [
+        {
+          "title": "Local report history",
+          "body": "If you save a report, it is kept in your own browser's local storage. It never leaves your device and you can delete it there at any time."
+        },
+        {
+          "title": "Sign-in session",
+          "body": "If you sign in for a paid plan, a session cookie keeps you logged in. It is strictly necessary and carries no advertising purpose."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do-not-do",
+      "title": "What we do not do",
+      "body": "We run no advertising pixels, no cross-site tracking and no third-party analytics scripts on this site. We do not sell or share browsing data, and we do not use cookies to build advertising profiles."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can clear local storage and cookies through your browser settings at any time; the free tools keep working afterwards. Questions about anything stored on this site go through the [contact page](/contact/). See also our [privacy policy](/privacy/) and [terms of service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

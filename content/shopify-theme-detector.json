@@ -1,0 +1,216 @@
+{
+  "title": "Shopify Theme Detector — Store Analyzer",
+  "description": "Find the theme name and version signals behind any Shopify store. Enter a public store URL and get each finding labeled observed, likely or unknown, free, no sign-up.",
+  "h1": "Shopify Theme Detector",
+  "heroText": "This Shopify theme detector reads only what a storefront serves publicly. Enter a store URL and it reports the theme name and theme version signals the markup carries, each labeled observed, likely or unknown with the snippet that supports it. It is free, needs no account, and the report exports as JSON or CSV. Where the markup is silent — a fully custom theme, for example — it says unknown instead of guessing. For the whole-store checklist version, use the [free store checker](/shopify-store-checker/).",
+  "ctas": [
+    {
+      "label": "Check a store's theme",
+      "href": "/shopify-theme-detector/",
+      "primary": true
+    },
+    {
+      "label": "Open the full store report",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Check any storefront's theme",
+      "body": "The detector reads only what a storefront serves publicly over HTTPS. Give it a store address, paste saved HTML instead, or open the built-in sample, and it returns a compact evidence report: the platform, the theme name, the theme version, and the app evidence it can see, each row labeled and carrying its source snippet.",
+      "items": [
+        {
+          "title": "Observed",
+          "body": "The markup itself shows the value — for example a theme name in the page's Shopify object or a version string in a theme asset URL. The snippet is quoted so you can verify it yourself."
+        },
+        {
+          "title": "Likely",
+          "body": "The value is not stated outright, but more than one signal points to it, and the report names which signals those are so you can judge."
+        },
+        {
+          "title": "Unknown",
+          "body": "A custom theme, missing signals, or signals that only render behind client-side code. The report says unknown plainly rather than filling the gap with a guess."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the report is built",
+      "body": "Three inputs, one method. Whatever you give it, the report reads the same signals and labels the same way, so results from the sample, a paste, and a live fetch are comparable.",
+      "steps": [
+        {
+          "title": "Give it the store",
+          "body": "Enter the public store URL — the page fetches only public HTTPS storefront pages, within size and time limits and no hidden endpoints. Or paste the page's HTML, or run the built-in sample to see a full report before you enter anything."
+        },
+        {
+          "title": "It reads the public markup",
+          "body": "The report looks at the theme markers a Shopify storefront carries — the theme object, theme asset paths, and the structured data the page publishes — plus product prices and currency where the markup states them. For the script and meta tags behind apps, the dedicated [app detector](/shopify-app-detector/) goes deeper."
+        },
+        {
+          "title": "Every finding is labeled and sourced",
+          "body": "Each row carries its label — observed, likely or unknown — and the snippet that supports it, so the report is evidence, not a verdict."
+        },
+        {
+          "title": "Keep and share the result",
+          "body": "The report stays on your device and can be exported as JSON or CSV, so you can file it, diff it later, or hand it to a teammate."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "What a report shows",
+      "body": "A run against a typical storefront returns rows like these. Where the markup is silent the label is unknown, which is itself the finding: the theme is custom or the signal is not exposed publicly.",
+      "table": {
+        "caption": "Signals a theme report reads, and what each means",
+        "columns": [
+          "Signal",
+          "What it tells you",
+          "Typical label"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Platform",
+              "Whether the storefront is built on Shopify at all",
+              "observed"
+            ],
+            "recordKey": "signal-platform",
+            "evidenceRefs": [
+              "ev_102"
+            ],
+            "observedAt": "2026-12-22"
+          },
+          {
+            "cells": [
+              "Theme name",
+              "The theme the storefront renders, when its markup states it",
+              "observed or likely"
+            ],
+            "recordKey": "signal-theme-name",
+            "evidenceRefs": [
+              "ev_102"
+            ],
+            "observedAt": "2026-12-22"
+          },
+          {
+            "cells": [
+              "Theme version",
+              "A version string only when the theme exposes one publicly",
+              "observed or unknown"
+            ],
+            "recordKey": "signal-theme-version",
+            "evidenceRefs": [
+              "ev_102"
+            ],
+            "observedAt": "2026-12-22"
+          },
+          {
+            "cells": [
+              "App evidence",
+              "Public app traces such as script tags and linked app assets",
+              "likely or unknown"
+            ],
+            "recordKey": "signal-app-evidence",
+            "evidenceRefs": [
+              "ev_102"
+            ],
+            "observedAt": "2026-12-22"
+          },
+          {
+            "cells": [
+              "Structured data",
+              "The product prices and currency the page states in its product markup",
+              "observed"
+            ],
+            "recordKey": "signal-prices",
+            "evidenceRefs": [
+              "ev_102"
+            ],
+            "observedAt": "2026-12-22"
+          },
+          {
+            "cells": [
+              "Sample coverage",
+              "How much of the report the given input could support",
+              "per run"
+            ],
+            "recordKey": "signal-coverage",
+            "evidenceRefs": [
+              "ev_102"
+            ],
+            "observedAt": "2026-12-22"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can it detect a custom Shopify theme?",
+      "answer": "Not by name. A fully custom theme usually leaves no public name or version string, so the report labels the theme unknown and shows you which signals were missing. That is the honest answer: the tool reports only what the public markup carries, and never invents a theme name."
+    },
+    {
+      "question": "What do the labels observed, likely and unknown mean?",
+      "answer": "Observed means the markup itself shows the value and the report quotes the snippet. Likely means more than one signal points to it without it being stated outright, and the report names those signals. Unknown means the public markup carries nothing to support a claim, so none is made."
+    },
+    {
+      "question": "Does the theme detector need an account?",
+      "answer": "No. The core report is free and anonymous — enter a URL, paste HTML, or run the sample without signing in, and no paid service runs on your behalf. The [paid plans](/pricing/) add saved report history, change diffs and multi-store comparison; the free report itself is a full report."
+    },
+    {
+      "question": "Can it check a password-protected or blocked store?",
+      "answer": "No. The tool fetches only public pages over HTTPS, respects access restrictions and denial of bots, and never bypasses a block, a paywall or a login. If a storefront refuses the request, the report says so rather than trying to work around it."
+    },
+    {
+      "question": "Will it tell me a store's sales or traffic?",
+      "answer": "No. The report covers only public storefront markup: platform, theme, app evidence, prices and currency. It cannot see private sales data, actual traffic or a full catalog, and it does not estimate any of them. If a number you need is not there, it is not observable, not hidden by us."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Store Analyzer",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://store-analyzer.com/shopify-theme-detector/",
+        "description": "Free Shopify theme detector: enter a public store URL to get the theme name and version signals its markup shows, each labeled observed, likely or unknown with the source snippet.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Store Analyzer",
+          "url": "https://store-analyzer.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can it detect a custom Shopify theme?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not by name. A fully custom theme usually leaves no public name or version string, so the report labels the theme unknown and shows which signals were missing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do the labels observed, likely and unknown mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Observed means the markup shows the value and the snippet is quoted. Likely means more than one signal points to it. Unknown means the public markup supports no claim."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

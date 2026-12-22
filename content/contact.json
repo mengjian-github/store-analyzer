@@ -1,0 +1,58 @@
+{
+  "title": "Contact — Store Analyzer",
+  "description": "Write to Store Analyzer about a report that looks wrong, a missing signal, a billing question, or a privacy request. Tell us the store URL and what you expected.",
+  "h1": "Contact Store Analyzer",
+  "heroText": "Write through the form on this page about anything to do with your reports or your account. Messages reach the person who runs the site, and most replies go out within a couple of days.",
+  "ctas": [
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Run a report first",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What people write about",
+      "body": "One kind of message per item, with what helps us act on it.",
+      "items": [
+        {
+          "title": "A report that looks wrong",
+          "body": "Include the store URL, the row you question, and what you expected the report to show. We will re-check the page and tell you what its markup carries now."
+        },
+        {
+          "title": "A missing signal or feature",
+          "body": "Tell us the store URL and the finding you hoped the report would carry. If a signal is observable in public markup, it may become a row."
+        },
+        {
+          "title": "A billing question",
+          "body": "Include the email you paid from and the date of the charge. If the question is about what a plan includes, check the [plan limits](/pricing/) first."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what you want removed. Reports you save stay on your own device; what the site itself keeps is in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "not-handled",
+      "title": "What this site cannot help with",
+      "body": "The site reads public storefront markup only. It cannot recover private data, estimate a store's sales or traffic, help with a Shopify account or an order, or scan a store that has asked not to be scanned. Questions about a theme or app you use are best sent to its maker."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Store Analyzer",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Store Analyzer",
+      "url": "https://store-analyzer.com/"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Store Analyzer",
+  "short_name": "Store Analyzer",
+  "description": "Free Shopify store analyzer: theme, apps, prices and product coverage from public markup, every finding labeled observed, likely or unknown with its source.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#151a20",
+  "theme_color": "#151a20",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

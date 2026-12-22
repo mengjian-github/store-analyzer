@@ -1,0 +1,28 @@
+{
+  "title": "Refund Policy — Store Analyzer",
+  "description": "Refunds and cancellations for Store Analyzer paid plans: cancel anytime, your plan stays active to the end of the paid period, and how to request a refund.",
+  "h1": "Refund Policy",
+  "heroText": "Paid plans are month-to-month or yearly and you can cancel anytime. This page explains what cancellation does to your plan and how we handle a refund request.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "You can cancel a paid plan at any time. Cancelling stops the next charge from happening; your plan and its allowances stay active until the end of the period you already paid for, and no further charge is made after that."
+    },
+    {
+      "id": "refund-requests",
+      "title": "Refund requests",
+      "body": "If a charge was made in error, or the service did not work as described, write to us through the [contact page](/contact/). Include the email the plan is under and what went wrong, and we will review the charge and refund it when the request is fair. We would rather refund than keep a payment that did not deliver what you paid for."
+    },
+    {
+      "id": "intro-offer",
+      "title": "First-month offer",
+      "body": "New customers can start a paid plan for $1 for the first month, then the regular monthly price, and the same cancel-anytime rule applies. If you cancel during the first month, nothing further is charged."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
