@@ -90,6 +90,38 @@
       "id": "examples",
       "title": "Reading a report",
       "body": "A row is only as strong as its evidence. Here is how the three labels differ when you act on the report.",
+      "table": {
+        "caption": "What each label means before you act on it",
+        "columns": [
+          "Label",
+          "What it means",
+          "What to do with it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Observed",
+              "The markup itself shows it — quote it as it stands.",
+              "Use it as it stands"
+            ]
+          },
+          {
+            "cells": [
+              "Likely",
+              "The evidence points one way but is not conclusive.",
+              "Check the snippet first"
+            ]
+          },
+          {
+            "cells": [
+              "Unknown",
+              "The markup shows nothing usable — no guessing.",
+              "Ask the store owner"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      },
       "steps": [
         {
           "title": "Observed",

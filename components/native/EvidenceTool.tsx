@@ -314,12 +314,15 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               choose={
                 <>
                   <input
-                    id={`${id ?? variant}-file`}
+                    id="html-file"
+                    data-tool-input="html-file"
+                    data-tool-mode={mode}
+                    required
                     type="file"
                     accept=".html,.htm,.txt,text/html,text/plain"
-                    onChange={(e) => void pickFile(e.target.files?.[0])}
+                    onChange={(e) => { const f = e.target.files?.[0] ?? null; if (f) void pickFile(f); }}
                   />
-                  <label className="sa-choose" htmlFor={`${id ?? variant}-file`}>Choose file</label>
+                  <label className="sa-choose" htmlFor="html-file">Choose file</label>
                 </>
               }
             >
@@ -349,7 +352,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
         ) : null}
 
         {/* The one other action on the first screen: the built-in sample */}
-        <button type="button" className="sa-linklike" data-demo-sample onClick={() => runLocal(SAMPLE_STORE_NAME, SAMPLE_STORE_HTML, SAMPLE_STORE_URL)}>
+        <button type="button" className="sa-linklike sa-sample" data-demo-sample onClick={() => runLocal(SAMPLE_STORE_NAME, SAMPLE_STORE_HTML, SAMPLE_STORE_URL)}>
           {t.sampleLabel}: {SAMPLE_STORE_NAME}
         </button>
 

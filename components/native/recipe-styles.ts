@@ -109,6 +109,7 @@ li[data-stage="run"]{color:var(--text);}
 .ss-progress::-webkit-progress-value{background:var(--accent);transition:width 300ms;}
 .ss-progress::-moz-progress-bar{background:var(--accent);}
 .ss-actions-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:14px;border-top:1px solid var(--line);}
+.sa-linklike{background:none;border:0;padding:0;color:var(--signal-observed);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left;}
 .ss-inputmodes{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:14px;}
 .ss-field-hint{color:var(--text-quiet);font-size:14px;margin:6px 0 0;}
 .ss-error-line{color:var(--error);font-size:15px;margin:10px 0 0;}

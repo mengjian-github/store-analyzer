@@ -141,7 +141,7 @@ const en: UiStrings = {
   paywallWaitTitle: "Save this run and keep the history",
   paywallResultTitle: "You have the report — now keep every run",
   paywallResultBullets: [
-    "Unlimited saved runs with change diffs over time",
+    "Saved runs with change diffs over time",
     "Compare any two stores side by side",
     "Export history as JSON and CSV, kept on your account",
   ],
