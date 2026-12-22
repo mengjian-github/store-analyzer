@@ -1,0 +1,30 @@
+// /shopify-theme-detector/ — Shopify Theme Detector: which theme a store runs.
+
+import { HeroTool } from "@/components/Layout";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { EvidenceTool } from "./EvidenceTool";
+import { ContentSections, ToolClosing } from "./SectionFlow";
+import type { PageProps } from "./page-props";
+
+export default function ShopifyThemeDetectorPage({ route, content, config }: PageProps) {
+  const t = uiStringsFor(config.language);
+  return (
+    <>
+      <SiteHeader config={config} route={route} />
+      <main id="main">
+        <HeroTool id="theme-tool" title={content.h1} intro={content.heroText}>
+          <EvidenceTool variant="theme" t={t} id="theme-tool" />
+        </HeroTool>
+        <ContentSections content={content} />
+        <ToolClosing
+          href="#theme-tool"
+          title="Detect another store's theme"
+          line="The detector reads the theme JSON in the store's own markup and shows the evidence for its answer."
+          action={t.runLabel}
+        />
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
