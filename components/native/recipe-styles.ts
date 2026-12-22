@@ -25,12 +25,14 @@ a:hover{color:#A6CDDD;}
 .ss-status{color:var(--text-quiet);border-top:1px solid var(--line);}
 
 /* The evidence tool's mode switch: a wrapped row of labelled buttons with
-   gaps and a visibly pressed state. */
-.sa-modes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
-.sa-mode{background:var(--surface-alt);border:2px solid var(--line);color:var(--text);border-radius:var(--radius-control);min-height:44px;padding:0 16px;cursor:pointer;font:inherit;font-weight:600;}
+   real gaps (column-gap 24px, row-gap 14px) and a pressed state that differs
+   in fill, border colour AND weight so selected reads apart from unselected. */
+.sa-modes{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:8px;}
+.sa-mode{background:var(--surface-alt);border:2px solid var(--line);color:var(--text);border-radius:var(--radius-control);min-height:44px;padding:0 18px;cursor:pointer;font:inherit;font-weight:500;letter-spacing:.01em;transition:background-color 120ms ease,border-color 120ms ease,color 120ms ease;}
 .sa-mode:hover{border-color:var(--signal-observed);background:#1A2027;}
-.sa-mode:active{background:#12171D;transform:translateY(1px);}
-.sa-mode.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.sa-mode:active{background:#12171D;border-color:#12171D;transform:translateY(1px);}
+.sa-mode.is-active,.sa-mode[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700;box-shadow:inset 0 0 0 2px rgba(23,19,10,.35);}
+.sa-mode.is-active:hover,.sa-mode[aria-pressed="true"]:hover{background:#D99E2B;border-color:#D99E2B;color:var(--on-accent);}
 .sa-mode:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 
 /* Working state: one bar for the whole job plus stage chips that tick off. */
