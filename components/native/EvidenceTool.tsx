@@ -304,7 +304,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               {state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
             <p className="sa-hint">Parsed in this browser: the page text never leaves your machine.</p>
-          </div>
+          </form>
         ) : null}
 
         {mode === "file" ? (
