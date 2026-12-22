@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Section, Faq, Closing } from "@/components/Layout";
+import { Section, Faq, Closing, inline } from "@/components/Layout";
 import { ContentSections } from "./SectionFlow";
 import type { PageProps } from "./page-props";
 
@@ -21,7 +21,7 @@ export function LegalDoc({ route, content, config, children }: PageProps & { chi
         <div className="ss-container">
           <header className="ss-page-head">
             <h1>{content.h1}</h1>
-            <p className="ss-lede">{content.heroText}</p>
+            <p className="ss-lede">{inline(content.heroText)}</p>
             {content.ctas?.length ? (
               <p className="ss-actions">
                 {content.ctas.map((cta) => (

@@ -23,6 +23,32 @@ a:hover{color:#A6CDDD;}
 .ss-chip:hover{border-color:var(--signal-observed);}
 .ss-chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);}
 .ss-status{color:var(--text-quiet);border-top:1px solid var(--line);}
+
+/* The evidence tool's mode switch: a wrapped row of labelled buttons with
+   gaps and a visibly pressed state. */
+.sa-modes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+.sa-mode{background:var(--surface-alt);border:2px solid var(--line);color:var(--text);border-radius:var(--radius-control);min-height:44px;padding:0 16px;cursor:pointer;font:inherit;font-weight:600;}
+.sa-mode:hover{border-color:var(--signal-observed);background:#1A2027;}
+.sa-mode:active{background:#12171D;transform:translateY(1px);}
+.sa-mode.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.sa-mode:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+/* Working state: one bar for the whole job plus stage chips that tick off. */
+.sa-progress{position:relative;height:10px;background:var(--surface-alt);border:1px solid var(--line);border-radius:5px;overflow:hidden;}
+.sa-progress-fill{height:100%;background:var(--accent);transition:width 240ms ease-out;}
+.sa-stages{display:flex;flex-wrap:wrap;gap:8px 14px;list-style:none;margin:10px 0 0;padding:0;font-size:13px;color:var(--text-quiet);}
+.sa-stages li{display:flex;align-items:center;gap:6px;}
+.sa-stages li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line);flex:none;}
+.sa-stages li.is-done{color:var(--text);}
+.sa-stages li.is-done::before{background:var(--signal-observed);}
+.sa-stages li.is-current{color:var(--text);font-weight:600;}
+.sa-stages li.is-current::before{background:var(--accent);}
+
+/* Confidence chips in the result rows. */
+.sa-chip{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;border:2px solid var(--line);background:var(--surface-alt);color:var(--text-quiet);}
+.sa-chip-observed{border-color:var(--signal-observed);color:var(--signal-observed);}
+.sa-chip-likely{border-color:var(--signal-likely);color:var(--signal-likely);}
+.sa-chip-unknown{border-color:var(--signal-unknown);color:var(--signal-unknown);}
 .ss-status[data-state="error"]{color:var(--error);}
 
 button.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-control);min-height:52px;font-weight:600;font-family:var(--font-body);padding:0 22px;cursor:pointer;}
