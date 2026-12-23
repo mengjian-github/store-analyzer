@@ -322,6 +322,17 @@
       "copyContractRef": "copy:c179e3b6f05b211c324ab4ebf9f09f98d3154ce429d053e48db6855da43e11c6",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "Store Analyzer Methodology — Evidence, Labels and Limits",
+      "description": "How Store Analyzer collects public storefront evidence, grades findings observed, likely or unknown, and where its boundaries stop.",
+      "index": true,
+      "navLabel": "Methodology",
+      "lastModified": "2026-12-23",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
@@ -345,6 +356,10 @@
         {
           "label": "Store Checker",
           "href": "/shopify-store-checker/"
+        },
+        {
+          "label": "Methodology",
+          "href": "/methodology/"
         }
       ]
     }
@@ -2276,6 +2291,10 @@
         {
           "label": "Store Checker",
           "href": "/shopify-store-checker/"
+        },
+        {
+          "label": "Methodology",
+          "href": "/methodology/"
         }
       ]
     },
@@ -2320,6 +2339,7 @@
   ],
   "footerNote": "Store Analyzer is an independent site run by its owner, with no affiliation to Shopify or any theme or app maker it reports on. Reports read public storefront markup only and never estimate sales, traffic or a store's private catalog.",
   "contactEmail": "hello@store-analyzer.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -2327,7 +2347,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-41CG0XFFC7",
     "clarity": "zx222qu0wt",

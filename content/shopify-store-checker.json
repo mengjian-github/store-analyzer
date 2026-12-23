@@ -41,7 +41,7 @@
     {
       "id": "how-it-works",
       "title": "How the report is built",
-      "body": "Each row of the report carries its own label and its own evidence, so you can tell what the markup proves from what the checker infers. The three labels mean different things, and the difference matters when you quote a finding to a client or a team.",
+      "body": "Each row of the report carries its own label and its own evidence, so you can tell what the markup proves from what the checker infers. The three labels mean different things, and the difference matters when you quote a finding to a client or a team. The full grading rules, the evidence each label needs and the boundaries the checker does not cross are written out on the [methodology page](/methodology/).",
       "steps": [
         {
           "title": "Observed",

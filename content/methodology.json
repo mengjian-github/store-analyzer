@@ -1,0 +1,168 @@
+{
+  "title": "Store Analyzer Methodology — Evidence, Labels and Limits",
+  "description": "How Store Analyzer collects public storefront evidence, grades findings observed, likely or unknown, and where its boundaries stop.",
+  "h1": "Store Analyzer methodology",
+  "heroText": "Store Analyzer methodology is simple: read only public storefront markup, quote the evidence behind each finding, label it observed, likely or unknown, and leave private numbers and unsupported guesses out. [Run a live check on the homepage](/) or try the built-in sample there to see a complete report before entering your own URL. No account or installation is required.",
+  "ctas": [
+    {
+      "label": "Run a live check",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Open the Shopify store checker",
+      "href": "/shopify-store-checker/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-reads",
+      "title": "What Store Analyzer reads from a storefront URL",
+      "body": "Give Store Analyzer a public HTTPS storefront URL and it requests that page's public HTML markup, then inspects what the markup itself states or exposes. It does not need to log in, install a browser extension, or open the storefront as an interactive page. The report covers platform, theme, public app evidence, product price and currency signals, and the coverage of the run.",
+      "items": [
+        {
+          "title": "Public HTML markup",
+          "body": "The starting evidence is the HTML returned for the requested public page. Theme markers, links, scripts and structured data are read from that returned source. Because the finding is tied to source text rather than an impression of how the page looks, the report can quote a relevant fragment for you to inspect."
+        },
+        {
+          "title": "Theme name and version hints",
+          "body": "Store Analyzer checks the visible theme information a storefront carries, including theme name markers, theme objects and version hints in theme asset paths. A theme name and a theme version are separate findings: a storefront can expose one without exposing the other. A filename that looks suggestive is not treated as a direct statement unless the evidence supports that stronger reading."
+        },
+        {
+          "title": "Script and asset filenames as app evidence",
+          "body": "Public script URLs, asset filenames and related markup can reveal traces of an app integration. These are useful evidence, but they are traces rather than proof of everything an app does. The report therefore explains what kind of trace it found instead of presenting app evidence as a complete inventory of installed apps."
+        },
+        {
+          "title": "Structured product data for prices and currency",
+          "body": "Where the page publishes structured product data, Store Analyzer reads the stated prices and currency from that data. These are values present in the sampled product markup, not a claim about other products, other markets, checkout totals, discounts applied later or historical pricing."
+        }
+      ]
+    },
+    {
+      "id": "sample-coverage",
+      "title": "Sample coverage: what the report can and cannot describe",
+      "body": "A storefront report is a report on a sample, not a crawl of an entire business. The coverage information in the report identifies which public pages and product samples were fetched for that run. Read it alongside the findings: a row about a product price or app trace applies to the evidence available in that sample, and the coverage record tells you which URLs stand behind it.",
+      "items": [
+        {
+          "title": "Which pages and products stand behind a finding",
+          "body": "Coverage records the pages and product samples actually included rather than implying that every page was visited. If you are checking whether a particular product template carries a signal, confirm that an appropriate product sample appears in the run. A homepage result alone cannot establish what a different template contains."
+        },
+        {
+          "title": "Why catalog-wide claims are excluded",
+          "body": "Two products from the same store can use different templates, publish different structured data or load different public assets. Sampling a small set of products cannot prove that every product behaves the same way. Findings therefore describe sampled public markup; they do not describe the store's full catalog, its unpublished products or pages that were never requested."
+        },
+        {
+          "title": "When to check more than the sampled markup",
+          "body": "Use the coverage record to decide whether the report answers your question or only part of it. For a client proposal, cite the sampled URLs with the exported report. For a broader template review, repeat the check with evidence from the template you care about, or inspect saved public HTML through the paste or file fallback where live fetching is not the right route."
+        }
+      ]
+    },
+    {
+      "id": "evidence-labels",
+      "title": "Observed, likely and unknown, in practice",
+      "body": "Every finding carries one of three evidence labels. The label tells you how strong the support is; the accompanying reason and source fragment let you decide whether that support is enough for your purpose. The label belongs to the individual finding, so one report can contain all three at once.",
+      "items": [
+        {
+          "title": "Observed: directly present in the fetched markup",
+          "body": "Observed means the value or signal is directly present in the HTML that was fetched. For example, structured product data states a price and currency, or markup directly identifies a theme. The report quotes the supporting fragment so you can match the conclusion back to the source. Observed is a statement about presence in that response, not a guarantee that every page or later response will be identical."
+        },
+        {
+          "title": "Likely: a strong indirect signal, with its reason",
+          "body": "Likely means the markup does not state the conclusion outright, but a strong indirect signal points to it. Public app asset filenames are a typical case: the asset is direct evidence of a trace, while the app association is an inference. The report shows the reason for that inference. Treat a likely finding as a lead to verify, especially before naming an app in client work."
+        },
+        {
+          "title": "Unknown: reported plainly, never guessed",
+          "body": "Unknown covers custom themes, missing signals and signals that are ambiguous or only appear behind client-side behavior. A custom theme may simply not expose a name or version in public source. Unknown is not a low-confidence name and does not mean the underlying thing does not exist. It means this public evidence cannot support a firmer answer, and Store Analyzer will not fill that gap."
+        }
+      ]
+    },
+    {
+      "id": "fetch-boundaries",
+      "title": "Fetch boundaries and what the analyzer never does",
+      "body": "The analyzer's boundaries are part of the evidence method, not an afterthought. Only public HTTPS storefront pages are requested, and fetching stays within those public storefront boundaries. If a storefront refuses access or blocks the request, the honest outcome is a refusal or an incomplete public sample, not a workaround.",
+      "items": [
+        {
+          "title": "Public storefronts only",
+          "body": "Store Analyzer does not access private sales records, real traffic data, admin data or hidden endpoints. Those are not alternative sources for the report; they are outside what the tool requests. Password protection, login requirements and access restrictions are respected rather than treated as obstacles to defeat."
+        },
+        {
+          "title": "No script execution, page rendering or block bypassing",
+          "body": "Fetched pages are not rendered and their scripts are not run. Store Analyzer reads returned markup rather than letting untrusted storefront code execute. It also never bypasses blocks. This explains why a signal that exists only after browser-side code runs may be missing from the evidence and can produce an unknown label."
+        },
+        {
+          "title": "What a blocked run does not prove",
+          "body": "A failed or restricted fetch says nothing about whether a store uses a particular theme or app. It only means the requested public evidence was not obtained. Use the built-in sample to inspect report structure, or paste or load saved public HTML when you legitimately have the page source available."
+        }
+      ]
+    },
+    {
+      "id": "scenarios-exports",
+      "title": "No estimates as measurement — and the one labeled scenario",
+      "body": "The report contains no traffic or revenue figures. Public storefront markup does not supply those measurements, so Store Analyzer does not present modeled substitutes as though it did. The only revenue calculation is the optional revenue scenario, and it is deliberately kept apart from observed findings.",
+      "items": [
+        {
+          "title": "The revenue scenario is your arithmetic, not our estimate",
+          "body": "You enter visits, conversion rate and average order value. The scenario multiplies visits × conversion rate × average order value and labels the result as a scenario: a labeled arithmetic illustration. Changing an input changes the illustration; none of those inputs is a measurement supplied by the storefront report. It is never merged into an evidence row or cited as observed performance."
+        },
+        {
+          "title": "Local comparison keeps separate runs in context",
+          "body": "Local comparison lets you compare report material on your own device without turning a later run into proof of sales impact. A changed theme label or newly visible asset is evidence of changed public markup; it is not evidence of a revenue change. Keep that distinction when reviewing before-and-after reports."
+        },
+        {
+          "title": "JSON and CSV export the evidence you can cite",
+          "body": "Export a report as JSON or CSV when you need to file it, hand it to a teammate or bring it into your own working document. Include the coverage information and labels with the findings. If you share the scenario too, keep its scenario label attached so a recipient cannot mistake your arithmetic for a measured result."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: from input to a checked report",
+      "body": "Here is how a typical run moves from input to conclusions, using the output shapes Store Analyzer produces. The point is not a particular store's result; it is how to read the relationship between an input, a label and its evidence. Start on the [homepage analyzer](/) with a public storefront URL, or choose its built-in sample if you want to inspect the format first.",
+      "items": [
+        {
+          "title": "Step 1 — Input and returned coverage",
+          "body": "Input: one public HTTPS storefront URL. Output to check first: the coverage entry, which records the public pages and product samples used. If you expected product-level evidence, confirm that a product sample is represented before interpreting product price rows. Do not expand a homepage-only observation into a statement about every template."
+        },
+        {
+          "title": "Step 2 — A theme row you can trace",
+          "body": "A report row may read in substance: “Theme name — observed,” with a quoted theme marker from the returned HTML as its source. Your check is straightforward: open the snippet, find the name in it, and confirm that the row reports what that fragment states. If the corresponding version row says unknown, that is not a contradiction. The name was exposed while a version string was not."
+        },
+        {
+          "title": "Step 3 — An app trace with an inference attached",
+          "body": "Another row may read in substance: “App evidence — likely,” supported by a public script or asset filename and a reason explaining the association. The file's presence is the checkable part; the app's involvement is the inference. For an important claim, open the quoted evidence and corroborate it on the relevant public page rather than repeating the app name as certain."
+        },
+        {
+          "title": "Step 4 — Fix the four common reading mistakes",
+          "body": "Do not rewrite unknown as “none”: it means unsupported by this sample. Do not treat a product price as catalog-wide pricing: check the sampled product URLs. Do not infer an app is inactive merely because its trace is absent: scripts may not appear in the sampled markup or may load only through client-side code. And do not paste the revenue scenario into a report summary as estimated revenue; cite it, if at all, only as your own labeled assumptions."
+        }
+      ]
+    },
+    {
+      "id": "try-the-tools",
+      "title": "Put the method to work",
+      "body": "When you are ready to check real markup, run a live check in the [homepage analyzer](/) and read the labels together with their source snippets. If theme identification is the specific job, the [Shopify theme detector](/shopify-theme-detector/) walks through that workflow with more focus on theme name and version signals. For the broader storefront checklist, open the [Shopify store checker](/shopify-store-checker/). Each route applies the same basic rule: show what supports the finding, and say unknown when public evidence runs out."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does Store Analyzer report unknown instead of making a best guess?",
+      "answer": "Because a guessed name or version cannot be verified against public evidence. Unknown preserves the difference between a signal the report can support and a conclusion you would have to assume. It also tells you where manual inspection or additional source material is needed."
+    },
+    {
+      "question": "What does sample coverage mean when I read a report?",
+      "answer": "It means the conclusions are anchored to the pages and product samples listed for that run. Use that list to judge whether the report covers the template or product you care about. It is context for interpreting each finding, not a measure of the store's total catalog size."
+    },
+    {
+      "question": "Why are there no traffic or revenue numbers in the report?",
+      "answer": "Those figures are not measurements available in the public storefront markup Store Analyzer uses. Publishing a plausible-looking number would turn an assumption into a claim of fact, which is the practice this report is designed to avoid."
+    },
+    {
+      "question": "When is the labeled revenue scenario useful?",
+      "answer": "It is useful for planning questions where you already have your own assumptions and want to test how sensitive an arithmetic outcome is to them. It can frame a discussion about inputs to validate with real business analytics. It is not useful as evidence about what a store currently earns or how many visitors it receives."
+    },
+    {
+      "question": "Can I use Store Analyzer without a live fetch?",
+      "answer": "Yes. The homepage workspace offers a built-in sample and local paste or file fallback for saved public HTML, so you can inspect a report or work with markup you already have. Apply the same labels and coverage checks to that input as you would to a live run."
+    }
+  ]
+}

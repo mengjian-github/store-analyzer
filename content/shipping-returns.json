@@ -48,7 +48,7 @@
     {
       "id": "analyzed-stores",
       "title": "What about the stores you analyze?",
-      "body": "This page is about our own delivery. If you came here wondering whether a report covers a store's shipping and returns promises, the honest answer is no, not directly. Store Analyzer reads public markup only: it reports the platform it observes, theme and app evidence, and the product prices and currency the store's structured data exposes, each labeled observed, likely or unknown. A store's delivery estimates and return windows usually live outside what its public markup shows, so those findings stay unknown rather than guessed. To verify a specific store's shipping and returns terms, read the policy page the store itself publishes; our reports tell you which pages exist, not what they promise."
+      "body": "This page is about our own delivery. If you came here wondering whether a report covers a store's shipping and returns promises, the honest answer is no, not directly. Store Analyzer reads public markup only: it reports the platform it observes, theme and app evidence, and the product prices and currency the store's structured data exposes, each labeled observed, likely or unknown — the [methodology page](/methodology/) explains exactly how those labels are earned. A store's delivery estimates and return windows usually live outside what its public markup shows, so those findings stay unknown rather than guessed. To verify a specific store's shipping and returns terms, read the policy page the store itself publishes; our reports tell you which pages exist, not what they promise."
     },
     {
       "id": "where-things-live",
