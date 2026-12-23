@@ -31,8 +31,10 @@ a:hover{color:#A6CDDD;}
 .sa-mode{background:var(--surface-alt);border:2px solid var(--line);color:var(--text);border-radius:var(--radius-control);min-height:44px;padding:0 18px;cursor:pointer;font:inherit;font-weight:500;letter-spacing:.01em;transition:background-color 120ms ease,border-color 120ms ease,color 120ms ease;}
 .sa-mode:hover{border-color:var(--signal-observed);background:#1A2027;}
 .sa-mode:active{background:#12171D;border-color:#12171D;transform:translateY(1px);}
-.sa-mode.is-active,.sa-mode[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700;box-shadow:inset 0 0 0 2px rgba(23,19,10,.35);}
-.sa-mode.is-active:hover,.sa-mode[aria-pressed="true"]:hover{background:#D99E2B;border-color:#D99E2B;color:var(--on-accent);}
+/* The selected mode reads apart from the rest by border colour, text colour
+   and weight — a tonal state, so the run button stays the one solid accent. */
+.sa-mode.is-active,.sa-mode[aria-pressed="true"]{background:#1A2027;border-color:var(--accent);color:var(--accent);font-weight:700;box-shadow:inset 0 0 0 1px rgba(242,179,61,.35);}
+.sa-mode.is-active:hover,.sa-mode[aria-pressed="true"]:hover{background:#1F2630;border-color:#D99E2B;color:#D99E2B;}
 .sa-mode:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 
 /* Working state: one bar for the whole job plus stage chips that tick off. */
@@ -110,11 +112,15 @@ li[data-stage="run"]{color:var(--text);}
 .ss-progress::-moz-progress-bar{background:var(--accent);}
 .ss-actions-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:14px;border-top:1px solid var(--line);}
 .sa-linklike{background:none;border:0;padding:0;color:var(--signal-observed);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left;}
+/* The sample action reads as a control, not as body text: it keeps a real
+   underline (thicker than the default 3px) so it still reads as a link. */
+.sa-sample{text-decoration:underline;text-underline-thickness:2px;text-underline-offset:4px;}
 .ss-inputmodes{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:14px;}
 .ss-field-hint{color:var(--text-quiet);font-size:14px;margin:6px 0 0;}
 .ss-error-line{color:var(--error);font-size:15px;margin:10px 0 0;}
 .ss-compare td,.ss-compare th{font-size:15px;}
 .ss-count{font-variant-numeric:tabular-nums;}
+.ss-page-updated{display:inline-block;color:var(--text-quiet);font-size:14px;}
 `;
 
 export const recipeStyles = recipe + "\n" + additions;

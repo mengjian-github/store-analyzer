@@ -20,6 +20,12 @@ export default function PricingPage({ route, content, config }: PageProps) {
       <main id="main">
         <Section id="plans" title={content.h1} lead={content.heroText} level={1}>
           <p>{lead?.body}</p>
+          {route.lastModified ? (
+            <p className="ss-page-updated">
+              Last updated{" "}
+              <time dateTime={route.lastModified}>{route.lastModified}</time>
+            </p>
+          ) : null}
           <Plans
             periods={{ month: "Monthly", year: "Yearly", label: "Billing period" }}
             defaultPeriod="month"
@@ -58,7 +64,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
               terms="billed $90/yr — save $18 a year"
               billing="year"
               featured
-              features={["25 analyses a month", "Every run saved with change diffs", "Compare 2 stores side by side", "Export reports as JSON and CSV"]}
+              features={["Everything in the monthly Studio plan"]}
               action={<span className="ss-secondary ss-coming-soon" aria-disabled="true">Coming soon</span>}
             />
             <PlanCard
@@ -67,7 +73,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
               period="per month, billed yearly"
               terms="billed $190/yr — save $38 a year"
               billing="year"
-              features={["Everything in Pro", "40 store pages read per run", "Compare 4 stores side by side", "Report history kept on your account"]}
+              features={["Everything in the monthly Studio plan"]}
               action={<span className="ss-secondary ss-coming-soon" aria-disabled="true">Coming soon</span>}
             />
           </Plans>

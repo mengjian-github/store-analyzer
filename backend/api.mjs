@@ -333,10 +333,12 @@ async function handlePay(request, env, path, url) {
 
 // ---------- /api/_site/* ----------
 async function handleSite(request, env, path) {
+  const url = new URL(request.url);
   if (path === "/api/_site/contact") {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
     if (!await rateLimit(env, request, "contact", 5)) return json({ error: "rate_limited" }, 429);
     const body = await request.json().catch(() => null);
+    const name = String(body?.name ?? "").trim().slice(0, 200);
     const email = String(body?.email ?? "").trim();
     const message = String(body?.message ?? "").trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || message.length > 5000) {
@@ -344,9 +346,12 @@ async function handleSite(request, env, path) {
     }
     if (!env.DB) return json({ ok: false, error: "backend_unavailable" }, 503);
     const ipHash = await sha256Hex(clientIp(request));
+    const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)))
+      .map((byte) => byte.toString(16).padStart(2, "0")).join("");
+    const payload = JSON.stringify({ name, email, message });
     await env.DB.prepare(
-      "INSERT INTO shipsite_contact_messages (id, email, message, ip_hash, created_at) VALUES (?1, ?2, ?3, ?4, ?5)",
-    ).bind(crypto.randomUUID(), email, message, ipHash, new Date().toISOString()).run();
+      "INSERT INTO shipsite_contact_messages (id, path, payload, email, message, ip_hash, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+    ).bind(id, url.pathname, payload, email, message, ipHash, new Date().toISOString()).run();
     return json({ ok: true, received: true });
   }
   if (path === "/api/_site/events") {

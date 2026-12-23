@@ -84,19 +84,27 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name.\n\nThe switch is the one control beside the upload area; leaving it on is what allows a stored copy to outlive the job, and turning it off means no copy survives the run at all. Either way the summary the site keeps carries no file name and no content — a job's length, its format and whether it succeeded, so the service can count runs against plan limits and notice failures. Files under a paid plan's saved-report feature are kept only as the report itself, not as the original file.",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control decides how long a copy of your file lives:",
       "items": [
         {
-          "title": "The switch beside upload",
-          "body": "On by default: the file is kept at most 7 days for quality testing, then deleted automatically. Off: it is deleted as soon as the job finishes."
+          "title": "Switch on (the default)",
+          "body": "A file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, then deleted automatically — the deletion is checked. Leaving it on is what allows a stored copy to outlive the job."
+        },
+        {
+          "title": "Switch off",
+          "body": "The file is deleted as soon as the job finishes; no copy survives the run at all."
         },
         {
           "title": "What runs on your device",
-          "body": "Uploads no file at all; only the anonymous job summary (length, format, success) reaches the site."
+          "body": "Uploads no file at all — processing on your device never sends one."
         },
         {
-          "title": "What is never recorded",
-          "body": "A file's content or its name — in either mode, for either plan."
+          "title": "What the site records",
+          "body": "Only an anonymous summary of each job — its length, format and whether it succeeded, so the service can count runs against plan limits and notice failures. Never a file's content or its name, in either mode."
+        },
+        {
+          "title": "Saved reports on a paid plan",
+          "body": "Kept only as the report itself, never as the original file."
         }
       ]
     }
