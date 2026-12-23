@@ -451,10 +451,11 @@ export async function handlePay(request, env, path, url) {
     if (!env.DB) return json({ error: "backend_unavailable" }, 503);
     // Create a Stripe Checkout session for the tier's price; the checkout
     // completes through Stripe's hosted page and /api/pay/webhook grants it.
-    const period = url.searchParams.get("period") === "annual" ? "annual" : "monthly";
+    const isAnnual = url.searchParams.get("period") === "annual";
+    const period = isAnnual ? "year" : "month";
     const annualTier = TIERS[`${tier}-annual`];
-    if (period === "annual" && !annualTier) return json({ error: "unknown_plan" }, 400);
-    const chargeTier = period === "annual" ? `${tier}-annual` : tier;
+    if (isAnnual && !annualTier) return json({ error: "unknown_plan" }, 400);
+    const chargeTier = isAnnual ? `${tier}-annual` : tier;
     // The price ids come from wrangler.toml vars per environment: the preview
     // charges the test-mode prices, production the live ones.
     const priceId = env[`STRIPE_PRICE_${chargeTier.toUpperCase().replace(/-/g, "_")}`];

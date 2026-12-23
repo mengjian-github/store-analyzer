@@ -82,8 +82,7 @@
             ],
             "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-22"
+        ]
       }
     },
     {
@@ -116,12 +115,11 @@
             "cells": [
               "Unknown",
               "The markup shows nothing usable — no guessing.",
-              "Ask the store owner"
-            ]
-          }
-        ],
-        "lastCheckedAt": "2026-12-22"
-      },
+                "Ask the store owner"
+              ]
+            }
+          ]
+        },
       "steps": [
         {
           "title": "Observed",
