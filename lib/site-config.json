@@ -2319,6 +2319,7 @@
     }
   ],
   "footerNote": "Store Analyzer is an independent site run by its owner, with no affiliation to Shopify or any theme or app maker it reports on. Reports read public storefront markup only and never estimate sales, traffic or a store's private catalog.",
+  "contactEmail": "hello@store-analyzer.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -2326,6 +2327,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-41CG0XFFC7",
     "clarity": "zx222qu0wt",
