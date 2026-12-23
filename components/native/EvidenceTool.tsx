@@ -10,6 +10,7 @@ import { analyzePages, reportToCsv, reportToJson } from "@/lib/evidence.mjs";
 import { SAMPLE_STORE_HTML, SAMPLE_STORE_NAME, SAMPLE_STORE_URL } from "@/lib/sample-store";
 import type { UiStrings } from "@/lib/ui-strings";
 import { Fields, Field, Dropzone, PrimaryAction, Section } from "@/components/Layout";
+import { track } from "@/lib/shipsite-events";
 
 export type Variant = "report" | "theme" | "apps" | "checklist";
 
@@ -146,6 +147,10 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
   }, [stopClock, t]);
 
   const runLocal = useCallback((sourceLabel: string, html: string, sourceUrl: string) => {
+    track("tool_used", {
+      variant,
+      mode: sourceLabel === SAMPLE_STORE_NAME ? "sample" : sourceLabel === "pasted page" ? "paste" : "file",
+    });
     setState("working");
     setError(null);
     setReport(null);
@@ -165,6 +170,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
   const runUrl = useCallback(async () => {
     const problem = checkPublicUrl(url);
     if (problem) { fail(problem); return; }
+    track("tool_used", { variant, mode: "url" });
     const target = url.trim().startsWith("http") ? url.trim() : `https://${url.trim()}`;
     setState("working");
     setError(null);
@@ -439,6 +445,9 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                 {t.runAgain}
               </button>
             </div>
+            <p className="sa-note sa-feedback">
+              Did this report help? <a href="/contact/">Tell us what you think</a>
+            </p>
             {saved ? (
               <div className="sa-compare">
                 <h3>{t.compareLabel}</h3>

@@ -4,7 +4,13 @@ import Link from "next/link";
 import { Section, Plans, PlanCard, Faq } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ContentSections } from "./SectionFlow";
+import { analyzePages } from "@/lib/evidence.mjs";
+import { SAMPLE_STORE_URL, SAMPLE_STORE_HTML } from "@/lib/sample-store";
 import type { PageProps } from "./page-props";
+
+// The reproducible sample: the same deterministic report the home tool's
+// "Try the sample" runs, computed here from the same built-in store markup.
+const SAMPLE_REPORT = analyzePages([{ url: SAMPLE_STORE_URL, html: SAMPLE_STORE_HTML }], { variant: "report" });
 
 // Free-first launch: no checkout links until the payment platform is connected.
 // Paid plans stay listed as "Coming soon" with nothing to buy today.
@@ -26,6 +32,39 @@ export default function PricingPage({ route, content, config }: PageProps) {
               <time dateTime={route.lastModified}>{route.lastModified}</time>
             </p>
           ) : null}
+          <div>
+            <h2>What a paid plan adds, on a report you can reproduce</h2>
+            <p>
+              This is the real report the free tool produces for its built-in sample store —
+              the same rows you get in seconds at home. Run it yourself with one click, then
+              read below what Pro and Studio add on top of exactly this output.
+            </p>
+            <p>
+              <a href="/#analyzer">Run this sample yourself →</a>
+            </p>
+            <div className="ss-scroll">
+              <table>
+                <caption>Sample report: {SAMPLE_REPORT.sourceUrl} — {SAMPLE_REPORT.rows.length} checks</caption>
+                <thead><tr><th>Checked area</th><th>What the markup shows</th><th>Confidence</th></tr></thead>
+                <tbody>
+                  {SAMPLE_REPORT.rows.slice(0, 6).map((row) => (
+                    <tr key={row.area + row.label}>
+                      <th scope="row">{row.label}</th>
+                      <td>{row.finding}</td>
+                      <td>{row.confidence}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Paid tiers are about keeping and comparing these reports, not about reading
+              more of this one store: Pro saves every run and shows what changed between
+              two reports of the same store — did the theme version move, did an app
+              disappear; Studio keeps that history on your account and puts up to four
+              stores side by side against this same checklist.
+            </p>
+          </div>
           <Plans
             periods={{ month: "Monthly", year: "Yearly", label: "Billing period" }}
             defaultPeriod="month"
@@ -42,7 +81,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
               name="Pro"
               price="$1"
               period="first month"
-              terms={<>then <s>$9/mo</s> $9/mo · cancel anytime</>}
+              terms={<>then $9/mo · cancel anytime</>}
               billing="month"
               featured
               features={["25 analyses a month", "Every run saved with change diffs", "Compare 2 stores side by side", "Export reports as JSON and CSV"]}
@@ -52,7 +91,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
               name="Studio"
               price="$1"
               period="first month"
-              terms={<>then <s>$19/mo</s> $19/mo · cancel anytime</>}
+              terms={<>then $19/mo · cancel anytime</>}
               billing="month"
               features={["Everything in Pro", "40 store pages read per run", "Compare 4 stores side by side", "Report history kept on your account"]}
               action={<span className="ss-secondary ss-coming-soon" aria-disabled="true">Coming soon</span>}

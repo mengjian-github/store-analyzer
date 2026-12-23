@@ -49,3 +49,14 @@
   --radius-panel: var(--radius-panel);
   --radius-control: var(--radius-control);
 }
+
+/* Feedback invitation after a successful report run: small, quiet, never a
+   result — a note, not part of the tool's output. */
+.sa-feedback {
+  margin-block-start: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--text-quiet);
+}
+.sa-feedback a {
+  color: inherit;
+}
