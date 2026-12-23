@@ -67,9 +67,11 @@ async function sessionOf(env, request) {
 // states the same numbers, and /api/pay/plan reports them per tier so QA can
 // diff the two.
 const TIERS = {
-  free: { label: "Free", priceMonthly: 0, analysesPerMonth: 25, savedReports: 1, comparisonStores: 0 },
-  pro: { label: "Pro", priceMonthly: 9, analysesPerMonth: 500, savedReports: 500, comparisonStores: 2 },
-  studio: { label: "Studio", priceMonthly: 19, analysesPerMonth: 2000, savedReports: 5000, comparisonStores: 10 },
+  free: { label: "Free", priceMonthly: 0, period: "month", analysesPerMonth: 25, savedReports: 1, comparisonStores: 0 },
+  pro: { label: "Pro", priceMonthly: 9, period: "month", analysesPerMonth: 500, savedReports: 500, comparisonStores: 2 },
+  "pro-annual": { label: "Pro Annual", priceAnnual: 90, period: "year", analysesPerMonth: 500, savedReports: 500, comparisonStores: 2 },
+  studio: { label: "Studio", priceMonthly: 19, period: "month", analysesPerMonth: 2000, savedReports: 5000, comparisonStores: 10 },
+  "studio-annual": { label: "Studio Annual", priceAnnual: 190, period: "year", analysesPerMonth: 2000, savedReports: 5000, comparisonStores: 10 },
 };
 
 // ---------- /api/analyze/url ----------
@@ -228,6 +230,202 @@ const safeParse = (value) => { try { return JSON.parse(value); } catch { return 
 const payKey = (env, mode) =>
   mode === "test" ? env.PAYMENT_TEST_SECRET_KEY : env.PAYMENT_SECRET_KEY;
 
+// Every payment object this site issues carries these. A callback or relay
+// event that does not name this project's id, or names a different one, is
+// acknowledged and ignored: it belongs to some other site on the same
+// account. The project id is always this site's own env var, never a value
+// read off the event.
+const projectOf = (env) => String(env.SHIPSITE_PROJECT_ID ?? "").trim() || null;
+
+function metadataHasProject(obj, project) {
+  if (!project) return false;
+  const meta = obj?.metadata;
+  if (!meta) return false;
+  return String(meta.shipsite_project_id ?? "").trim() === project;
+}
+
+// The checkout session (or subscription, or payment intent) this event
+// belongs to must be one of ours: its metadata names this project, and when
+// the parent is a checkout session its metadata names the same project too.
+function eventBelongsToProject(event, project) {
+  const obj = event?.data?.object;
+  if (!obj) return false;
+  if (!metadataHasProject(obj, project)) {
+    // invoice / subscription / payment_intent events carry the parent
+    // checkout session on the invoice's parent metadata.
+    const parent = obj.parent?.payment_intent?.checkout_session?.metadata
+      ?? obj.parent?.checkout_session?.metadata
+      ?? obj.subscription_details?.metadata;
+    if (!metadataHasProject(parent, project)) return false;
+  }
+  return true;
+}
+
+// Constant-time hex comparison: a signature check must not leak, byte by
+// byte, how much of a guess was right.
+function timingSafeEqualHex(a, b) {
+  const x = String(a);
+  const y = String(b);
+  const len = Math.max(x.length, y.length);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < len; i += 1) {
+    diff |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
+  }
+  return diff === 0;
+}
+
+// Verify a Stripe-Signature header over the exact raw body: every v1
+// candidate is an HMAC-SHA256 of "<timestamp>.<raw body>", and the
+// timestamp has to be inside the freshness window. Verification happens
+// before anything on the payload is read; a missing secret fails closed.
+async function verifyStripeSignature(header, rawBody, secret, toleranceSeconds = 300) {
+  if (!secret) return { ok: false, status: 403, error: "relay_secret_missing" };
+  const parts = new Map();
+  for (const piece of String(header ?? "").split(",")) {
+    const at = piece.indexOf("=");
+    if (at < 0) continue;
+    const key = piece.slice(0, at).trim();
+    const value = piece.slice(at + 1).trim();
+    if (value) parts.set(key, [...(parts.get(key) ?? []), value]);
+  }
+  const timestamps = parts.get("t") ?? [];
+  const signatures = parts.get("v1") ?? [];
+  if (timestamps.length !== 1 || signatures.length < 1) {
+    return { ok: false, status: 400, error: "invalid_signature_header" };
+  }
+  const t = Number(timestamps[0]);
+  if (!Number.isInteger(t)) return { ok: false, status: 400, error: "invalid_signature_header" };
+  const ageSeconds = Math.abs(Math.floor(Date.now() / 1000) - t);
+  if (ageSeconds > toleranceSeconds) return { ok: false, status: 400, error: "signature_expired" };
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signed = await crypto.subtle.sign("HMAC", key, encoder.encode(`${t}.${rawBody}`));
+  const expected = [...new Uint8Array(signed)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  for (const candidate of signatures) {
+    if (timingSafeEqualHex(candidate, expected)) return { ok: true, t };
+  }
+  return { ok: false, status: 401, error: "signature_mismatch" };
+}
+
+// The host the relay probe must name: the configured site hostname, scheme
+// never included, never a value echoed back from the probe itself.
+const hostOf = (maybeUrl) => {
+  try { return new URL(String(maybeUrl)).hostname.toLowerCase(); } catch { return null; }
+};
+const relayProject = (env) => projectOf(env);
+const relayHost = (env) => hostOf(env.NEXT_PUBLIC_SITE_URL);
+
+// One idempotent, atomic grant (or revoke) keyed by provider, provider order
+// and event kind. Both the signed webhook and the signed relay call this, so
+// a purchase fulfilled through one path can never be granted a second time
+// through the other. A probe never reaches this.
+async function applyPaymentEvent(env, event, source) {
+  const obj = event?.data?.object ?? {};
+  const orderId = typeof obj.id === "string" && obj.id ? obj.id : null;
+  const kind = String(event.type ?? "");
+  if (!orderId) return { ok: false, ignored: "missing_id" };
+  if (!env.DB) return { ok: false, ignored: "backend_unavailable" };
+
+  // Replay: the same provider order + event kind is processed once, however
+  // often it arrives, from either path.
+  const inserted = await env.DB.prepare(
+    "INSERT INTO shipsite_payment_events (provider, order_id, kind, created_at) VALUES ('stripe', ?1, ?2, ?3) ON CONFLICT DO NOTHING",
+  ).bind(orderId, kind, new Date().toISOString()).run().catch(() => null);
+  if (!inserted || (inserted.meta?.changes ?? 0) === 0) return { ok: true, deduped: true };
+
+  // Project stamp: an event whose objects do not name this project belongs to
+  // another site on the same account — acknowledge, no side effects.
+  if (!eventBelongsToProject(event, projectOf(env))) return { ok: true, ignored: "project_mismatch" };
+
+  // Live mode: when this environment charges with live keys, a test-mode
+  // event never grants anything.
+  if (event.livemode === false && payMode(env) === "live") return { ok: true, ignored: "test_event_in_live" };
+
+  const meta = obj.metadata
+    ?? obj.subscription_details?.metadata
+    ?? obj.parent?.payment_intent?.checkout_session?.metadata
+    ?? obj.parent?.checkout_session?.metadata
+    ?? {};
+  const accountId = meta.account_id ?? obj.client_reference_id ?? null;
+  const tier = meta.tier ?? null;
+  const period = meta.period ?? TIERS[tier]?.period ?? "monthly";
+  if (kind === "charge.refunded" || kind === "refund.updated") {
+    // Refund: revoke by refund id, deduplicated per refund.
+    const refundId = obj.refunds?.data?.[0]?.id ?? obj.refund?.id ?? orderId;
+    const refundSeen = await env.DB.prepare(
+      "INSERT INTO shipsite_payment_events (provider, order_id, kind, created_at) VALUES ('stripe', ?1, 'refund', ?2) ON CONFLICT DO NOTHING",
+    ).bind(refundId, new Date().toISOString()).run().catch(() => null);
+    if (!refundSeen || (refundSeen.meta?.changes ?? 0) === 0) return { ok: true, deduped: true };
+    if (accountId) await env.DB.prepare("DELETE FROM plans WHERE account_id = ?1").bind(accountId).run();
+    await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE provider = 'stripe' AND provider_order_id IN (?1, ?2)")
+      .bind(orderId, obj.payment_intent ?? "").run();
+    return { ok: true, action: "refunded", refundId };
+  }
+  if (kind === "customer.subscription.deleted") {
+    if (accountId) await env.DB.prepare("DELETE FROM plans WHERE account_id = ?1").bind(accountId).run();
+    await env.DB.prepare("UPDATE orders SET status = 'cancelled' WHERE provider = 'stripe' AND provider_order_id = ?1").bind(orderId).run();
+    return { ok: true, action: "cancelled" };
+  }
+  // A grant needs a durable order, a purchaser, a plan, and a currency and
+  // amount that match what the checkout recorded.
+  const paid = obj.amount_total ?? obj.amount_paid ?? obj.amount ?? null;
+  const currency = String(obj.currency ?? meta.currency ?? "usd").toUpperCase();
+  const order = await env.DB.prepare(
+    "SELECT id, account_id, tier, period, amount_usd, currency, status FROM orders WHERE provider = 'stripe' AND provider_order_id = ?1",
+  ).bind(orderId).first().catch(() => null);
+  const checkoutId = obj.parent?.payment_intent?.checkout_session?.id ?? obj.parent?.checkout_session?.id ?? orderId;
+  const durable = order ?? (checkoutId ? await env.DB.prepare(
+    "SELECT id, account_id, tier, period, amount_usd, currency, status FROM orders WHERE provider = 'stripe' AND provider_order_id = ?1",
+  ).bind(checkoutId).first().catch(() => null) : null);
+  if (!durable || !accountId || !tier || !TIERS[tier]) return { ok: true, ignored: "unmatched_order" };
+  if (durable.status !== "pending" && durable.status !== "open") return { ok: true, ignored: "already_settled" };
+  if (durable.currency.toUpperCase() !== currency || Math.abs(Number(durable.amount_usd) - Number(paid) / 100) > 0.001) {
+    return { ok: true, ignored: "amount_mismatch" };
+  }
+  await env.DB.prepare(
+    `INSERT INTO plans (account_id, tier, period, provider, provider_order_id, granted_at)
+     VALUES (?1, ?2, ?3, 'stripe', ?4, ?5)
+     ON CONFLICT (account_id) DO UPDATE SET tier = excluded.tier, period = excluded.period,
+       provider = excluded.provider, provider_order_id = excluded.provider_order_id, granted_at = excluded.granted_at`,
+  ).bind(accountId, tier, period, orderId, new Date().toISOString()).run();
+  await env.DB.prepare("UPDATE orders SET status = 'paid', metadata = ?2 WHERE id = ?1")
+    .bind(durable.id, JSON.stringify({ fulfilled_via: source, event: kind })).run();
+  return { ok: true, action: "granted", tier, period };
+}
+
+// POST /api/pay/relay — Shipsite's relay probe and a signed mirror of the
+// webhook events. Fails closed without OWNER_RELAY_SECRET, verifies the
+// Stripe-Signature (freshness, then constant-time HMAC) before anything on
+// the payload is read, and never grants from an unverified body.
+export async function handlePayRelay(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const secret = env.OWNER_RELAY_SECRET;
+  if (!secret) return json({ error: "relay_secret_missing" }, 503);
+  const raw = await request.text();
+  const verified = await verifyStripeSignature(request.headers.get("Stripe-Signature"), raw, secret);
+  if (!verified.ok) return json({ error: verified.error }, verified.status);
+  let event; try { event = JSON.parse(raw); } catch { return json({ error: "invalid_payload" }, 400); }
+
+  const type = event?.type;
+  // The signed probe is answered before any transaction validation and never
+  // touches business data: both fields are compared to the configuration.
+  if (type === "shipsite.relay.probe") {
+    const host = relayHost(env);
+    const project = relayProject(env);
+    const hostOk = Boolean(host) && String(event.host ?? "").toLowerCase() === host;
+    const projectOk = Boolean(project) && String(event.project ?? "").trim() === project;
+    if (!hostOk || !projectOk) return json({ error: "relay_forbidden" }, 403);
+    return new Response(null, { status: 204, headers: { "X-Shipsite-Relay-Host": host } });
+  }
+
+  // Real events: an id on the transaction object is required, then the same
+  // verified, idempotent fulfillment the webhook uses.
+  const obj = event?.data?.object ?? {};
+  if (typeof obj.id !== "string" || !obj.id) return json({ error: "missing_transaction_id" }, 400);
+  await applyPaymentEvent(env, event, "relay");
+  return new Response(null, { status: 204 });
+}
+
 function payMode(env) {
   const test = env.PAYMENT_TEST_SECRET_KEY;
   const live = env.PAYMENT_SECRET_KEY;
@@ -236,8 +434,12 @@ function payMode(env) {
   return test ? "test" : live ? "live" : null;
 }
 
-async function handlePay(request, env, path, url) {
+export async function handlePay(request, env, path, url) {
   const mode = payMode(env);
+  if (path === "/api/pay/relay") {
+    if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    return handlePayRelay(request, env);
+  }
   if (path === "/api/pay/plan") return json({ tiers: TIERS, mode: mode ?? "setup", keysBound: Boolean(mode) });
   if (path === "/api/pay/checkout") {
     if (!mode) return json({ error: "stripe_not_connected" }, 503);
@@ -257,6 +459,13 @@ async function handlePay(request, env, path, url) {
     // charges the test-mode prices, production the live ones.
     const priceId = env[`STRIPE_PRICE_${chargeTier.toUpperCase().replace(/-/g, "_")}`];
     const couponId = period === "monthly" ? env[`STRIPE_COUPON_${tier.toUpperCase()}`] : null;
+    // One-time packs are charged in payment mode; recurring plans in
+    // subscription mode. The interval is fixed by the plan, so a request for
+    // the wrong period is rejected before anything is created.
+    if (period !== TIERS[chargeTier].period) return json({ error: "wrong_interval" }, 400);
+    // Every plan in the contract is recurring: monthly and annual alike run
+    // in subscription mode. One-time packs would use payment mode; none exist.
+    const payFormMode = "subscription";
     // The intro price is for first-time customers only: a returning buyer
     // checks out at the regular price.
     const isReturning = couponId
@@ -264,7 +473,7 @@ async function handlePay(request, env, path, url) {
       : true;
     const origin = new URL(request.url).origin;
     const form = new URLSearchParams({
-      mode: "subscription",
+      mode: payFormMode,
       "line_items[0][quantity]": "1",
       success_url: `${origin}/api/pay/return?tier=${tier}`,
       cancel_url: `${origin}/pricing/?checkout=cancelled`,
@@ -276,11 +485,11 @@ async function handlePay(request, env, path, url) {
     });
     if (priceId) form.set("line_items[0][price]", priceId);
     else {
-      const amountCents = TIERS[chargeTier].priceMonthly * 100;
+      const amountCents = (isAnnual ? TIERS[chargeTier].priceAnnual : TIERS[chargeTier].priceMonthly) * 100;
       form.set("line_items[0][price_data][currency]", "usd");
       form.set("line_items[0][price_data][product_data][name]", `Store Analyzer ${TIERS[chargeTier].label}`);
       form.set("line_items[0][price_data][unit_amount]", String(amountCents));
-      form.set("line_items[0][price_data][recurring][interval]", period === "annual" ? "year" : "month");
+      if (isAnnual) form.set("line_items[0][price_data][recurring][interval]", "year");
     }
     if (couponId && !isReturning) form.set("discounts[0][coupon]", couponId);
     const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
@@ -303,19 +512,8 @@ async function handlePay(request, env, path, url) {
       .then((sig) => [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join(""));
     if (!parts.t || parts.v1 !== expected) return new Response("bad signature", { status: 400 });
     let event; try { event = JSON.parse(raw); } catch { return new Response("bad payload", { status: 400 }); }
-    if (event.type === "checkout.session.completed" && env.DB) {
-      const sessionObj = event.data?.object ?? {};
-      const accountId = sessionObj.metadata?.account_id ?? sessionObj.client_reference_id;
-      const tier = sessionObj.metadata?.tier;
-      if (accountId && tier && TIERS[tier]) {
-        await env.DB.prepare(
-          `INSERT INTO plans (account_id, tier, period, provider, provider_order_id, granted_at)
-           VALUES (?1, ?2, 'monthly', 'stripe', ?3, ?4)
-           ON CONFLICT (account_id) DO UPDATE SET tier = excluded.tier, provider = excluded.provider,
-             provider_order_id = excluded.provider_order_id, granted_at = excluded.granted_at`,
-        ).bind(accountId, tier, sessionObj.id ?? null, new Date().toISOString()).run();
-      }
-    }
+    // Same verified, idempotent fulfillment the relay uses.
+    await applyPaymentEvent(env, event, "webhook").catch(() => null);
     return json({ received: true });
   }
   if (path === "/api/pay/return") {
