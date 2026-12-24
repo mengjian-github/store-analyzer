@@ -4,6 +4,7 @@
 // database degrades to fail-open rate limiting and an honest 503, never a
 // silent fallback.
 import { analyzePages } from "../lib/evidence.mjs";
+import { fulfillStripeEvent, fulfillmentResponse } from "../lib/pay-fulfill.mjs";
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -50,14 +51,27 @@ async function rateLimit(env, request, route, max, windowMs = 60_000) {
   }
 }
 
+// Current session from the shipsite_sessions table lib/shipsite-auth.mjs
+// writes (id, token_hash = SHA-256 hex of the shipsite_session cookie token,
+// user_sub, user_email, expires_at ISO). An expired row is signed out.
 async function sessionOf(env, request) {
-  const token = cookieOf(request, "sa_session");
+  const token = cookieOf(request, "shipsite_session");
   if (!token || !env.DB) return null;
   try {
-    return await env.DB.prepare(
-      `SELECT a.id, a.email, a.name, a.plan, s.token, s.expires_at FROM sessions s
-       JOIN accounts a ON a.id = s.account_id WHERE s.token = ?1 AND s.expires_at > ?2`,
-    ).bind(token, new Date().toISOString()).first();
+    const row = await env.DB.prepare(
+      "SELECT * FROM shipsite_sessions WHERE token_hash = ?1 AND expires_at > ?2",
+    ).bind(await sha256Hex(token), new Date().toISOString()).first();
+    if (!row) return null;
+    // Belt and braces: an expired row is signed out even if the store's
+    // comparison missed it (and lets the row be cleared on logout).
+    if (!row.expires_at || String(row.expires_at) <= new Date().toISOString()) return null;
+    return {
+      ...row,
+      id: row.user_sub,
+      email: row.user_email ?? "",
+      name: row.user_name ?? row.user_email ?? "",
+      plan: "free",
+    };
   } catch {
     return null;
   }
@@ -172,26 +186,34 @@ async function handleAuth(request, env, path) {
   }
   if (path === "/api/auth/me") {
     const session = await sessionOf(env, request);
-    if (!session) return json({ signed_in: false, plan: "free", analysis_limit: TIERS.free });
-    let plan = session.plan;
+    if (!session) return json({ signedIn: false }, 401);
+    let plan = "free";
     if (env.DB && session.id) {
-      const row = await env.DB.prepare("SELECT tier FROM plans WHERE account_id = ?1").bind(session.id).first().catch(() => null);
+      const row = await env.DB.prepare(
+        "SELECT plan_id AS tier FROM user_entitlements WHERE user_sub = ?1 AND status = 'active' ORDER BY granted_at DESC LIMIT 1",
+      ).bind(session.id).first().catch(() => null);
       plan = row?.tier ?? plan;
     }
     return json({
-      signed_in: true,
-      email: session.email,
-      name: session.name,
+      signedIn: true,
+      user: { email: session.email, name: session.name, picture: session.user_picture ?? null },
       plan,
-      analysis_limit: TIERS[plan] ?? TIERS.free,
+      subscription: plan !== "free",
     });
   }
   if (path === "/api/auth/logout") {
-    const token = cookieOf(request, "sa_session");
+    const token = cookieOf(request, "shipsite_session");
     if (token && env.DB) {
-      await env.DB.prepare("DELETE FROM sessions WHERE token = ?1").bind(token).run().catch(() => {});
+      await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?1")
+        .bind(await sha256Hex(token)).run().catch(() => {});
     }
-    return json({ signed_out: true }, 200, { "Set-Cookie": "sa_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax" });
+    const wantsJson = String(request.headers.get("Accept") ?? "").includes("application/json");
+    const res = wantsJson
+      ? json({ signedIn: false, signed_out: true })
+      : new Response(null, { status: 303, headers: { Location: "/" } });
+    res.headers.append("Set-Cookie", "shipsite_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax");
+    res.headers.append("Set-Cookie", "shipsite_session_hint=; Path=/; Max-Age=0; SameSite=Lax");
+    return res;
   }
   return json({ error: "not_found" }, 404);
 }
@@ -513,9 +535,15 @@ export async function handlePay(request, env, path, url) {
       .then((sig) => [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join(""));
     if (!parts.t || parts.v1 !== expected) return new Response("bad signature", { status: 400 });
     let event; try { event = JSON.parse(raw); } catch { return new Response("bad payload", { status: 400 }); }
-    // Same verified, idempotent fulfillment the relay uses.
-    await applyPaymentEvent(env, event, "webhook").catch(() => null);
-    return json({ received: true });
+    // fulfillStripeEvent is the shared fulfillment both this webhook and the
+    // platform relay use; it is already verified here and dedupes by effect
+    // and Stripe event id. {received:true} only after the DB writes commit.
+    try {
+      const result = await fulfillStripeEvent(event, env);
+      return fulfillmentResponse(result);
+    } catch {
+      return new Response("fulfillment failed", { status: 500 });
+    }
   }
   if (path === "/api/pay/return") {
     // A visitor opening a backend address gets a page or a redirect, never raw JSON.
