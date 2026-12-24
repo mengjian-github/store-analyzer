@@ -207,7 +207,8 @@ async function handleAuth(request, env, path) {
       await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?1")
         .bind(await sha256Hex(token)).run().catch(() => {});
     }
-    const wantsJson = String(request.headers.get("Accept") ?? "").includes("application/json");
+    const wantsJson = String(request.headers.get("Accept") ?? "").includes("application/json")
+      || (request.headers.get("x-requested-with") || "").toLowerCase() === "fetch";
     const res = wantsJson
       ? json({ signedIn: false, signed_out: true })
       : new Response(null, { status: 303, headers: { Location: "/" } });

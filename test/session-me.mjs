@@ -35,12 +35,14 @@ function makeDb(sessionRow) {
           if (/^SELECT \* FROM shipsite_sessions WHERE id/i.test(s)) {
             return sessions.find((r) => r.id === binds[0]) || null;
           }
+          return null;
+        },
+        async run() {
           if (/^DELETE FROM shipsite_sessions/i.test(s)) {
             const i = sessions.findIndex((r) => r.token_hash === binds[0] || r.id === binds[0]);
             if (i >= 0) sessions.splice(i, 1);
-            return null;
           }
-          return null;
+          return { success: true };
         },
       };
       return stmt;
