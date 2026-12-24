@@ -154,7 +154,7 @@
         },
         {
           "title": "Custom themes read as unknown",
-          "body": "When a store runs a private theme with no public name, the theme row says unknown. That is the honest result, not a failure."
+          "body": "When a store runs a private theme with no public name, the theme row says unknown. That is the honest result, not a failure. For the theme row alone, run the store's URL through the [shopify theme detector](/shopify-theme-detector/)."
         }
       ]
     }

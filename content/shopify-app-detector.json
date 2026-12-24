@@ -150,7 +150,7 @@
     {
       "id": "limits",
       "title": "What the report does not claim",
-      "body": "An app detector reads public markup, so it sees installed apps that surface on the storefront, not everything a merchant runs in the admin. Private apps, backend integrations and headless services leave no visible trace, and Store Analyzer never claims a store's sales, traffic or full catalog. That line is what keeps every row defensible: each finding names the snippet it came from, and anything the snippet does not support stays unknown."
+      "body": "An app detector reads public markup, so it sees installed apps that surface on the storefront, not everything a merchant runs in the admin. Private apps, backend integrations and headless services leave no visible trace, and Store Analyzer never claims a store's sales, traffic or full catalog. That line is what keeps every row defensible: each finding names the snippet it came from, and anything the snippet does not support stays unknown. To read the theme row the app report leaves out, use the [shopify theme detector](/shopify-theme-detector/)."
     }
   ],
   "faq": [
