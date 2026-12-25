@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Detect the apps a store runs",
-      "body": "Give Store Analyzer one public store URL and it returns a compact evidence report of the app signals that markup carries. Every row tells you what was found, the snippet it came from, and whether it is observed, likely or unknown, so you never have to guess which apps a theme ships with by default and which a merchant installed. A finding marked observed carries the exact script tag, meta tag or asset link in the page; likely means the signal points to an app but the source does not name it outright; unknown means the markup gives no readable signal, which is its own honest answer. When the run is done you can export CSV and share the rows with a developer, a client or your own notes."
+      "body": "Give Store Analyzer one public store URL and it returns a compact evidence report of the app signals that markup carries. Every row tells you what was found, the snippet it came from, and whether it is observed, likely or unknown, so you never have to guess which apps a theme ships with by default and which a merchant installed. A finding marked observed carries the exact script tag, meta tag or asset link in the page; likely means the signal points to an app but the source does not name it outright; unknown means the markup gives no readable signal, which is its own honest answer. When the run is done you can export CSV and share the rows with a developer, a client or your own notes — the [free store analyzer](/) runs the whole checklist on the same store."
     },
     {
       "id": "how-it-works",

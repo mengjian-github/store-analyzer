@@ -14,7 +14,7 @@
     {
       "id": "tool",
       "title": "Run the store checker",
-      "body": "The checker reads only what the store publishes to any visitor: the HTML of public pages, no accounts and nothing behind a login. You give it one thing — the store's address — and it returns the report below the tool. The [built-in sample on the home page](/) shows a full report before you point it at a real store.",
+      "body": "The checker reads only what the store publishes to any visitor: the HTML of public pages, no accounts and nothing behind a login. You give it one thing — the store's address — and it returns the report below the tool. The [free store analyzer on the home page](/) and the [Shopify theme detector](/shopify-theme-detector/) show full reports before you point it at a real store.",
       "items": [
         {
           "title": "Platform",
