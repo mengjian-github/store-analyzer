@@ -19,7 +19,7 @@ export default function ShopifyAppDetectorPage({ route, content, config }: PageP
         <ContentSections content={content} />
         <ToolClosing
           href="#apps-tool"
-          title="List another store's apps"
+          title="Run the next store through the detector"
           line="Every app row names the script, stylesheet or endpoint it was read from."
           action={t.runLabel}
         />

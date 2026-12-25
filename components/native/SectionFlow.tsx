@@ -46,6 +46,7 @@ function PageSectionView({ section }: { section: PageSection }) {
   return (
     <Section id={section.id} title={section.title}>
       {section.body}
+      {section.body2 ? <p>{section.body2}</p> : null}
       {section.items?.length ? (
         <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
       ) : null}

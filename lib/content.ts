@@ -58,6 +58,7 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
+  body2?: string;
   items?: { title: string; body: string }[];
   image?: PageImage;
   video?: PageVideo;
@@ -181,6 +182,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
       body: sanitizeProse(section.body),
+      body2: section.body2 ? sanitizeProse(section.body2) : section.body2,
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
       steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
       table: section.table
@@ -279,6 +281,7 @@ export function frozenCopyCitations(content: PageContent, ownHost?: string): Fro
   scanText(content.heroText);
   for (const section of content.sections ?? []) {
     scanText(section.body);
+    if (section.body2) scanText(section.body2);
     add(section.image?.sourceUrl, section.image?.credit);
     for (const item of section.items ?? []) {
       scanText(item.title);

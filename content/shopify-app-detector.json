@@ -2,7 +2,7 @@
   "title": "Free Shopify App Detector — Store Analyzer",
   "description": "Paste a store URL and see which Shopify apps its public markup reveals: script tags, meta tags and linked assets, each labeled observed, likely or unknown with evidence.",
   "h1": "Shopify App Detector",
-  "heroText": "Paste a public store URL and Store Analyzer lists the app evidence its markup shows: script tags, meta tags and linked app assets, each finding labeled observed, likely or unknown with the source snippet that supports it. The report is free and runs without a sign-up, and it reads only what any visitor's browser receives.",
+  "heroText": "Paste a public store URL or local HTML and this Shopify app detector returns the apps the markup shows, each labeled observed, likely or unknown.",
   "ctas": [
     {
       "label": "Detect apps on a store",
@@ -17,32 +17,10 @@
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "Detect the apps a store runs",
-      "body": "Give Store Analyzer one public store URL and it returns a compact evidence report of the app signals that markup carries. Every row tells you what was found, the snippet it came from, and whether it is observed, likely or unknown, so you never have to guess which apps a theme ships with by default and which a merchant installed. A finding marked observed carries the exact script tag, meta tag or asset link in the page; likely means the signal points to an app but the source does not name it outright; unknown means the markup gives no readable signal, which is its own honest answer. When the run is done you can export CSV and share the rows with a developer, a client or your own notes — the [free store analyzer](/) runs the whole checklist on the same store."
-    },
-    {
-      "id": "how-it-works",
-      "title": "How the detection works",
-      "body": "The detector fetches the storefront's public HTTPS page once, the way a browser does, and reads it without executing anything. It then scans three kinds of markup: script tags many apps inject from their own CDN or a /apps/ path; meta tags that chat, review and analytics apps leave; and linked assets such as stylesheets and app-block code only a specific integration would emit.",
-      "items": [
-        {
-          "title": "Observed",
-          "body": "The snippet names the app or its vendor directly, for example a script tag pointing at a known app domain. The report quotes the snippet."
-        },
-        {
-          "title": "Likely",
-          "body": "The signal is app-shaped but does not name its maker: an unattributed bundle, a generic integration path. The report says what raised the guess and what would confirm it."
-        },
-        {
-          "title": "Unknown",
-          "body": "No readable app signal. A custom theme can load nothing identifiable, so the report marks it unknown instead of inventing a list."
-        },
-        {
-          "title": "Theme version",
-          "body": "App evidence and the theme name often share a snippet: some themes publish their theme version alongside app-block code, and the report reads it from the same source rather than guessing."
-        }
-      ],
+      "id": "what-markup-proves",
+      "title": "What app markup can and cannot prove",
+      "body": "To detect Shopify apps, the detector fetches the storefront's public HTTPS page once, the way a browser does, and reads it without executing anything. It scans three kinds of markup: script tags many apps inject from their own CDN or a /apps/ path; meta tags that chat, review and analytics apps leave; and linked assets such as stylesheets and app-block code only a specific integration would emit. That is enough to answer \"what apps does a Shopify store use\" for every app that surfaces on the storefront. It is not enough to see everything a merchant runs: apps that work only in the Shopify admin, private backend integrations and headless services leave no visible trace, and the report marks the absence unknown rather than inventing a list. Store Analyzer never claims a store's sales, traffic or full catalog.",
+      "body2": "The same discipline pays off when you check any store you are about to work with. An agency pitching a redesign, an app vendor guessing which stack a merchant already runs, or a buyer doing due diligence on an acquisition all need the same first answer: what apps does a Shopify store use, and how sure can anyone be? Run the public URL through the detector, export the CSV, and you start every later conversation from evidence instead of a guess. If the store is not yours, keep the report to that public evidence; it is exactly what a competitor or a partner could see too, and that shared ground is what makes it a useful shopify app detector report rather than a claim.",
       "table": {
         "caption": "Fetch limits that protect the tool and the stores it reads",
         "columns": [
@@ -54,103 +32,139 @@
             "cells": [
               "Public HTTPS only",
               "Private, local and metadata addresses are refused; redirects are followed and each resolved address checked"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-22"
+            ]
           },
           {
             "cells": [
               "Size and time cap",
               "Every request is bounded, so a slow or oversized page cannot stall the run"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-22"
+            ]
           },
           {
             "cells": [
               "Read-only",
               "Scripts are never executed and raw untrusted HTML is never displayed"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-22"
+            ]
           },
           {
             "cells": [
               "No hidden endpoints",
               "Only the public storefront page is fetched; blocked or hidden URLs are never scanned"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-22"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-12-22"
+        ]
       }
     },
     {
-      "id": "examples",
-      "title": "What a report looks like",
-      "body": "The rows below are the signal kinds the detector reports on a typical storefront, with the label each kind usually earns. Your own report shows the actual snippets from the store you entered.",
+      "id": "sample-run",
+      "title": "A real run on the sample store, row by row",
+      "body": "You can reproduce every number below yourself: press the tool's sample button above and it loads the shop sample-store.example.com, a small hand-built storefront page, and runs it through the same engine a URL run uses. Prefer your own input? Switch the tool to Paste HTML, edit the sample text — delete the Klaviyo script tag, say — and run it again: the apps row changes with your edit. Here is the shopify app detector report the unedited sample returns, row by row.",
       "table": {
-        "caption": "App signals and how the report labels them",
+        "caption": "The sample run's four rows, with the source each finding was checked against",
         "columns": [
-          "Signal",
-          "Where it sits in the markup",
-          "Typical label"
+          "Row",
+          "Report finding",
+          "Label",
+          "Independent check in the sample HTML"
         ],
         "rows": [
           {
             "cells": [
-              "App script tag",
-              "A script element with src on the app vendor's domain",
-              "observed"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-22"
+              "Platform",
+              "The storefront markup identifies Shopify: its assets and bootstrap code point at Shopify's own CDN.",
+              "observed",
+              "Two window.Shopify bootstrap scripts carry shop:\"sample-store.example.com\" and theme Dawn 4.2.1"
+            ]
           },
           {
             "cells": [
-              "/apps/ asset path",
-              "A link or script under the store's /apps/ route",
-              "observed"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-22"
+              "Apps",
+              "4 apps identified in the markup: Klaviyo, Judge.me, Google Analytics 4, Meta Pixel.",
+              "observed",
+              "One script tag per app: static.klaviyo.com/onsite/js/klaviyo.js, cdn.judge.me/assets/installed.js, googletagmanager.com/gtag/js?id=G-SAMPLE1234 and connect.facebook.net/.../fbevents.js"
+            ]
           },
           {
             "cells": [
-              "App meta tag",
-              "A meta element naming a chat, review or analytics app",
-              "observed"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-22"
+              "Prices",
+              "Product prices are published in the storefront's structured markup.",
+              "observed",
+              "Product ld+json Offer blocks read \"price\":\"68.00\" and the cards repeat $68.00 in a price-item span"
+            ]
           },
           {
             "cells": [
-              "Unattributed bundle",
-              "A merged or minified script with no vendor name",
-              "likely"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-22"
-          },
-          {
-            "cells": [
-              "No app signal",
-              "A custom theme with nothing identifiable",
-              "unknown"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-22"
+              "Currency",
+              "Selling currency: USD.",
+              "observed",
+              "\"priceCurrency\":\"USD\" in the Offer markup, matching the $ symbols on the cards"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-12-22"
-      }
+        ]
+      },
+      "items": [
+        {
+          "title": "Limitations of this run",
+          "body": "Four apps is what the markup shows, not the store's whole stack: the sample page carries no chat-widget embed and no /apps/ route assets, and any app toggled off in the theme editor would report unknown. Prices and currency ride along because the sample publishes structured data; a store without product ld+json leaves those rows unknown too. One more limitation worth naming: the sample carries the apps' loader scripts but no app-block output, so a run cannot tell you which page sections an app renders - only that its code loads. And because the sample page is one hand-written file, the run checks one URL; a real store run reads the same single homepage pass, so seasonal landing pages that load extra apps stay out of scope until you run their URLs too."
+        },
+        {
+          "title": "Troubleshooting your own run",
+          "body": "A URL that fails is usually not public HTTPS, behind a redirect loop, or over the size cap — try the store's plain homepage first. If you pasted HTML and an app vanished from the report, your edit removed the exact script tag its signature matched; view-source the live store and paste the full head instead. If the platform row comes back unknown on a URL run, the page probably served a consent wall or a bot challenge instead of markup - retry once, and if it still fails, judge the store by its rendered page rather than the tool. If the CSV opens with garbled characters in your spreadsheet, import it as UTF-8; the file itself is always UTF-8."
+        }
+      ]
     },
     {
-      "id": "limits",
-      "title": "What the report does not claim",
-      "body": "An app detector reads public markup, so it sees installed apps that surface on the storefront, not everything a merchant runs in the admin. Private apps, backend integrations and headless services leave no visible trace, and Store Analyzer never claims a store's sales, traffic or full catalog. That line is what keeps every row defensible: each finding names the snippet it came from, and anything the snippet does not support stays unknown. To read the theme row the app report leaves out, use the [shopify theme detector](/shopify-theme-detector/)."
+      "id": "labels",
+      "title": "Observed, likely and unknown with source snippets",
+      "body": "Every row of a shopify app detector report carries its own label and the snippet it was read from, so you can check the engine's work instead of trusting it. The label follows the evidence, not a preset list. Reading a shopify app detector report therefore starts at the label, not the app name: observed means you can confirm the row against view-source yourself in one search, likely names the test that would settle it, and unknown means the public page proves nothing either way. The snippet column is not decoration - it is the same bytes the store served, trimmed to the matching line, so the report stays auditable end to end.",
+      "items": [
+        {
+          "title": "Observed",
+          "body": "The snippet names the app or its vendor directly — a script tag pointing at a known app domain, a meta tag a vendor's code writes. The report quotes the snippet, so the claim and its source sit in the same row."
+        },
+        {
+          "title": "Likely",
+          "body": "The signal is app-shaped but does not name its maker: an unattributed bundle, a generic integration path. The report says what raised the guess and what would confirm it."
+        },
+        {
+          "title": "Unknown",
+          "body": "No readable app signal. A custom theme can load nothing identifiable, so the report says unknown rather than guessing — an honest empty answer, not a fabricated list."
+        }
+      ]
+    },
+    {
+      "id": "app-embeds",
+      "title": "Why theme app embeds can hide installed apps",
+      "body": "Many Shopify apps reach the storefront through a theme app embed: a block the merchant toggles in the theme editor, which is what injects the app's script tag into the page. A merchant can switch that toggle off — during a redesign, while pausing a subscription, or by accident — and the app stays installed and billing in the admin while its script disappears from the storefront. The detector reads the storefront, so it reports what the page shows: an app whose embed is off is invisible to markup and comes back unknown. This is also the most common answer to a puzzling run: a store you know runs an app, a report that never names it. Check the theme editor's App embeds panel before doubting the evidence - the toggle, not the detector, decided what the page loads. That is why the report is evidence of what the storefront loads, not an invoice of what the store pays for. To answer \"what apps does a Shopify store use\" completely you would need admin access, which no public tool has; treat an unknown row as no public evidence, never as proof an app is absent."
+    },
+    {
+      "id": "verify",
+      "title": "How to verify findings in view-source and the exported CSV",
+      "body": "Every observed row quotes its source snippet, so verification is a two-minute job. The steps below start from [the tool](#apps-tool), but they work identically on a live store.",
+      "steps": [
+        {
+          "title": "Run the report",
+          "body": "Enter the store URL or paste its HTML, run the detector, and read the apps row first — it lists the app names in one sentence."
+        },
+        {
+          "title": "Check view-source",
+          "body": "Open the store in a browser, choose view-source, and search for the domain in the row's snippet — klaviyo, judge.me, googletagmanager. What you find is the same script tag the report quoted; if it is there, the row is confirmed."
+        },
+        {
+          "title": "Export the CSV",
+          "body": "Download the CSV under the report: one row per finding with its area, label and source snippet, ready for a spreadsheet or a ticket."
+        },
+        {
+          "title": "Compare",
+          "body": "Open the CSV beside view-source. The CSV's snippet column and the page's source should agree word for word; where they disagree, your paste or fetch grabbed a different page than the browser shows."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Pairing app evidence with theme and store checks",
+      "body": "App evidence is one layer. The same window.Shopify bootstrap snippet that anchored the platform row above also names the theme — Dawn, version 4.2.1 on the sample — and the [Shopify theme detector](/shopify-theme-detector/) reads that layer in full. The [free store checker](/shopify-store-checker/) runs the whole checklist on one store in a single pass, and the [home page](/) indexes every check. Run app evidence alongside them and you can tell a theme's built-in scripts from an installed app's, and both from markup the store never publishes. When you have a new store to read, [start again from the detector](#apps-tool).",
+      "body2": "A workable order for a store you are reviewing: run the app detector first and export the CSV, because it is the fastest read of the store's public markup; then open the theme report to see which scripts belong to the theme itself; then run the full store checker for the remaining checklist areas. On the sample, the bootstrap snippet fed both the platform row and the theme name, so two tools can agree on one snippet — but the app rows came only from the script and /apps/ evidence the app detector collects. Any row still unknown after both passes stays unknown."
     }
   ],
   "faq": [
@@ -159,24 +173,12 @@
       "answer": "Apps that surface in the storefront's public markup: script tags from a vendor's CDN, /apps/ asset links, meta tags and app-block code. Apps that work only in the admin, or headless integrations, leave no visible trace, and the report marks the absence unknown rather than guessing."
     },
     {
-      "question": "What do the labels observed, likely and unknown mean?",
-      "answer": "Observed means the markup names the app or its vendor outright, and the report quotes the snippet. Likely means the signal looks like an app but does not name it. Unknown means the page carries no readable signal. Each label follows the evidence, not a preset list."
-    },
-    {
-      "question": "Can I export the results?",
-      "answer": "Yes. A finished report exports as CSV, one row per finding with its label and source snippet, so you can drop it into a spreadsheet or attach it to a ticket. The free report includes the export; no sign-up is needed."
-    },
-    {
-      "question": "Is the tool free, and do I need an account?",
-      "answer": "The app detector, theme detector and full store checker are free and anonymous: enter a URL, get the report, export it. The paid plan only adds saved report history, change diffs between saved runs and multi-store comparison; it never gates the report itself."
-    },
-    {
       "question": "Do you store the stores I analyze?",
       "answer": "A free run is processed for your report and not kept as a saved history. The paid plan saves reports so you can diff changes over time, and the privacy page explains exactly what is kept and for how long."
     },
     {
-      "question": "Can it detect the theme version too?",
-      "answer": "The app report reads app evidence only. Theme name and version signals get their own dedicated [theme detector](/shopify-theme-detector/), which shares the same labeled, snippet-backed report format, so nothing is mixed into one list."
+      "question": "Is the tool free, and do I need an account?",
+      "answer": "The app detector, theme detector and full store checker are free and anonymous: enter a URL, get the report, export it. The paid plan only adds saved report history, change diffs between saved runs and multi-store comparison; it never gates the report itself."
     }
   ],
   "schema": {
@@ -207,18 +209,10 @@
           },
           {
             "@type": "Question",
-            "name": "What do the labels observed, likely and unknown mean?",
+            "name": "Do you store the stores I analyze?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Observed means the markup names the app or its vendor outright, and the report quotes the snippet. Likely means the signal looks like an app but does not name it. Unknown means the page carries no readable signal."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I export the results?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. A finished report exports as CSV, one row per finding with its label and source snippet. The free report includes the export; no sign-up is needed."
+              "text": "A free run is processed for your report and not kept as a saved history. The paid plan saves reports so you can diff changes over time, and the privacy page explains what is kept."
             }
           },
           {
@@ -227,14 +221,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The app detector, theme detector and full store checker are free and anonymous. The paid plan only adds saved report history, change diffs and multi-store comparison."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you store the stores I analyze?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A free run is processed for your report and not kept as a saved history. The paid plan saves reports so you can diff changes over time, and the privacy page explains what is kept."
             }
           }
         ]
