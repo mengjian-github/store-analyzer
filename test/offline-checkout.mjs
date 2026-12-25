@@ -61,6 +61,13 @@ function makeDb() {
     if (/^SELECT id, plan_id, amount_cents, currency, status FROM orders WHERE checkout_session_id/i.test(s)) {
       return tables.orders.find((o) => o.checkout_session_id === binds[0]) || null;
     }
+    if (/^SELECT id FROM orders WHERE user_sub/i.test(s)) {
+      const row = tables.orders
+        .filter((o) => o.user_sub === binds[0] && o.plan_id === binds[1] && o.shipsite_project_id === binds[2])
+        .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))
+        .pop() || null;
+      return row ? { id: row.id } : null;
+    }
     if (/^SELECT id FROM orders WHERE checkout_session_id/i.test(s)) {
       return tables.orders.find((o) => o.checkout_session_id === binds[0]) || null;
     }
@@ -93,8 +100,8 @@ function makeDb() {
       return { success: true };
     }
     if (/^UPDATE user_entitlements SET status='revoked'/i.test(s)) {
-      const order = tables.orders.find((o) => o.checkout_session_id === binds[1]);
-      const planId = binds[0];
+      const planId = binds[1];
+      const order = tables.orders.find((o) => o.id === binds[2] || o.checkout_session_id === binds[2]) || null;
       for (const e of tables.user_entitlements) {
         if (e.plan_id === planId && order && e.user_sub === order.user_sub) {
           e.status = "revoked";
