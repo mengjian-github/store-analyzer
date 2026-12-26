@@ -259,6 +259,10 @@ async function handleReports(request, env) {
 
 const safeParse = (value) => { try { return JSON.parse(value); } catch { return null; } };
 
+// A same-origin navigation redirect (303, so a GET stays a GET).
+const redirect = (location) =>
+  new Response(null, { status: 303, headers: { Location: location } });
+
 // A browser navigation (a link a visitor clicks) must never be answered with
 // raw JSON: it is redirected to a page of the site. A fetch call keeps the
 // JSON contract. The measurement kit sends its own checkout fetch with
@@ -485,7 +489,16 @@ export async function handlePay(request, env, path, url) {
   }
   if (path === "/api/pay/plan") return json({ tiers: TIERS, mode: mode ?? "setup", keysBound: Boolean(mode) });
   if (path === "/api/pay/checkout") {
-    if (!mode) return json({ error: "stripe_not_connected" }, 503);
+    if (!mode) {
+      // Payment is not wired in this environment yet: a visitor who clicks a
+      // buy link still gets a page — the pricing page's plain-words notice —
+      // never raw JSON. A fetch call keeps the JSON contract.
+      if (isBrowserNavigation(request)) {
+        const plan = url.searchParams.get("plan") ?? "";
+        return redirect(`/pricing/?checkout=error&plan=${encodeURIComponent(plan)}`);
+      }
+      return json({ error: "stripe_not_connected" }, 503);
+    }
     if (!await rateLimit(env, request, "checkout", 10)) return json({ error: "rate_limited" }, 429);
     const tier = url.searchParams.get("plan") ?? url.searchParams.get("tier");
     if (!TIERS[tier] || tier === "free") return json({ error: "unknown_plan" }, 400);
@@ -589,7 +602,12 @@ export async function handlePay(request, env, path, url) {
     return Response.redirect(`${new URL(request.url).origin}/pricing/?checkout=returned`, 302);
   }
   if (path === "/api/pay/portal") {
-    if (!mode) return json({ error: "stripe_not_connected" }, 503);
+    if (!mode) {
+      // Billing is not wired in this environment yet: a visitor opening the
+      // portal gets the pricing page's plain-words notice, never raw JSON.
+      if (isBrowserNavigation(request)) return redirect("/pricing/?checkout=error&plan=");
+      return json({ error: "stripe_not_connected" }, 503);
+    }
     const session = await sessionOf(env, request);
     if (!session) {
       // A portal link a visitor opens must give a page, not raw JSON: the
