@@ -91,6 +91,8 @@ const STAGES = (t: UiStrings) => [t.workingFetch, t.workingParse, t.workingMatch
 
 export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToolProps) {
   const [mode, setMode] = useState<"url" | "paste" | "file">("url");
+  // Which source the mode chips reflect; "sample" runs the built-in sample store.
+  const [source, setSource] = useState<"url" | "paste" | "file" | "sample">("url");
   const [url, setUrl] = useState("");
   const [pages, setPages] = useState(5);
   const [paste, setPaste] = useState("");
@@ -235,22 +237,35 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
   return (
     <div data-variant={variant}>
       <section id={id} className="ss-tool" data-operation="analyze" data-capability={variant === "report" ? "store-evidence-report" : "store-evidence"} data-state={state} data-error={state === "error" ? (error ? ERROR_CODES[error.code] ?? "upstream_error" : undefined) : undefined} aria-label={t.resultsLabel}>
-        {/* Source mode: the three ways a visitor brings a storefront in */}
-        <div className="sa-modes" role="group" aria-label={t.urlLabel}>
-          {([["url", t.urlLabel], ["paste", t.pasteLabel], ["file", mode === "file" ? file?.name ?? "Local file" : "Local file"]] as const).map(
+        {/* Source mode: the ways a visitor brings a storefront in — URL,
+            pasted HTML, a saved local file, or the built-in sample store. */}
+        <fieldset className="sa-modes" data-tool-input="source-mode" aria-label={t.urlLabel}>
+          {([["url", t.urlLabel], ["paste", t.pasteLabel], ["file", mode === "file" ? file?.name ?? "Local file" : "Local file"], ["sample", t.sampleLabel]] as const).map(
             ([value, label]) => (
-              <button
+              <label
                 key={value}
-                type="button"
-                className={`sa-mode${mode === value ? " is-active" : ""}`}
-                aria-pressed={mode === value}
-                onClick={() => setMode(value)}
+                className={`sa-mode${source === value ? " is-active" : ""}`}
               >
+                <input
+                  type="radio"
+                  className="sa-visually-hidden"
+                  name={`${id ?? variant}-source-mode`}
+                  value={value}
+                  checked={source === value}
+                  onChange={() => {
+                    if (value === "sample") {
+                      runLocal(SAMPLE_STORE_NAME, SAMPLE_STORE_HTML, SAMPLE_STORE_URL);
+                    } else {
+                      setMode(value);
+                    }
+                    setSource(value);
+                  }}
+                />
                 {label}
-              </button>
+              </label>
             ),
           )}
-        </div>
+        </fieldset>
 
         {mode === "url" ? (
           <div className="sa-input">
