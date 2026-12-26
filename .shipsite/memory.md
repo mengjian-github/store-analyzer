@@ -18,7 +18,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-26 · QA keeps finding: real-use-run:store-evidence-report: no file input for Local HTML file (data-tool-input="html-file"), in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_993563e3-ae3-infra-qa)
 
 ## Lessons
 _(none yet)_

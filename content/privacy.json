@@ -95,8 +95,8 @@
           "body": "The file is deleted as soon as the job finishes; no copy survives the run at all."
         },
         {
-          "title": "What runs on your device",
-          "body": "Uploads no file at all — processing on your device never sends one."
+          "title": "Pasted and uploaded HTML",
+          "body": "Sent over HTTPS to the site's analyzer to build the report in the same request; on the free plan it is not written to storage."
         },
         {
           "title": "What the site records",

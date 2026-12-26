@@ -1595,9 +1595,9 @@
       "Enter a public store URL, paste its HTML, or run the sample to check the store against an observable checklist - platform, theme, apps, prices, currency, coverage - each row labeled and sourced."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2340,13 +2340,6 @@
   "footerNote": "Store Analyzer is an independent site run by its owner, with no affiliation to Shopify or any theme or app maker it reports on. Reports read public storefront markup only and never estimate sales, traffic or a store's private catalog.",
   "contactEmail": "hello@store-analyzer.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-41CG0XFFC7",
     "clarity": "zx222qu0wt",
