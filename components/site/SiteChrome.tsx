@@ -7,10 +7,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Brand, Header as KitHeader, Footer as KitFooter } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig, Route } from "@/lib/site-config";
 
 type ChromeProps = { config: SiteConfig; route?: Route; currentPath?: string };
+
+/** The account menu shows the tier's name from the pricing contract; "free" reads as "Free". */
+function planNameOf(planId: string): string {
+  if (planId === "free") return "Free";
+  const id = planId.endsWith("-annual") ? planId.slice(0, -"-annual".length) : planId;
+  return id.charAt(0).toUpperCase() + id.slice(1);
+}
 
 /** The bar: brand left, links grouped close together, the run action at the right. */
 export function SiteHeader({ config, currentPath }: ChromeProps) {
@@ -27,9 +35,12 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
       brand={<Brand name={config.brandName} logo={config.brandLogo} href="/" />}
       links={links}
       actions={
-        <Link className="ss-secondary ss-header-cta" href="/" data-shipsite-cta data-shipsite-moment="page">
-          {t.headerRun}
-        </Link>
+        <>
+          <AccountArea planName={planNameOf} />
+          <Link className="ss-secondary ss-header-cta" href="/" data-shipsite-cta data-shipsite-moment="page">
+            {t.headerRun}
+          </Link>
+        </>
       }
       menuLabel={t.menu}
     />

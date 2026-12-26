@@ -12,9 +12,6 @@ import type { PageProps } from "./page-props";
 // "Try the sample" runs, computed here from the same built-in store markup.
 const SAMPLE_REPORT = analyzePages([{ url: SAMPLE_STORE_URL, html: SAMPLE_STORE_HTML }], { variant: "report" });
 
-// Free-first launch: no checkout links until the payment platform is connected.
-// Paid plans stay listed as "Coming soon" with nothing to buy today.
-
 export default function PricingPage({ route, content, config }: PageProps) {
   const lead = content.sections.find((s) => s.id === "plans");
   const compare = content.sections.find((s) => s.id === "compare");
@@ -85,7 +82,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
               billing="month"
               featured
               features={["25 analyses a month", "Every run saved with change diffs", "Compare 2 stores side by side", "Export reports as JSON and CSV"]}
-              action={<span className="ss-secondary ss-coming-soon" aria-disabled="true">Coming soon</span>}
+              action={<a className="ss-secondary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">Start Pro — $1 first month</a>}
             />
             <PlanCard
               name="Studio"
@@ -94,7 +91,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
               terms={<>then $19/mo · cancel anytime</>}
               billing="month"
               features={["Everything in Pro", "40 store pages read per run", "Compare 4 stores side by side", "Report history kept on your account"]}
-              action={<span className="ss-secondary ss-coming-soon" aria-disabled="true">Coming soon</span>}
+              action={<a className="ss-secondary" href="/api/pay/checkout?plan=studio" data-shipsite-checkout data-product="studio">Start Studio — $1 first month</a>}
             />
             <PlanCard
               name="Pro"
@@ -103,8 +100,8 @@ export default function PricingPage({ route, content, config }: PageProps) {
               terms="billed $90/yr — save $18 a year"
               billing="year"
               featured
-              features={["Everything in the monthly Studio plan"]}
-              action={<span className="ss-secondary ss-coming-soon" aria-disabled="true">Coming soon</span>}
+              features={["Everything in the monthly Pro plan"]}
+              action={<a className="ss-secondary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual">Start Pro — $90/yr</a>}
             />
             <PlanCard
               name="Studio"
@@ -113,7 +110,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
               terms="billed $190/yr — save $38 a year"
               billing="year"
               features={["Everything in the monthly Studio plan"]}
-              action={<span className="ss-secondary ss-coming-soon" aria-disabled="true">Coming soon</span>}
+              action={<a className="ss-secondary" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout data-product="studio-annual">Start Studio — $190/yr</a>}
             />
           </Plans>
         </Section>
