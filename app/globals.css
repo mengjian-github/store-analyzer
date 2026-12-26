@@ -130,6 +130,58 @@
   color: var(--text-quiet);
 }
 
+/* Header at a phone width (the frame's own rules read its containers; this
+   layer answers the site's 320px check). A header word — brand, page link or
+   button — is never broken across lines: no mid-word wrapping anywhere on the
+   header, and the page links fold into the existing menu toggle before they
+   can crowd or overflow the bar. Scoped to the header, so the page's own
+   typography keeps its wrapping. */
+header.ss-header {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+header.ss-header a,
+header.ss-header button,
+header.ss-header summary {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+/* The drawer itself is a menu, not a header line: its entries may wrap. */
+header.ss-header .ss-header-drawer,
+header.ss-header .ss-header-drawer a,
+header.ss-header .ss-header-drawer button,
+header.ss-header .ss-header-drawer summary {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+/* Fold the inline page links into the existing menu toggle early, so at 320px
+   only the brand and the menu button sit on the bar. */
+@media (max-width: 640px) {
+  header.ss-header .ss-header-row > .ss-header-nav { display: none; }
+  header.ss-header .ss-header-menu { display: block; }
+}
+/* ── The sign-in-required notice the Worker redirects to ── */
+.ss-notice {
+  margin: 20px 0 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent, #6ea8ff);
+  border-radius: 10px;
+  background: var(--surface, transparent);
+}
+.ss-notice h2 {
+  font-size: 1.15rem;
+  margin: 0 0 8px;
+}
+.ss-notice p {
+  margin: 0 0 10px;
+}
+.ss-notice p:last-child {
+  margin-bottom: 0;
+}
+
 /* ── The contact page: labels above controls, one column, one edge ── */
 .ss-contact > .ss-field {
   display: block;

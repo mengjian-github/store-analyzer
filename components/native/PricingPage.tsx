@@ -1,7 +1,10 @@
 // /pricing/ — Pro and Studio plans, monthly and yearly, both sets in the HTML.
 
 import Link from "next/link";
+import { Suspense } from "react";
 import { Section, Plans, PlanCard, Faq } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
+import { CheckoutNotice } from "./CheckoutNotice";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ContentSections } from "./SectionFlow";
 import { analyzePages } from "@/lib/evidence.mjs";
@@ -29,6 +32,9 @@ export default function PricingPage({ route, content, config }: PageProps) {
               <time dateTime={route.lastModified}>{route.lastModified}</time>
             </p>
           ) : null}
+          <Suspense fallback={null}>
+            <CheckoutNotice />
+          </Suspense>
           <div>
             <h2>What a paid plan adds, on a report you can reproduce</h2>
             <p>

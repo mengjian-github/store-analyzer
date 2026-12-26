@@ -222,7 +222,17 @@ async function handleAuth(request, env, path) {
 // ---------- /api/reports ----------
 async function handleReports(request, env) {
   const session = await sessionOf(env, request);
-  if (!session) return json({ error: "sign_in_required" }, 409);
+  if (!session) {
+    // A signed-out visitor who presses buy goes to sign in first, with this
+    // checkout as where to return; sign-in turns back on when the owner adds
+    // the Google client. Until then the pricing page shows a plain-English
+    // notice with the site's own sign-in control.
+    if (isBrowserNavigation(request)) {
+      const plan = new URL(request.url).searchParams.get("plan") ?? "";
+      return redirect(`/pricing/?checkout=signin&plan=${encodeURIComponent(plan)}`);
+    }
+    return json({ error: "sign_in_required" }, 409);
+  }
   if (request.method === "GET") {
     const rows = await env.DB.prepare(
       "SELECT id, variant, source_url, payload, created_at FROM reports WHERE account_id = ?1 ORDER BY created_at DESC LIMIT 100",
@@ -248,6 +258,16 @@ async function handleReports(request, env) {
 }
 
 const safeParse = (value) => { try { return JSON.parse(value); } catch { return null; } };
+
+// A browser navigation (a link a visitor clicks) must never be answered with
+// raw JSON: it is redirected to a page of the site. A fetch call keeps the
+// JSON contract. The measurement kit sends its own checkout fetch with
+// X-Shipsite-Checkout: inline-v1, so that header always wins.
+const isBrowserNavigation = (request) =>
+  request.headers.get("X-Shipsite-Checkout") === "inline-v1"
+    ? false
+    : request.headers.get("Sec-Fetch-Mode") === "navigate"
+      || String(request.headers.get("Accept") ?? "").includes("text/html");
 
 // ---------- /api/pay/* ----------
 const payKey = (env, mode) =>
@@ -470,7 +490,17 @@ export async function handlePay(request, env, path, url) {
     const tier = url.searchParams.get("plan") ?? url.searchParams.get("tier");
     if (!TIERS[tier] || tier === "free") return json({ error: "unknown_plan" }, 400);
     const session = await sessionOf(env, request);
-    if (!session) return json({ error: "sign_in_required" }, 409);
+    if (!session) {
+      // A signed-out visitor who presses buy is sent to sign in first, with
+      // this checkout as where to return; sign-in turns back on when the
+      // owner adds the Google client. Until then the pricing page shows a
+      // plain-English notice with the site's own sign-in control.
+      if (isBrowserNavigation(request)) {
+        const plan = url.searchParams.get("plan") ?? "";
+        return redirect(`/pricing/?checkout=signin&plan=${encodeURIComponent(plan)}`);
+      }
+      return json({ error: "sign_in_required" }, 409);
+    }
     if (!env.DB) return json({ error: "backend_unavailable" }, 503);
     // Create a Stripe Checkout session for the tier's price; the checkout
     // completes through Stripe's hosted page and /api/pay/webhook grants it.
@@ -523,18 +553,26 @@ export async function handlePay(request, env, path, url) {
     });
     const data = await res.json().catch(() => null);
     if (!res.ok || !data?.url) return json({ error: "checkout_failed" }, 502);
+    // The provider's hosted page is the next step for a browser navigation
+    // too: a link opens it directly, while fetch calls keep the JSON body.
+    if (isBrowserNavigation(request)) return redirect(data.url);
     return json({ url: data.url });
   }
   if (path === "/api/pay/webhook") {
-    const secret = env.PAYMENT_WEBHOOK_SECRET ?? env.PAYMENT_TEST_WEBHOOK_SECRET;
     const raw = await request.text();
+    // The signature comes first: a wrong, missing or malformed
+    // Stripe-Signature is always a 400 the provider accepts as a refusal —
+    // never a 503 it would retry. verifyStripeSignature parses the header,
+    // checks the timestamp window and compares every v1 value in constant
+    // time. With no secret configured a request can never verify, so a bad
+    // signature stays a 400 here and only a well-formed, verified event can
+    // reach the configuration check below.
+    const secret = String(env.PAYMENT_WEBHOOK_SECRET ?? env.PAYMENT_TEST_WEBHOOK_SECRET ?? "").trim();
+    const signatureCheck = await verifyStripeSignature(request.headers.get("Stripe-Signature"), raw, secret || null);
+    if (!signatureCheck.ok) {
+      return json({ error: signatureCheck.error }, signatureCheck.status === 401 ? 400 : signatureCheck.status);
+    }
     if (!secret) return new Response("webhook not configured", { status: 503 });
-    const signature = request.headers.get("Stripe-Signature") ?? "";
-    const parts = Object.fromEntries(signature.split(",").map((p) => p.split("=")));
-    const expected = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
-      .then((key) => crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${parts.t}.${raw}`)))
-      .then((sig) => [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join(""));
-    if (!parts.t || parts.v1 !== expected) return new Response("bad signature", { status: 400 });
     let event; try { event = JSON.parse(raw); } catch { return new Response("bad payload", { status: 400 }); }
     // fulfillStripeEvent is the shared fulfillment both this webhook and the
     // platform relay use; it is already verified here and dedupes by effect
@@ -553,7 +591,12 @@ export async function handlePay(request, env, path, url) {
   if (path === "/api/pay/portal") {
     if (!mode) return json({ error: "stripe_not_connected" }, 503);
     const session = await sessionOf(env, request);
-    if (!session) return json({ error: "sign_in_required" }, 409);
+    if (!session) {
+      // A portal link a visitor opens must give a page, not raw JSON: the
+      // pricing page explains it and shows the site's sign-in control.
+      if (isBrowserNavigation(request)) return redirect("/pricing/?checkout=signin&plan=");
+      return json({ error: "sign_in_required" }, 409);
+    }
     return json({ error: "portal_unavailable" }, 503);
   }
   return json({ error: "not_found" }, 404);
