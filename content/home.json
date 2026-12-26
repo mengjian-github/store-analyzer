@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "What the tool reads and returns",
-      "body": "The analyzer reads only the public HTTPS markup of the store you point it at — no scripts are run, no pages behind a login are requested. The analysis runs in your browser, so the report is yours to keep.",
+      "body": "The analyzer reads only the public HTTPS markup of the store you point it at — no scripts are run, no pages behind a login are requested. Your browser sends the URL or the page's HTML over HTTPS to our analyzer, which returns the report in one request and keeps no copy of the input.",
       "items": [
         {
           "title": "Three ways to start",
@@ -182,7 +182,7 @@
     },
     {
       "question": "Where does my data go?",
-      "answer": "The analysis runs in your browser. Only the public page you ask the tool to read is fetched; your pasted HTML and the finished report stay on your device unless you export them. Details are in the [privacy policy](/privacy/)."
+      "answer": "The analyzer runs on our server. Only the public page you ask the tool to read is fetched from the store; HTML you paste or upload is sent over HTTPS to the same analyzer and parsed for the report in the same request without being stored. The finished report stays in your browser unless you export or save it. Details are in the [privacy policy](/privacy/)."
     },
     {
       "question": "Who runs Store Analyzer?",

@@ -125,6 +125,30 @@ async function handleAnalyze(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   if (!await rateLimit(env, request, "analyze", 30)) return json({ error: "rate_limited" }, 429);
   const body = await request.json().catch(() => null);
+  if (typeof body?.html === "string" && body.html.length > 0) {
+    if (body.html.length > 2_000_000) return json({ error: "too_large" }, 413);
+    const variant = variantFrom(body?.variant);
+    const sourceLabel = String(body?.sourceUrl ?? "").trim().slice(0, 300) || "pasted page";
+    let report;
+    try {
+      report = analyzePages([{ url: sourceLabel, html: body.html }], { variant });
+    } catch {
+      return json({ error: "parse_failed" }, 422);
+    }
+    if (!report?.rows?.length) return json({ error: "no_evidence" }, 422);
+    return json({
+      status: "ok",
+      report,
+      findings: report.rows.map((row) => ({
+        label: row.label,
+        value: row.finding,
+        confidence: row.confidence,
+        snippet: row.evidence?.[0]?.snippet ?? null,
+        sourceUrl: row.sourceUrl ?? null,
+      })),
+      coverage: { pages_checked: report.pagesChecked ?? 1 },
+    });
+  }
   const raw = String(body?.url ?? "").trim();
   if (!raw) return json({ error: "missing_url" }, 400);
   const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;

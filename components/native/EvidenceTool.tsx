@@ -6,7 +6,7 @@
 // through this one component, on the same engine the Worker uses.
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { analyzePages, reportToCsv, reportToJson } from "@/lib/evidence.mjs";
+import { reportToCsv, reportToJson } from "@/lib/evidence.mjs";
 import { SAMPLE_STORE_HTML, SAMPLE_STORE_NAME, SAMPLE_STORE_URL } from "@/lib/sample-store";
 import type { UiStrings } from "@/lib/ui-strings";
 import { Fields, Field, Dropzone, PrimaryAction, Section } from "@/components/Layout";
@@ -48,10 +48,12 @@ const ERROR_CODES: Record<string, string> = {
   empty: "invalid_url", format: "invalid_url", scheme: "not_reachable",
   private: "not_reachable", network: "not_reachable", timeout: "timeout",
   too_large: "too_large", upstream_error: "upstream_error", generic: "upstream_error",
+  api_key_missing: "api_key_missing",
 };
 
 function errorMessage(t: UiStrings, code: string): string {
   switch (code) {
+    case "api_key_missing": return "The analysis service is not connected yet (server API key missing). No report was computed in your browser — please try again once the service is connected.";
     case "empty": case "format": case "scheme": case "private": return t.urlError;
     case "network": case "not_reachable": return t.errorNetwork;
     case "timeout": return t.errorTimeout;
@@ -148,7 +150,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
     setError({ code, message: errorMessage(t, code) });
   }, [stopClock, t]);
 
-  const runLocal = useCallback((sourceLabel: string, html: string, sourceUrl: string) => {
+  const runLocal = useCallback(async (sourceLabel: string, html: string, sourceUrl: string) => {
     track("tool_used", {
       variant,
       mode: sourceLabel === SAMPLE_STORE_NAME ? "sample" : sourceLabel === "pasted page" ? "paste" : "file",
@@ -157,16 +159,33 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
     setError(null);
     setReport(null);
     beginClock();
-    window.setTimeout(() => {
-      try {
-        const next = analyzePages([{ url: sourceUrl, html }], { variant }) as Report;
-        if (!next.rows?.length) { fail("generic"); return; }
-        finish(next);
-      } catch {
-        fail("generic");
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const clock = window.setTimeout(() => controller.abort(), 45000);
+    try {
+      const res = await fetch("/api/analyze/url", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ html, sourceUrl, variant }),
+        signal: controller.signal,
+      });
+      const payload = await res.json().catch(() => null);
+      if (res.status === 503 || payload?.error === "api_key_missing") {
+        fail("api_key_missing");
+        return;
       }
-      void sourceLabel;
-    }, 260);
+      if (!res.ok) {
+        fail(payload?.error && ERROR_CODES[payload.error] ? payload.error : res.status === 408 ? "timeout" : "upstream_error");
+        return;
+      }
+      const next = payload?.report as Report | undefined;
+      if (!next?.rows?.length) { fail("generic"); return; }
+      finish(next);
+    } catch {
+      fail(controller.signal.aborted ? "timeout" : "network");
+    } finally {
+      window.clearTimeout(clock);
+    }
   }, [beginClock, finish, fail, variant]);
 
   const runUrl = useCallback(async () => {
@@ -254,7 +273,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                   checked={source === value}
                   onChange={() => {
                     if (value === "sample") {
-                      runLocal(SAMPLE_STORE_NAME, SAMPLE_STORE_HTML, SAMPLE_STORE_URL);
+                      void runLocal(SAMPLE_STORE_NAME, SAMPLE_STORE_HTML, SAMPLE_STORE_URL);
                     } else {
                       setMode(value);
                     }
@@ -303,10 +322,10 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
         ) : null}
 
         {mode === "paste" ? (
-          <form className="sa-input" id={`${id ?? variant}-form`} onSubmit={(e) => { e.preventDefault(); if (ready && state !== "working") runLocal("pasted page", paste, "pasted page"); }}>
+          <form className="sa-input" id={`${id ?? variant}-form`} onSubmit={(e) => { e.preventDefault(); if (ready && state !== "working") void runLocal("pasted page", paste, "pasted page"); }}>
             <label className="sa-label" htmlFor={`${id ?? variant}-paste`}>Paste a page's HTML</label>
             <textarea
-              onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && ready && state !== "working") runLocal("pasted page", paste, "pasted page"); }}
+              onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && ready && state !== "working") void runLocal("pasted page", paste, "pasted page"); }}
               id={`${id ?? variant}-paste`}
               className="sa-input-field sa-paste"
               rows={6}
@@ -320,11 +339,11 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               form={`${id ?? variant}-form`}
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
-              onClick={() => { if (ready && state !== "working") runLocal("pasted page", paste, "pasted page"); }}
+              onClick={() => { if (ready && state !== "working") void runLocal("pasted page", paste, "pasted page"); }}
             >
               {state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
-            <p className="sa-hint">Parsed in this browser: the page text never leaves your machine.</p>
+            <p className="sa-hint">Sent over HTTPS to our analyzer to read the public markup.</p>
           </form>
         ) : null}
 
@@ -366,14 +385,14 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               type="button"
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
-              onClick={() => { if (file && state !== "working") runLocal(file.name, file.text, file.name); }}
+              onClick={() => { if (file && state !== "working") void runLocal(file.name, file.text, file.name); }}
             >
               {state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
           </div>
 
         {/* The one other action on the first screen: the built-in sample */}
-        <button type="button" className="sa-linklike sa-sample" data-demo-sample onClick={() => runLocal(SAMPLE_STORE_NAME, SAMPLE_STORE_HTML, SAMPLE_STORE_URL)}>
+        <button type="button" className="sa-linklike sa-sample" data-demo-sample onClick={() => void runLocal(SAMPLE_STORE_NAME, SAMPLE_STORE_HTML, SAMPLE_STORE_URL)}>
           {t.sampleLabel}: {SAMPLE_STORE_NAME}
         </button>
 
