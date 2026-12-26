@@ -512,6 +512,24 @@ export async function handlePay(request, env, path, url) {
     return handlePayRelay(request, env);
   }
   if (path === "/api/pay/plan") return json({ tiers: TIERS, mode: mode ?? "setup", keysBound: Boolean(mode) });
+  // Plain facts about this site's payment wiring: whether checkout can run
+  // (keysBound) and which mode the charging key is in, the project the
+  // products belong to, and the price ids checkout charges with per tier.
+  // No secrets, no store names — a status probe a buyer or the platform can
+  // read without starting an order.
+  if (path === "/api/pay/status") {
+    const products = {};
+    for (const tier of Object.keys(TIERS)) {
+      const priceId = env[`STRIPE_PRICE_${tier.toUpperCase().replace(/-/g, "_")}`];
+      if (priceId) products[tier] = priceId;
+    }
+    return json({
+      keysBound: Boolean(mode),
+      mode: mode ?? "setup",
+      project: env.SHIPSITE_PROJECT_ID ?? null,
+      products,
+    });
+  }
   if (path === "/api/pay/checkout") {
     if (!mode) {
       // Payment is not wired in this environment yet: a visitor who clicks a
@@ -549,7 +567,7 @@ export async function handlePay(request, env, path, url) {
     // The price ids come from wrangler.toml vars per environment: the preview
     // charges the test-mode prices, production the live ones.
     const priceId = env[`STRIPE_PRICE_${chargeTier.toUpperCase().replace(/-/g, "_")}`];
-    const couponId = period === "monthly" ? env[`STRIPE_COUPON_${tier.toUpperCase()}`] : null;
+    const couponId = period === "month" ? env[`STRIPE_COUPON_${tier.toUpperCase()}`] : null;
     // One-time packs are charged in payment mode; recurring plans in
     // subscription mode. The interval is fixed by the plan, so a request for
     // the wrong period is rejected before anything is created.
