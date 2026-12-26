@@ -145,6 +145,15 @@ li[data-stage="run"]{color:var(--text);}
 .sa-doc-head,.ss-page-head{margin-block-start:clamp(32px,3vw,44px);}
 .sa-doc-lede,.ss-page-head .ss-lede{max-width:68ch;margin:0 0 14px;}
 .ss-page-head .ss-actions{margin-block-start:18px;}
+/* The pricing page's manage/cancel subscription link: visible, near the plans. */
+.ss-manage-plan{max-width:68ch;margin:18px auto 0;font-size:15px;color:var(--ss-muted,#9aa3b2);}
+.ss-manage-plan a{color:var(--ss-accent,#7cc4ff);font-weight:600;text-decoration:underline;}
+/* On a phone the header's secondary "Run a report" CTA duplicates the tool on
+   the page and the menu's own links; it pushes the menu button off-screen.
+   Hide it below 30rem: brand, account and menu keep the row. */
+@container ss-nav (width < 30rem){
+  .ss-header-cta{display:none;}
+}
 `;
 
 export const recipeStyles = recipe + "\n" + additions;

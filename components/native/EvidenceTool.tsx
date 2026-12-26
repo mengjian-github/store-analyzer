@@ -234,7 +234,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
 
   return (
     <div data-variant={variant}>
-      <section id={id} className="ss-tool" data-operation="analyze" data-capability="store-evidence" data-state={state} data-error={state === "error" ? (error ? ERROR_CODES[error.code] ?? "upstream_error" : undefined) : undefined} aria-label={t.resultsLabel}>
+      <section id={id} className="ss-tool" data-operation="analyze" data-capability={variant === "report" ? "store-evidence-report" : "store-evidence"} data-state={state} data-error={state === "error" ? (error ? ERROR_CODES[error.code] ?? "upstream_error" : undefined) : undefined} aria-label={t.resultsLabel}>
         {/* Source mode: the three ways a visitor brings a storefront in */}
         <div className="sa-modes" role="group" aria-label={t.urlLabel}>
           {([["url", t.urlLabel], ["paste", t.pasteLabel], ["file", mode === "file" ? file?.name ?? "Local file" : "Local file"]] as const).map(

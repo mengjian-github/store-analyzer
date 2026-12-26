@@ -119,6 +119,11 @@ export default function PricingPage({ route, content, config }: PageProps) {
               action={<a className="ss-secondary" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout data-product="studio-annual">Start Studio — $190/yr</a>}
             />
           </Plans>
+          <p className="ss-manage-plan">
+            Already subscribed?{" "}
+            <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel subscription</a>
+            {" "}— subscribers manage or cancel their plan on the billing portal. If you are not signed in yet, you are routed to sign in first.
+          </p>
         </Section>
         {compare ? (
           <Section id="compare" title={compare.title}>
