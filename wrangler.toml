@@ -88,7 +88,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://store-analyzer-com.xjtumj.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://store-analyzer.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_aa484534-6a7"
 SHIPSITE_EVENT_VERSION = "sa-2026-1"
@@ -98,6 +98,12 @@ ANALYTICS_CLARITY_ID = "zx222qu0wt"
 ANALYTICS_PLAUSIBLE_DOMAIN = "store-analyzer.com"
 ANALYTICS_PLAUSIBLE_SCRIPT = "https://plausible.shipsolo.io/js/script.js"
 INDEXNOW_KEY = "f011cc5ab9a32c34fcffcf7273d3bf49"
+STRIPE_PRICE_PRO = "price_1UqzQtGILeKe9Uoa4gRZzciP"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UqzQuGILeKe9UoaKF1bl9Ja"
+STRIPE_PRICE_STUDIO = "price_1UqzQvGILeKe9UoaEMYIDkgh"
+STRIPE_PRICE_STUDIO_ANNUAL = "price_1UqzQxGILeKe9UoanGfJ54kO"
+STRIPE_COUPON_PRO = "wOVPtBT7"
+STRIPE_COUPON_STUDIO = "vPty97AD"
 
 [[env.production.d1_databases]]
 binding = "DB"
