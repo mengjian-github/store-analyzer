@@ -13,8 +13,13 @@ export default function HomePage({ route, content, config }: PageProps) {
     <>
       <SiteHeader config={config} route={route} />
       <main id="main">
+        {/* The heading area is its own anchor (#analyzer-head); the tool panel
+            inside keeps #analyzer as the one unique target of the nav link. */}
+        {/* The heading area owns `#analyzer` (the anchor visitors and the nav
+            jump to, pointing at the real tool's h1); the tool panel inside
+            keeps its own unique id so nothing on the page is duplicated. */}
         <HeroTool id="analyzer" title={content.h1} intro={content.heroText}>
-          <EvidenceTool variant="report" t={t} id="analyzer" />
+          <EvidenceTool variant="report" t={t} id="analyzer-panel" />
         </HeroTool>
         <ContentSections content={content} />
         <ToolClosing

@@ -13,8 +13,10 @@ export default function ShopifyStoreCheckerPage({ route, content, config }: Page
     <>
       <SiteHeader config={config} route={route} />
       <main id="main">
+        {/* Heading anchor: #checker-tool-head; the tool panel keeps #checker-tool. */}
         <HeroTool id="checker-tool" title={content.h1} intro={content.heroText}>
-          <EvidenceTool variant="checklist" t={t} id="checker-tool" />
+          {/* `#checker-tool` stays on the heading area above; the panel gets its own id. */}
+          <EvidenceTool variant="checklist" t={t} id="checker-tool-panel" />
         </HeroTool>
         <ContentSections content={content} />
         <ToolClosing

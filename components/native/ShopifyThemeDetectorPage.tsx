@@ -13,8 +13,10 @@ export default function ShopifyThemeDetectorPage({ route, content, config }: Pag
     <>
       <SiteHeader config={config} route={route} />
       <main id="main">
+        {/* Heading anchor: #theme-tool-head; the tool panel keeps #theme-tool. */}
         <HeroTool id="theme-tool" title={content.h1} intro={content.heroText}>
-          <EvidenceTool variant="theme" t={t} id="theme-tool" />
+          {/* `#theme-tool` stays on the heading area above; the panel gets its own id. */}
+          <EvidenceTool variant="theme" t={t} id="theme-tool-panel" />
         </HeroTool>
         <ContentSections content={content} />
         <ToolClosing

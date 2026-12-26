@@ -149,9 +149,12 @@
   margin-block-start: var(--space-s);
 }
 
-/* ── The document head: the h1 keeps the site's heading level and margin ── */
+/* ── The document head: sized at the recipe's page-head scale in
+   components/native/recipe-styles.ts (that block owns the size, line-height
+   and the space above the head); this rule keeps only the heading's own
+   baseline margin against the page's type scale. ── */
 .sa-doc-head h1 {
-  margin-block-start: var(--space-m);
+  margin-block-end: var(--space-2xs);
 }
 
 /* ── The privacy page's title shares the page's left edge ── */

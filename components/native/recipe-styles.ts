@@ -121,6 +121,30 @@ li[data-stage="run"]{color:var(--text);}
 .ss-compare td,.ss-compare th{font-size:15px;}
 .ss-count{font-variant-numeric:tabular-nums;}
 .ss-page-updated{display:inline-block;color:var(--text-quiet);font-size:14px;}
+
+/* /contact/ — one column of stacked fields: the label owns its own row, the
+   control spans the field beneath it, and nothing but the field's own gap
+   separates them. Scoped to this form so no other page's grid moves. */
+.ss-contact{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:44rem;}
+.ss-contact .sa-field{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;}
+.ss-contact .sa-label,.ss-contact .sa-input{grid-column:1/-1;min-width:0;}
+.ss-contact .sa-input,.ss-contact .sa-input-field,.ss-contact .sa-textarea{box-sizing:border-box;width:100%;min-width:0;}
+.ss-contact .sa-input-field{min-height:46px;}
+.ss-contact .sa-textarea{min-height:144px;}
+.ss-contact .sa-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+.ss-contact .sa-input:focus-visible,.ss-contact .sa-input-field:focus-visible,.ss-contact .sa-textarea:focus-visible{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:2px;}
+
+/* --- The page's first heading: one display size above the prose ---
+   Contact's document head and every legal page's head used to sit at the body
+   size (17-19px), so a later section title out-read the page's own h1. These
+   two heads are the page's only h1; the shared heading scale (app/frame.css)
+   sets every other heading, so this block styles just the two heads. */
+.sa-doc-head h1,.ss-page-head h1{font-family:var(--font-display);font-weight:600;font-size:clamp(30px,4.4vw,46px);line-height:1.14;margin:0 0 14px;letter-spacing:-0.01em;text-wrap:balance;}
+@media (min-width:900px){.sa-doc-head h1,.ss-page-head h1{font-size:clamp(40px,3.2vw,46px);}}
+/* The head sits clear of the navigation and shares the page's left edge. */
+.sa-doc-head,.ss-page-head{margin-block-start:clamp(32px,3vw,44px);}
+.sa-doc-lede,.ss-page-head .ss-lede{max-width:68ch;margin:0 0 14px;}
+.ss-page-head .ss-actions{margin-block-start:18px;}
 `;
 
 export const recipeStyles = recipe + "\n" + additions;

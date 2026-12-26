@@ -348,6 +348,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
             </Dropzone>
             <PrimaryAction
               className="sa-run"
+              type="button"
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
               onClick={() => { if (file && state !== "working") runLocal(file.name, file.text, file.name); }}

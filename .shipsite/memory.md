@@ -1,0 +1,24 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+- 2026-12-26 · Store Analyzer keeps its dark brand, keeps all existing behavior and data intact (brand, language, paths, SEO, a11y, login, pricing, payments, entitlements, stats, API, security headers), and the fixes are small local ch — owner's words: "仅按当前项目正式源代码做下述小范围修复。保留原品牌、语言、页面路径、内链、SEO、无障碍、登录、定价、支付、权益、数据、统计、API、安全头及既有功能。不要改部署及后台配置。" — examples, not rules: 保留深色品牌; 保留数据和行为不改 — why: The operator asked for a scoped fix to the current project's official source only, explicitly listing what must be preserved and what must not change. (from owner)
+- 2026-12-26 · On Store Analyzer, examples and explanations are visually secondary while prompt/hint contrast is raised. — owner's words: "提高提示对比，样例和说明次要。" — why: The operator asked to improve hint contrast while keeping samples and instructions subordinate. (from owner)
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+_(none yet)_
+
+## Lessons
+_(none yet)_
