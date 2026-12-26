@@ -60,3 +60,145 @@
 .sa-feedback a {
   color: inherit;
 }
+
+/* ── The tool's work area (homepage and every tool page use the same tool) ──
+   Owner repair: on desktop the dark workspace ran to 1200px while the real
+   URL row hugged its content on the left (~200px) with the rest empty. The
+   fixes below only arrange what the tool already renders; widths come from
+   the kit's own tokens and lines (app/frame.css is read-only). */
+:root {
+  /* The page's heart: 980–1100px, inside the kit's feature line (1200). */
+  --ss-feature: 64rem;
+  --ss-measure: 62ch;
+}
+
+/* The tool title and the panel share one left edge (the feature line). */
+.ss-tool > :not(.ss-tool-body) {
+  inline-size: 100%;
+}
+
+/* The URL row is one clear primary action: the real input takes the width,
+   the button sits right beside it, both ~48px tall. */
+.sa-url-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ss-related);
+  align-items: center;
+  inline-size: 100%;
+}
+.sa-url-row > .sa-input-field {
+  flex: 1 1 22rem;
+  min-inline-size: 0;
+  min-block-size: 3rem;
+}
+.sa-url-row > .sa-run {
+  flex: 0 0 auto;
+  min-block-size: 3rem;
+}
+
+/* The modes are one group with clear vertical rhythm; the label sits above
+   its control; the hint reads as guidance, the sample as the secondary. */
+.sa-modes {
+  gap: var(--ss-related) var(--space-m);
+}
+.sa-input > .sa-label {
+  display: block;
+  color: var(--text);
+}
+.sa-input > .sa-label + * {
+  margin-block-start: var(--ss-related);
+}
+.sa-hint {
+  color: var(--text-quiet);
+  opacity: 1;
+}
+.sa-sample {
+  color: var(--text-quiet);
+}
+.sa-sample button {
+  color: var(--text-quiet);
+}
+
+/* Paste: the editor takes the full available width. */
+.sa-paste {
+  inline-size: 100%;
+  min-block-size: 8.75rem;
+}
+
+/* The sample report reads secondary to the live result. */
+.ss-tool-output .sa-sample-report {
+  color: var(--text-quiet);
+}
+
+/* ── The contact page: labels above controls, one column, one edge ── */
+.ss-contact > .ss-field {
+  display: block;
+}
+.ss-contact > .ss-field > .ss-field-label {
+  display: block;
+  color: var(--text);
+}
+.ss-contact > .ss-field > .ss-field-label + * {
+  margin-block-start: var(--space-2xs);
+}
+.ss-contact > .ss-field-control {
+  display: block;
+  inline-size: 100%;
+}
+.ss-contact > .ss-form-foot {
+  margin-block-start: var(--space-s);
+}
+
+/* ── The document head: the h1 keeps the site's heading level and margin ── */
+.sa-doc-head h1 {
+  margin-block-start: var(--space-m);
+}
+
+/* ── The privacy page's title shares the page's left edge ── */
+.sa-page .sa-doc-head {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+/* ── Mobile: the brand stays whole; only the duplicate tool action hides ── */
+@media (max-width: 600px) {
+  .ss-header-row > a:first-child {
+    max-inline-size: none;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+  .ss-header-row > a:first-child > span:not(.ss-brand-mark) {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+  .ss-header-row > .ss-brand {
+    max-inline-size: 60%;
+  }
+  .ss-header-menu > a.ss-secondary {
+    display: none;
+  }
+  .sa-url-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sa-url-row > .sa-input-field,
+  .sa-url-row > .sa-run {
+    inline-size: 100%;
+    flex: none;
+  }
+  /* The mobile input's edge must stay visible against the dark panel. */
+  .sa-input-field {
+    border-color: color-mix(in srgb, currentColor 55%, transparent);
+  }
+  .sa-mode {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* The checklist tables' narrow label column: give the words room. */
+[data-shipsite-report] table.data-table th:first-child,
+table.data-table td:first-child {
+  min-inline-size: 14rem;
+}
