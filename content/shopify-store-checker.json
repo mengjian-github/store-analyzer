@@ -151,7 +151,7 @@
     },
     {
       "question": "Where does the app evidence come from?",
-      "answer": "From the store's own public pages: script tags, meta tags and links to app assets that the storefront serves. The same scripts are listed in Shopify's [App Store](https://apps.shopify.com/), which is what the integration makers publish. An app that runs only server-side, with no public traces, will not appear."
+      "answer": "From the store's own public pages: script tags, meta tags and links to app assets that the storefront serves. The same scripts are listed in Shopify's [App Store](https://apps.shopify.com/), which is what the integration makers publish. An app that runs only server-side, with no public traces, will not appear. When app evidence is the one signal you need, the [Shopify app detector](/shopify-app-detector/) checks just the app scripts, meta tags and linked assets on their own page."
     }
   ],
   "schema": {
