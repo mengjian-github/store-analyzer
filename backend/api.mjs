@@ -21,6 +21,8 @@ const cookieOf = (request, name) => {
   return null;
 };
 
+import { settleTrialTask } from "./trial-task.mjs";
+
 const sha256Hex = async (value) => {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -122,9 +124,27 @@ const variantFrom = (value) =>
   ["theme", "apps", "checklist", "report"].includes(value) ? value : "report";
 
 async function handleAnalyze(request, env) {
+  // The body is read once here: the settlement below needs it too, and a
+  // request stream cannot be read twice.
+  const rawBody = request.method === "POST" ? await request.text() : "";
+  const body = rawBody ? safeParse(rawBody) : null;
+  const response = await runAnalyze(request, env, body);
+  try {
+    const session = await sessionOf(env, request);
+    await settleTrialTask(env, {
+      request, body, response, session,
+      allowanceFreeLimit: TIERS.free.analysesPerMonth,
+    });
+  } catch (error) {
+    // Measurement must never break or delay the visitor's report.
+    console.error("trial_task-settle", error?.message ?? error);
+  }
+  return response;
+}
+
+async function runAnalyze(request, env, body) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   if (!await rateLimit(env, request, "analyze", 30)) return json({ error: "rate_limited" }, 429);
-  const body = await request.json().catch(() => null);
   if (typeof body?.html === "string" && body.html.length > 0) {
     if (body.html.length > 2_000_000) return json({ error: "too_large" }, 413);
     const variant = variantFrom(body?.variant);
@@ -689,6 +709,11 @@ async function handleSite(request, env, path) {
     // Aggregate analytics: accept the kit's single event, store it with no
     // identifiers, never answer with anything a page depends on.
     const event = await request.json().catch(() => null);
+    if (event && typeof event.name === "string" && event.name === "trial_task") {
+      // trial_task is settled server-side only, from work this Worker did
+      // itself; a browser copy would be invented measurement.
+      return new Response(null, { status: 204 });
+    }
     if (event && env.DB && typeof event.name === "string") {
       await env.DB.prepare(
         "INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?1, ?2, ?3, ?4)",
