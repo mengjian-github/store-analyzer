@@ -46,7 +46,7 @@
         },
         {
           "title": "It reads the public markup",
-          "body": "The report looks at the theme markers a Shopify storefront carries — the theme object, theme asset paths, and the structured data the page publishes — plus product prices and currency where the markup states them. For the script and meta tags behind apps, the dedicated [app detector](/shopify-app-detector/) goes deeper."
+          "body": "The report looks at the theme markers a Shopify storefront carries — the theme object, theme asset paths, and the structured data the page publishes — plus product prices and currency where the markup states them. For the app-side signals — the app scripts, meta tags and linked assets a store loads — the dedicated [Shopify app detector](/shopify-app-detector/) checks each of those in detail."
         },
         {
           "title": "Every finding is labeled and sourced",

@@ -153,6 +153,10 @@
           "body": "The analysis reads the pages it can reach from the URL you give it. It does not crawl a store's entire catalog or its hidden endpoints."
         },
         {
+          "title": "No server-side app details",
+          "body": "The app row only quotes what the storefront serves in its public markup. When you need that app evidence on its own — app script tags, meta tags and linked app assets — the [Shopify app detector](/shopify-app-detector/) reads just those signals and goes deeper on each."
+        },
+        {
           "title": "Custom themes read as unknown",
           "body": "When a store runs a private theme with no public name, the theme row says unknown. That is the honest result, not a failure. For the theme row alone, run the store's URL through the [shopify theme detector](/shopify-theme-detector/)."
         }
