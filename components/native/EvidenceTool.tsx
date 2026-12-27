@@ -6,7 +6,7 @@
 // through this one component, on the same engine the Worker uses.
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { reportToCsv, reportToJson } from "@/lib/evidence.mjs";
+import { analyzePages, reportToCsv, reportToJson } from "@/lib/evidence.mjs";
 import { SAMPLE_STORE_HTML, SAMPLE_STORE_NAME, SAMPLE_STORE_URL } from "@/lib/sample-store";
 import type { UiStrings } from "@/lib/ui-strings";
 import { Fields, Field, Dropzone, PrimaryAction, Section } from "@/components/Layout";
@@ -173,15 +173,29 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
     return version;
   }, [stopClock]);
 
-  // Every mode — URL, paste, local file and the sample store — runs on the
-  // site's own backend route; nothing is computed in the browser.
-  const runServer = useCallback(async (
-    kind: "url" | "paste" | "file" | "sample",
-    body: Record<string, unknown>,
-  ) => {
-    const version = invalidate();
+  // Analyze local inputs in this tab. Only the public URL mode needs a network request.
+  const runLocal = useCallback((kind: "sample" | "paste" | "file", html: string, sourceUrl: string) => {
+    invalidate();
     setSource(kind);
     track("tool_used", { variant, mode: kind });
+    if (html.length > 2_000_000) { fail("local_size"); return; }
+    if (!/<[a-z][a-z0-9-]*(?:\s|\/?>)/i.test(html)) { fail("local_format"); return; }
+    try {
+      const next = analyzePages([{ url: sourceUrl.trim().slice(0, 300), html }], { variant }) as Report;
+      if (!next.rows.length) { fail("local_format"); return; }
+      finish(next);
+    } catch {
+      fail("local_format");
+    }
+  }, [invalidate, finish, fail, variant]);
+
+  const runUrl = useCallback(async () => {
+    const version = invalidate();
+    setSource("url");
+    const problem = checkPublicUrl(url);
+    if (problem) { fail(problem); return; }
+    track("tool_used", { variant, mode: "url" });
+    const target = url.trim().startsWith("http") ? url.trim() : `https://${url.trim()}`;
     setState("working");
     setError(null);
     setReport(null);
@@ -193,7 +207,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
       const res = await fetch("/api/analyze/url", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...body, variant }),
+        body: JSON.stringify({ url: target, variant, pages }),
         signal: controller.signal,
       });
       const payload = await res.json().catch(() => null);
@@ -210,14 +224,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
     } finally {
       window.clearTimeout(clock);
     }
-  }, [variant, beginClock, finish, fail, invalidate]);
-
-  const runUrl = useCallback(() => {
-    const problem = checkPublicUrl(url);
-    if (problem) { fail(problem); return; }
-    const target = url.trim().startsWith("http") ? url.trim() : `https://${url.trim()}`;
-    void runServer("url", { url: target, pages });
-  }, [url, pages, fail]);
+  }, [url, variant, pages, beginClock, finish, fail, invalidate]);
 
   const pickFile = useCallback(async (picked: File | null | undefined) => {
     if (!picked) return;
@@ -278,7 +285,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                   checked={source === value}
                   onChange={() => {
                     if (value === "sample") {
-                      void runServer("sample", { html: SAMPLE_STORE_HTML, sourceUrl: SAMPLE_STORE_URL });
+                      void runLocal("sample", SAMPLE_STORE_HTML, SAMPLE_STORE_URL);
                     } else {
                       invalidate();
                       setMode(value);
@@ -328,10 +335,10 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
         ) : null}
 
         {mode === "paste" ? (
-          <form className="sa-input" id={`${id ?? variant}-form`} onSubmit={(e) => { e.preventDefault(); if (ready && state !== "working") void runServer("paste", { html: paste, sourceUrl: "pasted page" }); }}>
+          <form className="sa-input" id={`${id ?? variant}-form`} onSubmit={(e) => { e.preventDefault(); if (ready && state !== "working") void runLocal("paste", paste, "pasted page"); }}>
             <label className="sa-label" htmlFor={`${id ?? variant}-paste`}>Paste a page's HTML</label>
             <textarea
-              onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && ready && state !== "working") void runServer("paste", { html: paste, sourceUrl: "pasted page" }); }}
+              onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && ready && state !== "working") void runLocal("paste", paste, "pasted page"); }}
               id={`${id ?? variant}-paste`}
               className="sa-input-field sa-paste"
               rows={6}
@@ -345,7 +352,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               form={`${id ?? variant}-form`}
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
-              onClick={() => { if (ready && state !== "working") void runServer("paste", { html: paste, sourceUrl: "pasted page" }); }}
+              onClick={() => { if (ready && state !== "working") void runLocal("paste", paste, "pasted page"); }}
             >
               {state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
@@ -391,14 +398,14 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               type="button"
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
-              onClick={() => { if (file && state !== "working") void runServer("file", { html: file.text, sourceUrl: file.name }); }}
+              onClick={() => { if (file && state !== "working") void runLocal("file", file.text, file.name); }}
             >
               {state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
           </div>
 
         {/* The one other action on the first screen: the built-in sample */}
-        <button type="button" className="sa-linklike sa-sample" data-demo-sample onClick={() => void runServer("sample", { html: SAMPLE_STORE_HTML, sourceUrl: SAMPLE_STORE_URL })}>
+        <button type="button" className="sa-linklike sa-sample" data-demo-sample onClick={() => void runLocal("sample", SAMPLE_STORE_HTML, SAMPLE_STORE_URL)}>
           {t.sampleLabel}: {SAMPLE_STORE_NAME}
         </button>
 
