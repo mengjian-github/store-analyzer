@@ -257,3 +257,62 @@ header.ss-header .ss-header-drawer summary {
 table.data-table td:first-child {
   min-inline-size: 14rem;
 }
+
+/* The legal pages are continuous reading. Keep each heading with the text it introduces. */
+main.ss-main > .ss-container:has(> .ss-page-head):not(:has(.ss-plans,.ss-tool,[data-capability])) {
+  max-inline-size:46rem;
+  justify-self:center;
+  margin-inline:auto;
+}
+main.ss-main > .ss-container:has(> .ss-page-head):not(:has(.ss-plans,.ss-tool,[data-capability])) .ss-section:not(.ss-closing,.ss-band) > .ss-container {
+  inline-size:100%;
+  max-inline-size:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:clamp(.875rem,1.3vw,1.25rem);
+}
+main.ss-main > .ss-container:has(> .ss-page-head) .ss-section:not(.ss-closing,.ss-band) > .ss-container > :is(.ss-head,.ss-body) {
+  inline-size:100%;
+  max-inline-size:100%;
+  min-inline-size:0;
+  text-align:start;
+}
+/* A single report contains the source, findings, evidence, actions and any saved comparison. */
+main .ss-tool .sa-result { display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; margin-block-start:1.25rem; overflow-wrap:anywhere; }
+main .sa-result :is(.sa-report-head,.sa-compare,.sa-evidence li) { display:grid; grid-template-columns:minmax(0,1fr); gap:.6rem; }
+main .sa-result :is(.sa-report-head p,.sa-note) { margin:0; }
+main .sa-result .sa-report-source { font-weight:600; }
+main .sa-result :is(.sa-evidence,.sa-evidence li) { min-inline-size:0; }
+main .sa-result .sa-evidence summary { cursor:pointer; padding-block:.5rem; min-block-size:44px; }
+main .sa-result .sa-evidence ul { padding:0; list-style:none; }
+main .sa-result .sa-evidence li { padding-block:.75rem; }
+main .sa-result .sa-evidence code { white-space:pre-wrap; overflow-wrap:anywhere; color:inherit; }
+main .sa-result .sa-finding { display:block; margin-block-start:.5rem; }
+main .sa-result .sa-actions { display:flex; flex-wrap:wrap; align-items:stretch; gap:.75rem; }
+main .sa-result .sa-actions > button { display:inline-flex; justify-content:center; align-items:center; min-block-size:44px; padding:.65rem 1rem; line-height:1.4; min-width:0; max-width:100%; text-align:center; }
+main .sa-result .sa-actions > .sa-secondary { border:1px solid currentColor; border-radius:var(--radius-control,6px); color:var(--text); font-weight:600; }
+main .sa-result .sa-secondary:is(:hover,:focus-visible) { background:color-mix(in srgb,currentColor 12%,transparent); }
+main .sa-result .sa-table :is(th,td) { vertical-align:top; text-align:start; white-space:normal; overflow-wrap:anywhere; }
+main .sa-result .sa-table th[scope="row"] { font-weight:700; }
+main .sa-result .sa-table-compare td { inline-size:38%; }
+main .ss-tool .sa-mode { max-width:100%; overflow-wrap:anywhere; white-space:normal; }
+main .ss-tool .sa-sample { max-width:100%; min-height:44px; text-align:start; overflow-wrap:anywhere; white-space:normal; }
+main .ss-tool .sa-drop p { overflow-wrap:anywhere; }
+@media (min-width:821px) {
+  main .sa-result .ss-scroll > .sa-table { table-layout:fixed; inline-size:100%; }
+  main .sa-result .sa-table thead th:first-child { inline-size:21%; }
+  main .sa-result .sa-table thead th:nth-child(2) { inline-size:38%; }
+  main .sa-result .sa-table th { overflow-wrap:normal; }
+}
+main .sa-result .sa-evidence li + li { border-block-start:1px solid color-mix(in srgb,currentColor 26%,transparent); }
+main .sa-result .sa-evidence code { padding:.75rem; font-size:.9em; border-radius:.35rem; background:color-mix(in srgb,currentColor 7%,transparent); }
+main .sa-result .sa-evidence li > * { min-width:0; }
+@media (max-width:820px) {
+  main .sa-result .sa-actions > button { flex:1 1 12rem; }
+  main .sa-result .ss-scroll > .sa-table, main .sa-result .sa-table tbody { display:block; min-inline-size:0; inline-size:100%; }
+  main .sa-result .sa-table thead { position:absolute; inline-size:1px; block-size:1px; padding:0; clip-path:inset(50%); overflow:hidden; }
+  main .sa-result .sa-table tbody tr { display:grid; grid-template-columns:minmax(0,1fr); gap:.625rem; border-block-start:1px solid color-mix(in srgb,currentColor 30%,transparent); padding-block:1rem; }
+  main .sa-result .sa-table tbody tr > :is(th,td) { display:block; min-inline-size:0; inline-size:100%; padding:0; border:0; }
+  main .sa-result .sa-table tbody td[data-column]::before { content:attr(data-column); display:block; margin-block-end:.35rem; font-weight:600; }
+}

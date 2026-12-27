@@ -6,7 +6,7 @@
 // through this one component, on the same engine the Worker uses.
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { reportToCsv, reportToJson } from "@/lib/evidence.mjs";
+import { analyzePages, reportToCsv, reportToJson } from "@/lib/evidence.mjs";
 import { SAMPLE_STORE_HTML, SAMPLE_STORE_NAME, SAMPLE_STORE_URL } from "@/lib/sample-store";
 import type { UiStrings } from "@/lib/ui-strings";
 import { Fields, Field, Dropzone, PrimaryAction, Section } from "@/components/Layout";
@@ -57,6 +57,9 @@ function errorMessage(t: UiStrings, code: string): string {
     case "empty": case "format": case "scheme": case "private": return t.urlError;
     case "network": case "not_reachable": return t.errorNetwork;
     case "timeout": return t.errorTimeout;
+    case "local_size": return "Choose an HTML file or paste markup up to 2,000,000 characters.";
+    case "local_format": return "Paste HTML or choose a saved HTML page with readable markup.";
+    case "local_read": return "The file could not be read. Choose a different saved page.";
     case "too_large": return t.errorParse;
     case "upstream_error": return t.errorParse;
     default: return t.errorGeneric;
@@ -108,6 +111,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
   const [savedNote, setSavedNote] = useState("");
   const abortRef = useRef<AbortController | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const inputVersion = useRef(0);
   const resultRef = useRef<HTMLDivElement | null>(null);
   const stages = STAGES(t);
   const stageIndex = progress < 55 ? 0 : progress < 85 ? 1 : 2;
@@ -119,6 +123,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
     } catch { /* no stored comparison */ }
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
+      inputVersion.current++;
       abortRef.current?.abort();
     };
   }, [variant]);
@@ -150,45 +155,38 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
     setError({ code, message: errorMessage(t, code) });
   }, [stopClock, t]);
 
-  const runLocal = useCallback(async (sourceLabel: string, html: string, sourceUrl: string) => {
-    track("tool_used", {
-      variant,
-      mode: sourceLabel === SAMPLE_STORE_NAME ? "sample" : sourceLabel === "pasted page" ? "paste" : "file",
-    });
-    setState("working");
-    setError(null);
+  // A report belongs to exactly one input, even if a file read or URL fetch finishes late.
+  const invalidate = useCallback(() => {
+    const version = ++inputVersion.current;
+    abortRef.current?.abort();
+    abortRef.current = null;
+    stopClock();
     setReport(null);
-    beginClock();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    const clock = window.setTimeout(() => controller.abort(), 45000);
+    setSavedNote("");
+    setError(null);
+    setState("idle");
+    setProgress(0);
+    return version;
+  }, [stopClock]);
+
+  const runLocal = useCallback((kind: "sample" | "paste" | "file", html: string, sourceUrl: string) => {
+    invalidate();
+    setSource(kind);
+    track("tool_used", { variant, mode: kind });
+    if (html.length > 2_000_000) { fail("local_size"); return; }
+    if (!/<[a-z][a-z0-9-]*(?:\s|\/?>)/i.test(html)) { fail("local_format"); return; }
     try {
-      const res = await fetch("/api/analyze/url", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ html, sourceUrl, variant }),
-        signal: controller.signal,
-      });
-      const payload = await res.json().catch(() => null);
-      if (res.status === 503 || payload?.error === "api_key_missing") {
-        fail("api_key_missing");
-        return;
-      }
-      if (!res.ok) {
-        fail(payload?.error && ERROR_CODES[payload.error] ? payload.error : res.status === 408 ? "timeout" : "upstream_error");
-        return;
-      }
-      const next = payload?.report as Report | undefined;
-      if (!next?.rows?.length) { fail("generic"); return; }
+      const next = analyzePages([{ url: sourceUrl.trim().slice(0, 300), html }], { variant }) as Report;
+      if (!next.rows.length) { fail("local_format"); return; }
       finish(next);
     } catch {
-      fail(controller.signal.aborted ? "timeout" : "network");
-    } finally {
-      window.clearTimeout(clock);
+      fail("local_format");
     }
-  }, [beginClock, finish, fail, variant]);
+  }, [invalidate, finish, fail, variant]);
 
   const runUrl = useCallback(async () => {
+    const version = invalidate();
+    setSource("url");
     const problem = checkPublicUrl(url);
     if (problem) { fail(problem); return; }
     track("tool_used", { variant, mode: "url" });
@@ -208,6 +206,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
         signal: controller.signal,
       });
       const payload = await res.json().catch(() => null);
+      if (version !== inputVersion.current) return;
       if (!res.ok) {
         fail(payload?.error && ERROR_CODES[payload.error] ? payload.error : res.status === 408 ? "timeout" : "upstream_error");
         return;
@@ -216,21 +215,29 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
       if (!next?.rows?.length) { fail("generic"); return; }
       finish(next);
     } catch (err) {
-      fail(controller.signal.aborted ? "timeout" : "network");
+      if (version === inputVersion.current) fail(controller.signal.aborted ? "timeout" : "network");
     } finally {
       window.clearTimeout(clock);
     }
-  }, [url, variant, pages, beginClock, finish, fail]);
+  }, [url, variant, pages, beginClock, finish, fail, invalidate]);
 
   const pickFile = useCallback(async (picked: File | null | undefined) => {
     if (!picked) return;
+    const version = invalidate();
+    setFile(null);
+    setMode("file");
+    setSource("file");
+    if (picked.size > 8_000_000) { fail("local_size"); return; }
     try {
       const text = await picked.text();
+      if (version !== inputVersion.current) return;
+      if (text.length > 2_000_000) { fail("local_size"); return; }
+      if (!text.trim()) { fail("local_format"); return; }
       setFile({ name: picked.name, text });
     } catch {
-      setFile({ name: picked.name, text: "" });
+      if (version === inputVersion.current) fail("local_read");
     }
-  }, []);
+  }, [invalidate, fail]);
 
   const saveComparison = useCallback(() => {
     if (!report) return;
@@ -273,8 +280,9 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                   checked={source === value}
                   onChange={() => {
                     if (value === "sample") {
-                      void runLocal(SAMPLE_STORE_NAME, SAMPLE_STORE_HTML, SAMPLE_STORE_URL);
+                      void runLocal("sample", SAMPLE_STORE_HTML, SAMPLE_STORE_URL);
                     } else {
+                      invalidate();
                       setMode(value);
                     }
                     setSource(value);
@@ -298,7 +306,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                 autoComplete="url"
                 placeholder={t.urlPlaceholder}
                 value={url}
-                onChange={(e) => setUrl(e.target.value)}
+                onChange={(e) => { invalidate(); setSource("url"); setUrl(e.target.value); }}
                 onKeyDown={(e) => { if (e.key === "Enter" && ready && state !== "working") void runUrl(); }}
                 aria-invalid={state === "error" && (error?.code === "empty" || error?.code === "format" || error?.code === "scheme" || error?.code === "private")}
               />
@@ -322,16 +330,16 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
         ) : null}
 
         {mode === "paste" ? (
-          <form className="sa-input" id={`${id ?? variant}-form`} onSubmit={(e) => { e.preventDefault(); if (ready && state !== "working") void runLocal("pasted page", paste, "pasted page"); }}>
+          <form className="sa-input" id={`${id ?? variant}-form`} onSubmit={(e) => { e.preventDefault(); if (ready && state !== "working") void runLocal("paste", paste, "pasted page"); }}>
             <label className="sa-label" htmlFor={`${id ?? variant}-paste`}>Paste a page's HTML</label>
             <textarea
-              onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && ready && state !== "working") void runLocal("pasted page", paste, "pasted page"); }}
+              onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && ready && state !== "working") void runLocal("paste", paste, "pasted page"); }}
               id={`${id ?? variant}-paste`}
               className="sa-input-field sa-paste"
               rows={6}
               placeholder="<!doctype html> …"
               value={paste}
-              onChange={(e) => setPaste(e.target.value)}
+              onChange={(e) => { invalidate(); setSource("paste"); setPaste(e.target.value); }}
             />
             <PrimaryAction
               className="sa-run"
@@ -339,7 +347,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               form={`${id ?? variant}-form`}
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
-              onClick={() => { if (ready && state !== "working") void runLocal("pasted page", paste, "pasted page"); }}
+              onClick={() => { if (ready && state !== "working") void runLocal("paste", paste, "pasted page"); }}
             >
               {state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
@@ -361,7 +369,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                   type="file"
                   aria-label="Local HTML file"
                   accept=".html,.htm,.txt,text/html,text/plain"
-                  onChange={(e) => { const f = e.target.files?.[0] ?? null; if (f) void pickFile(f); }}
+                  onChange={(e) => { const f = e.target.files?.[0] ?? null; e.target.value = ""; if (f) void pickFile(f); }}
                 />
               }
               choose="Choose file"
@@ -385,14 +393,14 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               type="button"
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
-              onClick={() => { if (file && state !== "working") void runLocal(file.name, file.text, file.name); }}
+              onClick={() => { if (file && state !== "working") void runLocal("file", file.text, file.name); }}
             >
               {state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
           </div>
 
         {/* The one other action on the first screen: the built-in sample */}
-        <button type="button" className="sa-linklike sa-sample" data-demo-sample onClick={() => void runLocal(SAMPLE_STORE_NAME, SAMPLE_STORE_HTML, SAMPLE_STORE_URL)}>
+        <button type="button" className="sa-linklike sa-sample" data-demo-sample onClick={() => void runLocal("sample", SAMPLE_STORE_HTML, SAMPLE_STORE_URL)}>
           {t.sampleLabel}: {SAMPLE_STORE_NAME}
         </button>
 
@@ -476,7 +484,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                 {t.downloadCsv}
               </button>
               <button type="button" className="sa-secondary" onClick={saveComparison}>{t.compareReplace}</button>
-              <button type="button" className="sa-linklike" onClick={() => { setReport(null); setState("idle"); setProgress(0); }}>
+              <button type="button" className="sa-linklike" onClick={() => { invalidate(); setSource(mode); }}>
                 {t.runAgain}
               </button>
             </div>
@@ -501,8 +509,8 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                         return (
                           <tr key={row.area}>
                             <th scope="row">{row.label}</th>
-                            <td>{row.finding}</td>
-                            <td>{past ? past.finding : "—"}</td>
+                            <td data-column={t.tableValue}>{row.finding}</td>
+                            <td data-column={t.compareLabel}>{past ? past.finding : "—"}</td>
                           </tr>
                         );
                       })}
