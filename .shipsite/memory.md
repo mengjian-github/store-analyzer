@@ -18,6 +18,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-27 · QA keeps finding: route-1:jtbd-e2e-failed:analyze:store-evidence-report:server_spec_never_called_its_route: this spec runs on the site's own backend, yet every sample produced a result without one request to the site's / — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_df6fff1d-ae9-infra-qa)
 - 2026-12-26 · QA keeps finding: real-use-run:store-evidence-report: no file input for Local HTML file (data-tool-input="html-file"), in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_993563e3-ae3-infra-qa)
 
 ## Lessons
