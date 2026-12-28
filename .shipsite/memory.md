@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-28 · 修复首页自动返修把本地内容发到服务器的问题；四个工具入口在内置样例、文本和文件时只用本机算法，网址模式仅按公开网址调用服务端，并按产品规格补上网址成功样例。 — owner's words: "修复首页自动返修误把本地内容发到服务器的问题。所有四个工具入口使用内置样例、文本和文件时均只用本机算法，保留本地的 CSV 与 JSON、文件读取和输入改变清旧结果。网址模式继续仅按公开网址调用服务端，保留安全拒绝和错误反馈。缺少网址成功样例沿产品规格补正，不能以任何本机内容发往服务端证明网址调用。" — examples, not rules: 四个工具入口; CSV 与 JSON; 公开网址 — why: 本地内容不应发往服务器，网址分析必须由真实的服务端调用证明。 (from owner)
 - 2026-12-27 · 四个工具的示例、文件与粘贴输入走原本地浏览器分析器，网址分析仍用原接口；切换输入时清除旧报告但保留用户主动保存的对比。 — owner's words: "四个工具的示例、文件与粘贴用原本地分析器，网址仍用原接口。切换输入清除旧报告，保留用户主动保存的对比。" — why: 操作者要确保这次修复不改变既有分析路径和数据保留行为。 (from owner)
 - 2026-12-26 · Store Analyzer keeps its dark brand, keeps all existing behavior and data intact (brand, language, paths, SEO, a11y, login, pricing, payments, entitlements, stats, API, security headers), and the fixes are small local ch — owner's words: "仅按当前项目正式源代码做下述小范围修复。保留原品牌、语言、页面路径、内链、SEO、无障碍、登录、定价、支付、权益、数据、统计、API、安全头及既有功能。不要改部署及后台配置。" — examples, not rules: 保留深色品牌; 保留数据和行为不改 — why: The operator asked for a scoped fix to the current project's official source only, explicitly listing what must be preserved and what must not change. (from owner)
 - 2026-12-26 · On Store Analyzer, examples and explanations are visually secondary while prompt/hint contrast is raised. — owner's words: "提高提示对比，样例和说明次要。" — why: The operator asked to improve hint contrast while keeping samples and instructions subordinate. (from owner)
@@ -19,6 +20,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-28 · QA keeps finding: route-1:jtbd-e2e-failed:analyze:store-evidence-report:tool-spec-url-sample-missing: Supply one approved public HTTPS URL success case for the server mode. Keep local examples, paste and files offline an — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_0e7b5848-a59-infra-qa)
 - 2026-12-27 · QA keeps finding: route-1:jtbd-e2e-failed:analyze:store-evidence-report:server_spec_never_called_its_route: this spec runs on the site's own backend, yet every sample produced a result without one request to the site's / — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_df6fff1d-ae9-infra-qa)
 - 2026-12-26 · QA keeps finding: real-use-run:store-evidence-report: no file input for Local HTML file (data-tool-input="html-file"), in Chromium — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_993563e3-ae3-infra-qa)
 
