@@ -7,20 +7,24 @@
 // sign-in control (<AccountArea />, which links only once sign-in is ready).
 // A fetch/JSON caller never reaches this: the API keeps its JSON answers.
 
-import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { AccountArea } from "@/components/AccountArea";
 
 const PLAN_NAMES: Record<string, string> = {
-  pro: "Pro — $1 first month",
-  studio: "Studio — $1 first month",
-  "pro-annual": "Pro — $90/yr",
-  "studio-annual": "Studio — $190/yr",
+  pro: "Pro — $9 for the first month, then $19/mo",
+  studio: "Studio — $39/mo",
+  "pro-annual": "Pro annual — $190/yr",
+  "studio-annual": "Studio annual — $390/yr",
 };
 
 export function CheckoutNotice() {
-  const params = useSearchParams();
-  const checkout = params.get("checkout");
-  const plan = params.get("plan") || "";
+  const [checkout, setCheckout] = useState("");
+  const [plan, setPlan] = useState("");
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    setCheckout(q.get("checkout") || "");
+    setPlan(q.get("plan") || "");
+  }, []);
   if (!checkout) return null;
 
   const headline =

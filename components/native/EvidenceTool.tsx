@@ -100,8 +100,7 @@ const STAGES = (t: UiStrings) => [t.workingFetch, t.workingParse, t.workingMatch
 
 export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToolProps) {
   const [mode, setMode] = useState<"url" | "paste" | "file">("url");
-  // Which source the mode chips reflect; "sample" runs the built-in sample store.
-  const [source, setSource] = useState<"url" | "paste" | "file" | "sample">("url");
+  const [source, setSource] = useState<"url" | "paste" | "file">("url");
   const [url, setUrl] = useState("");
   const [pages, setPages] = useState(5);
   const [paste, setPaste] = useState("");
@@ -176,7 +175,9 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
   // Analyze local inputs in this tab. Only the public URL mode needs a network request.
   const runLocal = useCallback((kind: "sample" | "paste" | "file", html: string, sourceUrl: string) => {
     invalidate();
-    setSource(kind);
+    const nextMode = kind === "sample" ? "url" : kind;
+    setSource(nextMode);
+    setMode(nextMode);
     track("tool_used", { variant, mode: kind });
     if (html.length > 2_000_000) { fail("local_size"); return; }
     if (!/<[a-z][a-z0-9-]*(?:\s|\/?>)/i.test(html)) { fail("local_format"); return; }
@@ -277,7 +278,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
         {/* Source mode: the ways a visitor brings a storefront in — URL,
             pasted HTML, a saved local file, or the built-in sample store. */}
         <fieldset className="sa-modes" data-tool-input="source-mode" aria-label={t.urlLabel}>
-          {([["url", t.urlLabel], ["paste", t.pasteLabel], ["file", mode === "file" ? file?.name ?? "Local file" : "Local file"], ["sample", t.sampleLabel]] as const).map(
+          {([["url", t.urlLabel], ["paste", t.pasteLabel], ["file", mode === "file" ? file?.name ?? "Local file" : "Local file"]] as const).map(
             ([value, label]) => (
               <label
                 key={value}
@@ -290,12 +291,8 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                   value={value}
                   checked={source === value}
                   onChange={() => {
-                    if (value === "sample") {
-                      void runHtml("sample", SAMPLE_STORE_HTML, SAMPLE_STORE_URL);
-                    } else {
-                      invalidate();
-                      setMode(value);
-                    }
+                    invalidate();
+                    setMode(value);
                     setSource(value);
                   }}
                 />
@@ -325,22 +322,22 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                 className="sa-run"
                 aria-disabled={!ready || state === "working"}
                 aria-busy={state === "working"}
-                type="submit"
-                form={`${id ?? variant}-form`}
+                type="button"
                 onClick={() => {
                   if (!ready) { resultRef.current?.closest(".ss-tool")?.querySelector<HTMLInputElement>(".sa-input-field")?.focus(); return; }
                   if (state === "working") return;
                   void runUrl();
                 }}
               >
-                {state === "working" ? t.runPending : t.runLabel}
+                {!ready ? "Enter a store URL" : state === "working" ? t.runPending : t.runLabel}
               </PrimaryAction>
             </div>
             <button
               type="button"
               className="sa-linklike sa-sample"
               data-shipsite-sample="url"
-              onClick={() => { if (state === "working") return; invalidate(); setSource("url"); setUrl(SAMPLE_PUBLIC_URL); void runUrl(SAMPLE_PUBLIC_URL); }}
+              data-demo-sample
+              onClick={() => { if (state === "working") return; invalidate(); setSource("url"); setMode("url"); setUrl(SAMPLE_PUBLIC_URL); void runUrl(SAMPLE_PUBLIC_URL); }}
             >
               {t.sampleUrlLabel}
             </button>
@@ -368,7 +365,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               aria-busy={state === "working"}
               onClick={() => { if (ready && state !== "working") runHtml("paste", paste, "pasted page"); }}
             >
-              {state === "working" ? t.runPending : t.runLabel}
+              {!ready ? "Paste page HTML first" : state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
             <p className="sa-hint">Analyzed in this tab — the markup stays on your device.</p>
           </form>
@@ -415,14 +412,9 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               aria-busy={state === "working"}
               onClick={() => { if (file && state !== "working") runHtml("file", file.text, file.name); }}
             >
-              {state === "working" ? t.runPending : t.runLabel}
+              {!ready ? "Choose an HTML file" : state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
           </div>
-
-        {/* The one other action on the first screen: the built-in sample */}
-        <button type="button" className="sa-linklike sa-sample" data-demo-sample onClick={() => runHtml("sample", SAMPLE_STORE_HTML, SAMPLE_STORE_URL)}>
-          {t.sampleLabel}: {SAMPLE_STORE_NAME}
-        </button>
 
         {state === "working" ? (
           <div className="sa-working">

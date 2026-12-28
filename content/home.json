@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "What the tool reads and returns",
-      "body": "The analyzer reads only the public HTTPS markup of the store you point it at. It runs no scripts and requests no page behind a login, and your browser sends the URL or the pasted HTML over HTTPS to our analyzer, which returns the report in one request and keeps no copy of the input.",
+      "body": "The analyzer reads only the public HTTPS markup of the store you point it at. It runs no scripts and requests no page behind a login. A pasted page, an uploaded HTML file and the built-in sample are analysed entirely in your browser, so nothing leaves your device; only a store URL is fetched once by our server, which returns the report in one request and keeps no copy of the input.",
       "items": [
         {
           "title": "Three ways to start",
