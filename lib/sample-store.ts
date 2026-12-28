@@ -5,6 +5,10 @@
 export const SAMPLE_STORE_URL = "https://sample-store.example.com/";
 export const SAMPLE_STORE_NAME = "sample-store.example.com";
 
+// The approved public-URL success case: a real, public Shopify storefront the
+// server endpoint fetches itself (no local content is ever sent).
+export const SAMPLE_PUBLIC_URL = "https://www.allbirds.com";
+
 export const SAMPLE_STORE_HTML = `<!doctype html>
 <html lang="en">
 <head>

@@ -316,3 +316,14 @@ main .sa-result .sa-evidence li > * { min-width:0; }
   main .sa-result .sa-table tbody tr > :is(th,td) { display:block; min-inline-size:0; inline-size:100%; padding:0; border:0; }
   main .sa-result .sa-table tbody td[data-column]::before { content:attr(data-column); display:block; margin-block-end:.35rem; font-weight:600; }
 }
+
+/* ── The tool's local-file input, when another mode is active: it stays in the
+   DOM for keyboards and tests but rests quietly, one compact row ── */
+.sa-file-panel.is-idle {
+  padding: 10px 14px;
+  opacity: 0.82;
+}
+.sa-file-panel.is-idle .sa-drop {
+  min-height: 0;
+  padding: 10px 14px;
+}

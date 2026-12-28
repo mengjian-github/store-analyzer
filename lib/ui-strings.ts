@@ -24,6 +24,7 @@ export type UiStrings = {
   moreOptions: string;
   moreOptionsOpen: string;
   sampleLabel: string;
+  sampleUrlLabel: string;
   sampleRunLabel: string;
   clearLabel: string;
   pagesLabel: string;
@@ -96,6 +97,7 @@ const en: UiStrings = {
   moreOptions: "More options",
   moreOptionsOpen: "Fewer options",
   sampleLabel: "Try a sample",
+  sampleUrlLabel: "Try the sample URL",
   sampleRunLabel: "Analyze this store",
   clearLabel: "Clear",
   pagesLabel: "Pages to read",
@@ -165,6 +167,7 @@ const zh: UiStrings = {
   moreOptions: "更多选项",
   moreOptionsOpen: "收起选项",
   sampleLabel: "试试示例",
+  sampleUrlLabel: "试试示例网址",
   sampleRunLabel: "分析这个店铺",
   clearLabel: "清空",
   pagesLabel: "读取页数",

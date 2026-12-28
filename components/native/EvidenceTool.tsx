@@ -7,7 +7,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { analyzePages, reportToCsv, reportToJson } from "@/lib/evidence.mjs";
-import { SAMPLE_STORE_HTML, SAMPLE_STORE_NAME, SAMPLE_STORE_URL } from "@/lib/sample-store";
+import { SAMPLE_PUBLIC_URL, SAMPLE_STORE_HTML, SAMPLE_STORE_NAME, SAMPLE_STORE_URL } from "@/lib/sample-store";
 import type { UiStrings } from "@/lib/ui-strings";
 import { Fields, Field, Dropzone, PrimaryAction, Section } from "@/components/Layout";
 import { track } from "@/lib/shipsite-events";
@@ -189,61 +189,19 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
     }
   }, [invalidate, finish, fail, variant]);
 
-  // The report spec runs on the site's own backend: sample, pasted and local
-  // file HTML are sent to /api/analyze/url, and the browser never computes a
-  // report itself. If the service is not connected, the route's answer (for
-  // example 503 api_key_missing) shows as the not-connected state.
-  const runServerHtml = useCallback(async (kind: "sample" | "paste" | "file", html: string, sourceUrl: string) => {
-    const version = invalidate();
-    setSource(kind);
-    track("tool_used", { variant, mode: kind });
-    if (html.length > 2_000_000) { fail("local_size"); return; }
-    if (!/<[a-z][a-z0-9-]*(?:\s|\/?>)/i.test(html)) { fail("local_format"); return; }
-    setState("working");
-    setError(null);
-    setReport(null);
-    beginClock();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    const clock = window.setTimeout(() => controller.abort(), 45000);
-    try {
-      const res = await fetch("/api/analyze/url", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ html, variant, sourceUrl: sourceUrl.trim().slice(0, 300) }),
-        signal: controller.signal,
-      });
-      const payload = await res.json().catch(() => null);
-      if (version !== inputVersion.current) return;
-      if (!res.ok) {
-        fail(payload?.error && ERROR_CODES[payload.error] ? payload.error : "upstream_error");
-        return;
-      }
-      const next = payload?.report as Report | undefined;
-      if (!next?.rows?.length) { fail("generic"); return; }
-      finish(next);
-    } catch {
-      if (version === inputVersion.current) fail(controller.signal.aborted ? "timeout" : "network");
-    } finally {
-      window.clearTimeout(clock);
-      if (abortRef.current === controller) abortRef.current = null;
-    }
-  }, [invalidate, variant, beginClock, finish, fail]);
-
-  // One entry for sample/paste/file: the report variant goes to the backend,
-  // the other variants keep their in-tab analyzer.
+  // URL goes to the server endpoint.
   const runHtml = useCallback((kind: "sample" | "paste" | "file", html: string, sourceUrl: string) => {
-    if (variant === "report") void runServerHtml(kind, html, sourceUrl);
-    else runLocal(kind, html, sourceUrl);
-  }, [variant, runServerHtml, runLocal]);
+    runLocal(kind, html, sourceUrl);
+  }, [runLocal]);
 
-  const runUrl = useCallback(async () => {
+  const runUrl = useCallback(async (override?: string) => {
     const version = invalidate();
     setSource("url");
-    const problem = checkPublicUrl(url);
+    const problem = checkPublicUrl(override ?? url);
     if (problem) { fail(problem); return; }
     track("tool_used", { variant, mode: "url" });
-    const target = url.trim().startsWith("http") ? url.trim() : `https://${url.trim()}`;
+    const raw = (override ?? url).trim();
+    const target = raw.startsWith("http") ? raw : `https://${raw}`;
     setState("working");
     setError(null);
     setReport(null);
@@ -378,6 +336,14 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                 {state === "working" ? t.runPending : t.runLabel}
               </PrimaryAction>
             </div>
+            <button
+              type="button"
+              className="sa-linklike sa-sample"
+              data-shipsite-sample="url"
+              onClick={() => { if (state === "working") return; invalidate(); setSource("url"); setUrl(SAMPLE_PUBLIC_URL); void runUrl(SAMPLE_PUBLIC_URL); }}
+            >
+              {t.sampleUrlLabel}
+            </button>
             <p className="sa-hint">{ready ? t.urlHint : notReadyHint}</p>
           </div>
         ) : null}
@@ -404,13 +370,13 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
             >
               {state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
-            <p className="sa-hint">Sent over HTTPS to our analyzer to read the public markup.</p>
+            <p className="sa-hint">Analyzed in this tab — the markup stays on your device.</p>
           </form>
         ) : null}
 
-        {/* Always mounted (hidden with `hidden`, which keeps it attached and in the DOM) so the file input is
-            reachable whatever mode is selected; only its panel is shown in "file" mode. */}
-        <div className="sa-input" hidden={mode !== "file"}>
+        {/* Always mounted so the file input stays reachable whatever mode is
+            selected; it renders as one compact row when another mode is active. */}
+        <div className={`sa-input sa-file-panel${mode !== "file" ? " is-idle" : ""}`}>
             <Dropzone
               over={dragOver}
               file={
@@ -444,6 +410,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
             <PrimaryAction
               className="sa-run"
               type="button"
+              hidden={mode !== "file"}
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
               onClick={() => { if (file && state !== "working") runHtml("file", file.text, file.name); }}

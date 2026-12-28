@@ -1,61 +1,25 @@
 {
   "title": "Cookie Policy — Store Analyzer",
-  "description": "The cookies Store Analyzer sets, why they are there, and how to clear or block them in your browser.",
+  "description": "Cookie Policy for Store Analyzer: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "Store Analyzer sets a small number of cookies. This page lists what each kind is for and what happens if you block them.",
+  "heroText": "This page states the cookie policy for Store Analyzer. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-cookies-do",
-      "title": "What cookies do here",
-      "body": "Cookies keep you signed in and count visits. The free report runs without any of them.",
-      "items": [
-        {
-          "title": "Sign-in",
-          "body": "A sign-in cookie remembers the Google account you signed in with, so saved reports and plan limits follow you between visits."
-        },
-        {
-          "title": "Visit counting",
-          "body": "A visitor analytics cookie records page views so the site can see which pages are read. It carries no report input."
-        },
-        {
-          "title": "No advertising cookies",
-          "body": "The site does not sell or share cookie data with advertising networks."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "your-control",
-      "title": "Your control",
-      "body": "Your browser lets you clear, block or allow cookies per site. Blocking the sign-in cookie signs you out; blocking analytics changes nothing about a report.",
-      "items": [
-        {
-          "title": "More detail",
-          "body": "What the site stores beyond cookies is described in the [privacy policy](/privacy/)."
-        }
-      ]
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://store-analyzer.com/cookies/#article",
-        "headline": "Cookie Policy",
-        "inLanguage": "en",
-        "author": {
-          "@type": "Organization",
-          "name": "Store Analyzer",
-          "url": "https://store-analyzer.com/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Store Analyzer",
-          "url": "https://store-analyzer.com/"
-        },
-        "mainEntityOfPage": "https://store-analyzer.com/cookies/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-28"
   }
 }
