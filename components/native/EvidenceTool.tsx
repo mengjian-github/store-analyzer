@@ -326,6 +326,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                 aria-invalid={state === "error" && (error?.code === "empty" || error?.code === "format" || error?.code === "scheme" || error?.code === "private")}
               />
               <PrimaryAction
+                data-jtbd-action="run"
                 className="sa-run"
                 aria-disabled={!ready || state === "working"}
                 aria-busy={state === "working"}
@@ -358,6 +359,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               onChange={(e) => { invalidate(); setSource("paste"); setPaste(e.target.value); }}
             />
             <PrimaryAction
+              data-jtbd-action="run"
               className="sa-run"
               type="submit"
               form={`${id ?? variant}-form`}
@@ -405,6 +407,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               </div>
             </Dropzone>
             <PrimaryAction
+              data-jtbd-action="run"
               className="sa-run"
               type="button"
               aria-disabled={!ready || state === "working"}

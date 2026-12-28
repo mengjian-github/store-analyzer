@@ -17,7 +17,6 @@ const SAMPLE_REPORT = analyzePages([{ url: SAMPLE_STORE_URL, html: SAMPLE_STORE_
 
 export default function PricingPage({ route, content, config }: PageProps) {
   const lead = content.sections.find((s) => s.id === "plans");
-  const compare = content.sections.find((s) => s.id === "compare");
   const faq = content.sections.find((s) => s.id === "faq");
   const rest = content.sections.filter((s) => s.id !== "plans" && s.id !== "compare" && s.id !== "faq");
   return (
@@ -62,9 +61,9 @@ export default function PricingPage({ route, content, config }: PageProps) {
             </div>
             <p>
               Paid tiers are about keeping and comparing these reports, not about reading
-              more of this one store: Pro saves every run and shows what changed between
-              two reports of the same store — did the theme version move, did an app
-              disappear; Studio keeps that history on your account and puts up to four
+              more of this one store: Pro saves your runs with change diffs between two
+              reports of the same store — did the theme version move, did an app
+              disappear; Studio keeps that history on your device and puts up to ten
               stores side by side against this same checklist.
             </p>
           </div>
@@ -76,75 +75,79 @@ export default function PricingPage({ route, content, config }: PageProps) {
               name="Free"
               price="$0"
               period="forever"
-              billing="month"
-              features={["25 store analyses a month", "1 store URL report per day", "Paste HTML or a local file any time", "3 saved runs in this browser", "Theme, app and checklist tools included"]}
-              action={<a className="ss-secondary" href="#main">Use the free tool</a>}
+              features={["25 analyses a month", "Full evidence report in this browser", "Store URL, paste HTML or local file", "Export reports as JSON and CSV"]}
+              action={<a className="ss-secondary" href="/">Use the free tool</a>}
             />
             <PlanCard
               name="Pro"
               price="$1"
               period="first month"
-              terms={<>then $9/mo · cancel anytime</>}
+              terms={<>$1 first month, then $9/month · cancel anytime</>}
               billing="month"
               featured
-              features={["25 analyses a month", "Every run saved with change diffs", "Compare 2 stores side by side", "Export reports as JSON and CSV"]}
+              features={["500 analyses a month", "500 saved reports with change diffs", "Compare 2 stores side by side", "Export reports as JSON and CSV"]}
               action={<a className="ss-secondary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">Start Pro — $1 first month</a>}
             />
             <PlanCard
               name="Studio"
               price="$1"
               period="first month"
-              terms={<>then $19/mo · cancel anytime</>}
+              terms={<>$1 first month, then $19/month · cancel anytime</>}
               billing="month"
-              features={["Everything in Pro", "40 store pages read per run", "Compare 4 stores side by side", "Report history kept on your account"]}
+              features={["Everything in Pro", "2000 analyses a month", "5000 saved reports with change diffs", "Compare 10 stores side by side"]}
               action={<a className="ss-secondary" href="/api/pay/checkout?plan=studio" data-shipsite-checkout data-product="studio">Start Studio — $1 first month</a>}
             />
             <PlanCard
               name="Pro"
               price="$7.50"
               period="per month, billed yearly"
-              terms="billed $90/yr — save $18 a year"
+              terms="billed $90/yr — save 17% — cancel anytime"
               billing="year"
               featured
-              features={["Everything in the monthly Pro plan"]}
-              action={<a className="ss-secondary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual">Start Pro — $90/yr</a>}
+              features={["500 analyses a month", "500 saved reports with change diffs", "Compare 2 stores side by side", "Export reports as JSON and CSV"]}
+              action={<a className="ss-secondary" href="/api/pay/checkout?plan=pro&period=annual" data-shipsite-checkout data-product="pro-annual">Start Pro — $90/yr</a>}
             />
             <PlanCard
               name="Studio"
               price="$15.83"
               period="per month, billed yearly"
-              terms="billed $190/yr — save $38 a year"
+              terms="billed $190/yr — save 17% — cancel anytime"
               billing="year"
-              features={["Everything in the monthly Studio plan"]}
-              action={<a className="ss-secondary" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout data-product="studio-annual">Start Studio — $190/yr</a>}
+              features={["Everything in Pro", "2000 analyses a month", "5000 saved reports with change diffs", "Compare 10 stores side by side"]}
+              action={<a className="ss-secondary" href="/api/pay/checkout?plan=studio&period=annual" data-shipsite-checkout data-product="studio-annual">Start Studio — $190/yr</a>}
             />
           </Plans>
+          {lead?.table ? (
+            <div className="ss-scroll">
+              <table>
+                <caption>{lead.table.caption}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Capability</th>
+                    {lead.table.columns.map((col) => (
+                      <th key={col} scope="col">{col}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {lead.table.rows.map((row) => (
+                    <tr key={row.cells[0]}>
+                      <th scope="row">{row.cells[0]}</th>
+                      {row.cells.slice(1).map((cell, i) => (
+                        <td key={lead.table!.columns[i]}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
           <p className="ss-manage-plan">
             Already subscribed?{" "}
             <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel subscription</a>
             {" "}— subscribers manage or cancel their plan on the billing portal. If you are not signed in yet, you are routed to sign in first.
           </p>
         </Section>
-        {compare ? (
-          <Section id="compare" title={compare.title}>
-            {compare.body}
-            <div className="ss-scroll">
-              <table>
-                <caption>What each plan reads and keeps</caption>
-                <thead><tr><th>Capability</th><th>Free</th><th>Pro</th><th>Studio</th></tr></thead>
-                <tbody>
-                  <tr><th>Analyses per month</th><td>25 a month</td><td>Unlimited</td><td>Unlimited</td></tr>
-                  <tr><th>Store pages read per run</th><td>5</td><td>20</td><td>40</td></tr>
-                  <tr><th>Saved report history</th><td>Current run, in this browser</td><td>Every run kept, with change diffs</td><td>Every run kept, with change diffs</td></tr>
-                  <tr><th>Stores per comparison</th><td>—</td><td>2</td><td>4</td></tr>
-                  <tr><th>Change diff between reports</th><td>—</td><td>Yes</td><td>Yes</td></tr>
-                  <tr><th>Export JSON and CSV</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-                  <tr><th>Price</th><td>$0</td><td>$9/mo or $90/yr</td><td>$19/mo or $190/yr</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </Section>
-        ) : null}
         {rest.length ? <ContentSections content={{ ...content, sections: rest }} /> : null}
         {faq && content.faq?.length ? (
           <Section id="faq" title={faq.title}>
