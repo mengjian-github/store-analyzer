@@ -14,6 +14,13 @@ import { track } from "@/lib/shipsite-events";
 
 export type Variant = "report" | "theme" | "apps" | "checklist";
 
+const CAPABILITIES: Record<Variant, string> = {
+  report: "store-evidence-report",
+  theme: "shopify-theme-signal",
+  apps: "shopify-app-evidence",
+  checklist: "store-observable-checklist",
+};
+
 type Evidence = { signal: string; snippet: string; sourceUrl: string };
 type Row = {
   area: string; label: string; finding: string;
@@ -37,9 +44,9 @@ function checkPublicUrl(raw: string): string | null {
     return "format";
   }
   if (url.protocol !== "https:" && url.protocol !== "http:") return "format";
-  if (url.protocol === "http:") return "scheme";
   const host = url.hostname;
   if (PRIVATE_HOST.test(host) || PRIVATE_IP.test(host)) return "private";
+  if (url.protocol === "http:") return "scheme";
   if (!host.includes(".")) return "format";
   return null;
 }
@@ -57,7 +64,9 @@ const ERROR_CODES: Record<string, string> = {
 function errorMessage(t: UiStrings, code: string): string {
   switch (code) {
     case "api_key_missing": return "The analysis service is not connected yet (server API key missing). No report was computed in your browser — please try again once the service is connected.";
-    case "empty": case "format": case "scheme": case "private": return t.urlError;
+    case "empty": case "format": return t.urlError;
+    case "scheme": return "Use an HTTPS address for the public storefront.";
+    case "private": case "private_host": return "This address is private or local. Enter a public store URL.";
     case "network": case "not_reachable": return t.errorNetwork;
     case "timeout": return t.errorTimeout;
     case "local_size": return "Choose an HTML file or paste markup up to 2,000,000 characters.";
@@ -189,54 +198,6 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
     }
   }, [invalidate, finish, fail, variant]);
 
-  // The report spec runs on the site's own backend: sample, pasted and local
-  // file HTML are sent to /api/analyze/url, and the browser never computes a
-  // report itself. If the service is not connected, the route's answer (for
-  // example 503 api_key_missing) shows as the not-connected state.
-  const runServerHtml = useCallback(async (kind: "sample" | "paste" | "file", html: string, sourceUrl: string) => {
-    const version = invalidate();
-    setSource(kind);
-    track("tool_used", { variant, mode: kind });
-    if (html.length > 2_000_000) { fail("local_size"); return; }
-    if (!/<[a-z][a-z0-9-]*(?:\s|\/?>)/i.test(html)) { fail("local_format"); return; }
-    setState("working");
-    setError(null);
-    setReport(null);
-    beginClock();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    const clock = window.setTimeout(() => controller.abort(), 45000);
-    try {
-      const res = await fetch("/api/analyze/url", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ html, variant, sourceUrl: sourceUrl.trim().slice(0, 300) }),
-        signal: controller.signal,
-      });
-      const payload = await res.json().catch(() => null);
-      if (version !== inputVersion.current) return;
-      if (!res.ok) {
-        fail(payload?.error && ERROR_CODES[payload.error] ? payload.error : "upstream_error");
-        return;
-      }
-      const next = payload?.report as Report | undefined;
-      if (!next?.rows?.length) { fail("generic"); return; }
-      finish(next);
-    } catch {
-      if (version === inputVersion.current) fail(controller.signal.aborted ? "timeout" : "network");
-    } finally {
-      window.clearTimeout(clock);
-      if (abortRef.current === controller) abortRef.current = null;
-    }
-  }, [invalidate, variant, beginClock, finish, fail]);
-
-  // One entry for sample/paste/file: the report variant goes to the backend,
-  // the other variants keep their in-tab analyzer.
-  const runHtml = useCallback((kind: "sample" | "paste" | "file", html: string, sourceUrl: string) => {
-    if (variant === "report") void runServerHtml(kind, html, sourceUrl);
-    else runLocal(kind, html, sourceUrl);
-  }, [variant, runServerHtml, runLocal]);
-
   const runUrl = useCallback(async () => {
     const version = invalidate();
     setSource("url");
@@ -315,7 +276,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
 
   return (
     <div data-variant={variant}>
-      <section id={id} className="ss-tool" data-operation="analyze" data-capability={variant === "report" ? "store-evidence-report" : "store-evidence"} data-state={state} data-error={state === "error" ? (error ? ERROR_CODES[error.code] ?? "upstream_error" : undefined) : undefined} aria-label={t.resultsLabel}>
+      <section id={id} className="ss-tool" data-operation="analyze" data-capability={CAPABILITIES[variant]} data-state={state} data-error={state === "error" ? (error ? ERROR_CODES[error.code] ?? "upstream_error" : undefined) : undefined} aria-label={t.resultsLabel}>
         {/* Source mode: the ways a visitor brings a storefront in — URL,
             pasted HTML, a saved local file, or the built-in sample store. */}
         <fieldset className="sa-modes" data-tool-input="source-mode" aria-label={t.urlLabel}>
@@ -333,7 +294,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                   checked={source === value}
                   onChange={() => {
                     if (value === "sample") {
-                      void runHtml("sample", SAMPLE_STORE_HTML, SAMPLE_STORE_URL);
+                      void runLocal("sample", SAMPLE_STORE_HTML, SAMPLE_STORE_URL);
                     } else {
                       invalidate();
                       setMode(value);
@@ -353,6 +314,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
             <div className="sa-url-row">
               <input
                 id={`${id ?? variant}-url`}
+                data-tool-input="store-url"
                 className="sa-input-field"
                 type="url"
                 inputMode="url"
@@ -383,11 +345,12 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
         ) : null}
 
         {mode === "paste" ? (
-          <form className="sa-input" id={`${id ?? variant}-form`} onSubmit={(e) => { e.preventDefault(); if (ready && state !== "working") runHtml("paste", paste, "pasted page"); }}>
+          <form className="sa-input" id={`${id ?? variant}-form`} onSubmit={(e) => { e.preventDefault(); if (ready && state !== "working") void runLocal("paste", paste, "pasted page"); }}>
             <label className="sa-label" htmlFor={`${id ?? variant}-paste`}>Paste a page's HTML</label>
             <textarea
-              onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && ready && state !== "working") runHtml("paste", paste, "pasted page"); }}
+              onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && ready && state !== "working") void runLocal("paste", paste, "pasted page"); }}
               id={`${id ?? variant}-paste`}
+              data-tool-input="page-html"
               className="sa-input-field sa-paste"
               rows={6}
               placeholder="<!doctype html> …"
@@ -400,7 +363,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               form={`${id ?? variant}-form`}
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
-              onClick={() => { if (ready && state !== "working") runHtml("paste", paste, "pasted page"); }}
+              onClick={() => { if (ready && state !== "working") void runLocal("paste", paste, "pasted page"); }}
             >
               {state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
@@ -446,14 +409,14 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               type="button"
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
-              onClick={() => { if (file && state !== "working") runHtml("file", file.text, file.name); }}
+              onClick={() => { if (file && state !== "working") void runLocal("file", file.text, file.name); }}
             >
               {state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
           </div>
 
         {/* The one other action on the first screen: the built-in sample */}
-        <button type="button" className="sa-linklike sa-sample" data-demo-sample onClick={() => runHtml("sample", SAMPLE_STORE_HTML, SAMPLE_STORE_URL)}>
+        <button type="button" className="sa-linklike sa-sample" data-demo-sample onClick={() => void runLocal("sample", SAMPLE_STORE_HTML, SAMPLE_STORE_URL)}>
           {t.sampleLabel}: {SAMPLE_STORE_NAME}
         </button>
 
@@ -531,10 +494,10 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
             </div>
             <div className="sa-actions">
               <button type="button" className="sa-secondary" onClick={() => download(`${slug}.json`, "application/json", reportToJson(report))}>
-                {t.downloadJson}
+                {t.downloadJson === "Download JSON" ? "Export JSON" : t.downloadJson}
               </button>
               <button type="button" className="sa-secondary" onClick={() => download(`${slug}.csv`, "text/csv", reportToCsv(report))}>
-                {t.downloadCsv}
+                {t.downloadCsv === "Download CSV" ? "Export CSV" : t.downloadCsv}
               </button>
               <button type="button" className="sa-secondary" onClick={saveComparison}>{t.compareReplace}</button>
               <button type="button" className="sa-linklike" onClick={() => { invalidate(); setSource(mode); }}>
