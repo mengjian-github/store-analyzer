@@ -74,15 +74,12 @@ export default function PricingPage({ route, content, config }: PageProps) {
       <SiteHeader config={config} route={route} />
       <main id="main" className="sa-pricing">
         <section className="sa-pricing-hero">
-          <div className="ss-container">
-            <h1>{content.h1}</h1>
-            <p className="sa-lead">{renderCopy(content.heroText)}</p>
-            <CheckoutNotice />
-          </div>
+          <h1>{content.h1}</h1>
+          <p className="sa-lead">{renderCopy(content.heroText)}</p>
+          <CheckoutNotice />
         </section>
 
-        <div className="ss-container">
-          <Section id={plansSection?.id ?? "pricing-plans"} title={plansSection?.title ?? "Plans"}>
+        <Section id={plansSection?.id ?? "pricing-plans"} title={plansSection?.title ?? "Plans"}>
             {plansSection?.body ? <p>{plansSection.body}</p> : null}
             <div className="sa-billing-toggle" role="group" aria-label="Billing period">
               <button
@@ -198,8 +195,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                 </div>
               </article>
             </div>
-          </Section>
-        </div>
+        </Section>
 
         <ContentSections content={{ ...content, sections: rest }} />
       </main>
