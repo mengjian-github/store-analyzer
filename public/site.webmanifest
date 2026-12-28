@@ -4,8 +4,8 @@
   "description": "Free Shopify store analyzer: theme, apps, prices and product coverage from public markup, every finding labeled observed, likely or unknown with its source.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#151a20",
-  "theme_color": "#151a20",
+  "background_color": "#15171b",
+  "theme_color": "#15171b",
   "icons": [
     {
       "src": "/favicon.svg",

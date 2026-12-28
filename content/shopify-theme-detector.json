@@ -1,172 +1,312 @@
 {
-  "title": "Shopify Theme Detector — Store Analyzer",
-  "description": "Find the theme name and version signals behind any Shopify store. Enter a public store URL and get each finding labeled observed, likely or unknown, free, no sign-up.",
+  "title": "Shopify Theme Detector — Free Theme Name and Version Check | Store Analyzer",
+  "description": "Free Shopify theme detector: enter a public store URL and see the theme name, its base theme and version, each finding labeled observed, likely or unknown with the markup snippet behind it.",
   "h1": "Shopify Theme Detector",
-  "heroText": "This Shopify theme detector reads only what a storefront serves publicly. Enter a store URL and it reports the theme name and theme version signals the markup carries, each labeled observed, likely or unknown with the snippet that supports it. It is free, needs no account, and the report exports as JSON or CSV. Where the markup is silent — a fully custom theme, for example — it says unknown instead of guessing. For the whole-store checklist version, use the [free store checker](/shopify-store-checker/).",
+  "heroText": "Store Analyzer's Shopify theme detector reads a public storefront's markup and reports the theme name, the base theme it was built from, and the theme version, each finding labeled observed, likely or unknown and shown with the snippet that supports it. It is free, needs no account, and runs on the URL you paste; if the URL cannot be fetched you can paste the page HTML or run the built-in sample instead. Nothing here claims a store's sales, traffic or full catalog — the report covers what the public markup shows.",
   "ctas": [
     {
-      "label": "Check a store's theme",
-      "href": "/shopify-theme-detector/",
+      "label": "Check this store's theme",
+      "href": "/#tool",
       "primary": true
     },
     {
-      "label": "Open the full store report",
-      "href": "/",
+      "label": "Run the built-in sample",
+      "href": "/#tool",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "tool",
-      "title": "Check any storefront's theme",
-      "body": "The detector reads only what a storefront serves publicly over HTTPS. Give it a store address, paste saved HTML instead, or open the built-in sample, and it returns a compact evidence report: the platform, the theme name, the theme version, and the app evidence it can see, each row labeled and carrying its source snippet.",
+      "title": "Read the theme from a store URL",
+      "body": "Enter a public store URL and the Shopify theme detector reads the theme signals its markup shows. One report answers the question, and the snippet beside each field shows where the answer came from.",
       "items": [
         {
-          "title": "Observed",
-          "body": "The markup itself shows the value — for example a theme name in the page's Shopify object or a version string in a theme asset URL. The snippet is quoted so you can verify it yourself."
+          "title": "Theme name",
+          "body": "The name the store runs with. The snippet beside it shows the exact line of markup the name was read from."
         },
         {
-          "title": "Likely",
-          "body": "The value is not stated outright, but more than one signal points to it, and the report names which signals those are so you can judge."
+          "title": "Base theme",
+          "body": "Many shops rename their theme. The base theme field names the theme the store was built from, printed as it appears in the page source."
         },
         {
-          "title": "Unknown",
-          "body": "A custom theme, missing signals, or signals that only render behind client-side code. The report says unknown plainly rather than filling the gap with a guess."
+          "title": "Version and theme ID",
+          "body": "The version string the theme reports, plus the numeric theme ID where the markup includes one. Where these are missing, the page says so rather than guessing."
+        },
+        {
+          "title": "Export the report",
+          "body": "Download the shopify theme version and the other fields as JSON or CSV, straight from the report the detector returns."
         }
       ]
     },
     {
-      "id": "how-it-works",
-      "title": "How the report is built",
-      "body": "Three inputs, one method. Whatever you give it, the report reads the same signals and labels the same way, so results from the sample, a paste, and a live fetch are comparable.",
+      "id": "how-it-reads",
+      "title": "How the detector reads a store",
+      "body": "Shopify storefronts built on an Online Store theme print a small theme object into the page source, and that object is what this Shopify theme detector reads. The open source Liquid reference for themes documents what the platform renders into that markup: [Liquid reference](https://shopify.dev/docs/themes/liquid/reference/objects).",
       "steps": [
         {
-          "title": "Give it the store",
-          "body": "Enter the public store URL — the page fetches only public HTTPS storefront pages, within size and time limits and no hidden endpoints. Or paste the page's HTML, or run the built-in sample to see a full report before you enter anything."
+          "title": "Fetch the public page",
+          "body": "The detector requests the storefront address you give it, over HTTPS, and reads the HTML as text. It does not log in, does not request hidden endpoints, and runs no scripts on the page."
         },
         {
-          "title": "It reads the public markup",
-          "body": "The report looks at the theme markers a Shopify storefront carries — the theme object, theme asset paths, and the structured data the page publishes — plus product prices and currency where the markup states them. For the app-side signals — the app scripts, meta tags and linked assets a store loads — the dedicated [Shopify app detector](/shopify-app-detector/) checks each of those in detail."
+          "title": "Find the theme object",
+          "body": "It looks for the theme object printed in the markup and reads each field as written: the theme name, the base theme name, the schema version, the theme ID, the theme store ID and the role."
         },
         {
-          "title": "Every finding is labeled and sourced",
-          "body": "Each row carries its label — observed, likely or unknown — and the snippet that supports it, so the report is evidence, not a verdict."
+          "title": "Label each field",
+          "body": "A field is observed when the snippet shows it outright; likely when the signals agree but rest on a theme fingerprint; unknown when nothing in the page supports it."
         },
         {
-          "title": "Keep and share the result",
-          "body": "The report stays on your device and can be exported as JSON or CSV, so you can file it, diff it later, or hand it to a teammate."
+          "title": "Show the snippet",
+          "body": "Every row carries the line it came from, so a reader can check the answer against the source instead of trusting the label."
+        },
+        {
+          "title": "Read role before you compare two stores",
+          "body": "The theme object's role field names which theme of several the storefront served. The example storefront this object was read from reports role main, meaning the theme a visitor is actually shown. A store can also serve a duplicate theme it is editing, and the role says so before you trust the styling in a screenshot. On a custom theme the role may still print while the theme name, base theme and version stay unknown."
+        },
+        {
+          "title": "Pull the same object out by hand",
+          "body": "Open the storefront, press Ctrl+U (Cmd+Option+U on a Mac) to view page source, then search for the theme object. Read the base theme name and the schema version rather than the store's own label, because a store can call its theme anything. A [walkthrough of the manual check](https://fileverter.com/blog/how-to-find-what-theme-a-shopify-store-uses) shows the same object."
         }
-      ]
-    },
-    {
-      "id": "examples",
-      "title": "What a report shows",
-      "body": "A run against a typical storefront returns rows like these. Where the markup is silent the label is unknown, which is itself the finding: the theme is custom or the signal is not exposed publicly.",
+      ],
       "table": {
-        "caption": "Signals a theme report reads, and what each means",
+        "caption": "Theme fields the detector reads from public storefront markup",
         "columns": [
-          "Signal",
-          "What it tells you",
-          "Typical label"
+          "Field",
+          "Where it appears in the page source",
+          "What the report shows"
         ],
         "rows": [
           {
             "cells": [
-              "Platform",
-              "Whether the storefront is built on Shopify at all",
-              "observed"
+              "Theme name",
+              "The name value inside the theme object",
+              "The store's own name for the theme, as printed"
             ],
-            "recordKey": "signal-platform",
+            "status": "working",
+            "recordKey": "theme-name-field",
             "evidenceRefs": [
-              "ev_102"
+              "ev_332",
+              "ev_326"
             ],
-            "observedAt": "2026-12-22"
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://speedvitals.com/tools/shopify-theme-detector"
           },
           {
             "cells": [
-              "Theme name",
-              "The theme the storefront renders, when its markup states it",
-              "observed or likely"
+              "Base theme",
+              "The base theme name value inside the theme object",
+              "The theme the store was built from, such as Dawn or Debut"
             ],
-            "recordKey": "signal-theme-name",
+            "status": "working",
+            "recordKey": "schema-name-field",
             "evidenceRefs": [
-              "ev_102"
+              "ev_331",
+              "ev_332"
             ],
-            "observedAt": "2026-12-22"
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.screenshotrender.com/tools/shopify-theme-detector"
           },
           {
             "cells": [
               "Theme version",
-              "A version string only when the theme exposes one publicly",
-              "observed or unknown"
+              "The version value inside the theme object",
+              "The version string the theme reports, such as 7.0.0"
             ],
-            "recordKey": "signal-theme-version",
+            "status": "working",
+            "recordKey": "schema-version-field",
             "evidenceRefs": [
-              "ev_102"
+              "ev_332",
+              "ev_326"
             ],
-            "observedAt": "2026-12-22"
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://speedvitals.com/tools/shopify-theme-detector"
           },
           {
             "cells": [
-              "App evidence",
-              "Public app traces such as script tags and linked app assets",
-              "likely or unknown"
+              "Theme store ID",
+              "The theme store ID value, when present",
+              "The Theme Store ID when the theme came from the store, and a blank when it did not"
             ],
-            "recordKey": "signal-app-evidence",
+            "status": "working",
+            "recordKey": "theme-store-id-field",
             "evidenceRefs": [
-              "ev_102"
+              "ev_331",
+              "ev_332"
             ],
-            "observedAt": "2026-12-22"
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.screenshotrender.com/tools/shopify-theme-detector"
           },
           {
             "cells": [
-              "Structured data",
-              "The product prices and currency the page states in its product markup",
-              "observed"
+              "Role",
+              "The role value inside the theme object",
+              "Whether this is the main theme a visitor sees or a duplicate the store is editing"
             ],
-            "recordKey": "signal-prices",
+            "status": "working",
+            "recordKey": "theme-role-field",
             "evidenceRefs": [
-              "ev_102"
+              "ev_332",
+              "ev_326"
             ],
-            "observedAt": "2026-12-22"
-          },
-          {
-            "cells": [
-              "Sample coverage",
-              "How much of the report the given input could support",
-              "per run"
-            ],
-            "recordKey": "signal-coverage",
-            "evidenceRefs": [
-              "ev_102"
-            ],
-            "observedAt": "2026-12-22"
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://speedvitals.com/tools/shopify-theme-detector"
           }
         ],
-        "lastCheckedAt": "2026-12-22"
+        "lastCheckedAt": "2026-12-28"
       }
+    },
+    {
+      "id": "limits",
+      "title": "What the detector cannot tell you",
+      "body": "A store running a custom theme, or a storefront that strips the theme object, gets an unknown on the theme fields instead of an invented name. The detector reports markup, so anything the markup does not carry stays unknown.",
+      "items": [
+        {
+          "title": "Custom themes come back unknown",
+          "body": "A hand-built theme may print no base theme or no version at all. The report says unknown for that field and shows the snippet, or its absence, that led there."
+        },
+        {
+          "title": "Labels have a meaning",
+          "body": "Observed means the snippet states it outright. Likely means the signals agree but rest on a fingerprint. Unknown means the page carries nothing to decide on. [Read the full methodology](/methodology/) for how each label is assigned."
+        },
+        {
+          "title": "No private numbers",
+          "body": "The report never claims a store's sales, traffic or full catalog — it only reports what the public markup shows. A store with more products than the page loads shows the price coverage that page gave, not the whole range."
+        },
+        {
+          "title": "Fetching stays public and safe",
+          "body": "Only public HTTPS addresses are read, private and local addresses are refused, and the request is capped in size and time. Scripts are never executed, and nothing is crawled beyond the one page you name."
+        },
+        {
+          "title": "Theme, not the app stack",
+          "body": "Which apps a store runs is a separate reading — see the [Shopify app detector](/shopify-app-detector/) for the script and asset evidence. The store checker combines both readings into one [observable checklist](/shopify-store-checker/)."
+        }
+      ]
+    },
+    {
+      "id": "read-a-result",
+      "title": "Reading a theme report line by line",
+      "body": "A report is a short table, and its shape is the same whether the theme came from a live URL, pasted HTML or the built-in sample. Read the fields in order and the label last, because the label only says how well the snippet supports the value beside it.",
+      "steps": [
+        {
+          "title": "Start with the platform row",
+          "body": "If the page does not identify Shopify, every theme field below it is unknown and there is nothing to compare yet. A storefront on another platform reads that way too."
+        },
+        {
+          "title": "Read name and base theme together",
+          "body": "When the two differ, the difference is the store's own label versus the theme it was built from — a store running Dawn can call it anything it likes in the name field."
+        },
+        {
+          "title": "Check the version string",
+          "body": "A shared version number does not establish that two themes contain the same code; a renamed copy can be modified. Take the version from base theme and version together, not from the store's name for it."
+        },
+        {
+          "title": "Check the role field",
+          "body": "Role main means the theme a shopper sees. Any other role means an unpublished or duplicate theme is serving the page, which usually explains a design that does not match a screenshot you were sent."
+        },
+        {
+          "title": "Read the label and the snippet",
+          "body": "The label says how directly the page states the value; the snippet says where. If the label is likely, open the snippet and decide for yourself before you quote the store's theme to anyone."
+        }
+      ]
+    },
+    {
+      "id": "in-practice",
+      "title": "Where the theme answer actually gets used",
+      "body": "People arrive at a Shopify theme detector for a handful of specific jobs. Knowing which one you are doing tells you how much of the report you need to read.",
+      "items": [
+        {
+          "title": "Estimating a competitor's setup",
+          "body": "A merchant comparing two stores the same way sees whether they run the same theme or a heavily customised one. That tells you which theme is popular and at what version, not how much the store sells — this tool does not read sales or traffic."
+        },
+        {
+          "title": "Verifying before you copy a layout",
+          "body": "Before replicating a section, confirm the store's theme name and version so you check the right theme's documentation and not a similar-looking relative."
+        }
+      ]
+    },
+    {
+      "id": "worked-sample",
+      "title": "What the built-in sample returns",
+      "body": "The sample is a fixed storefront the detector ships with, so you can see a full report before you enter a URL of your own. Its readings are real markup, not invented numbers, and they are the same on every visit.",
+      "items": [
+        {
+          "title": "Theme row",
+          "body": "The sample storefront is a Shopify store running a theme named Dawn at version 4.2.1, printed in its theme object with its numeric theme ID. The row is observed, with the object line quoted underneath."
+        },
+        {
+          "title": "Platform row",
+          "body": "The same page identifies Shopify in its markup, so the platform row reads observed and the theme rows below it can be trusted as coming from a Shopify storefront."
+        },
+        {
+          "title": "App evidence differs",
+          "body": "The sample also carries app script signals, which belong to the app reading rather than the theme one. The [Shopify app detector](/shopify-app-detector/) is where those get their own rows and snippets."
+        },
+        {
+          "title": "Prices are not this page's job",
+          "body": "The sample's product prices and currency appear in the full report because the same evidence report powers every reading. The theme detector shows the theme rows from it."
+        }
+      ]
+    },
+    {
+      "id": "export-and-compare",
+      "title": "Taking the report with you",
+      "body": "The finished report downloads as JSON or CSV and can be kept beside your notes. Exporting is part of the free report; history and comparison between stores are paid features.",
+      "items": [
+        {
+          "title": "JSON for an exact copy",
+          "body": "The JSON keeps every field with its label and snippet, so a colleague can re-check a row without running the detector again."
+        },
+        {
+          "title": "CSV for a spreadsheet",
+          "body": "One row per field, so a dozen stores can sit in one sheet when you compare how widely a theme is used across a shortlist."
+        },
+        {
+          "title": "A change diff over time",
+          "body": "Re-run the same store later and a paid plan lines the two reports up row by row, showing the theme version or name that moved since the previous check — a change diff kept with the saved report."
+        },
+        {
+          "title": "What each plan adds",
+          "body": "The free report covers the reading and the download. The [pricing page](/pricing/) lists the saved-report limits and comparison counts for the paid plans."
+        }
+      ]
+    },
+    {
+      "id": "troubleshoot",
+      "title": "When the detection returns nothing",
+      "body": "Most empty results are one of four conditions, and each one has a way to tell it apart from the others before you try again.",
+      "items": [
+        {
+          "title": "The page request was blocked",
+          "body": "A storefront that refuses automated requests returns no markup at all. Save the page from your browser and paste its HTML instead — the detector labels exactly the same, and you can see the response the store actually gave a visitor."
+        },
+        {
+          "title": "The page is rendered in the browser",
+          "body": "Some storefronts build the theme object in the client. If the pasted source has no theme object, the theme is genuinely unreadable from the markup; the report says unknown rather than guessing at a slug. The [methodology page](/methodology/) sets out what counts as markup evidence."
+        },
+        {
+          "title": "The address is not a storefront",
+          "body": "A homepage that redirects to a password page or an app domain is not the store page. Enter the store address that serves the theme, in the country your shopper would see it from."
+        },
+        {
+          "title": "A custom theme prints only part of the object",
+          "body": "Hand-built themes sometimes keep a store ID but drop the schema version. The report marks the field it could not read and keeps the ones it could, so you know which part of the object is missing."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Can it detect a custom Shopify theme?",
-      "answer": "Not by name. A fully custom theme usually leaves no public name or version string, so the report labels the theme unknown and shows you which signals were missing. That is the honest answer: the tool reports only what the public markup carries, and never invents a theme name."
+      "question": "Why is the theme name different from the base theme name?",
+      "answer": "Stores can rename the theme they run. The name field is the store's own label, the base theme field names the theme it was built from, and the theme version beside it is that theme's schema version. All three are printed in the markup and shown side by side with the snippet behind each."
     },
     {
-      "question": "What do the labels observed, likely and unknown mean?",
-      "answer": "Observed means the markup itself shows the value and the report quotes the snippet. Likely means more than one signal points to it without it being stated outright, and the report names those signals. Unknown means the public markup carries nothing to support a claim, so none is made."
+      "question": "The store page will not load in the detector. What can I do?",
+      "answer": "Save the storefront page from your browser and paste its HTML, or drop the saved file into the detector. A page that refuses automated requests still gives you its source in the browser, and the pasted markup is read and labeled the same way as a live URL."
     },
     {
-      "question": "Does the theme detector need an account?",
-      "answer": "No. The core report is free and anonymous — enter a URL, paste HTML, or run the sample without signing in, and no paid service runs on your behalf. The [paid plans](/pricing/) add saved report history, change diffs and multi-store comparison; the free report itself is a full report."
-    },
-    {
-      "question": "Can it check a password-protected or blocked store?",
-      "answer": "No. The tool fetches only public pages over HTTPS, respects access restrictions and denial of bots, and never bypasses a block, a paywall or a login. If a storefront refuses the request, the report says so rather than trying to work around it."
-    },
-    {
-      "question": "Will it tell me a store's sales or traffic?",
-      "answer": "No. The report covers only public storefront markup: platform, theme, app evidence, prices and currency. It cannot see private sales data, actual traffic or a full catalog, and it does not estimate any of them. If a number you need is not there, it is not observable, not hidden by us."
+      "question": "Does the detector report the theme's version every time?",
+      "answer": "Only when the markup prints it. The theme object carries a schema version when the theme reports one; a custom build can leave it out, and the row then reads unknown. The version shown is the theme's schema version, not a version of the store's own content."
     }
   ],
   "schema": {
@@ -174,42 +314,57 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Store Analyzer",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web",
+        "@id": "https://store-analyzer.com/shopify-theme-detector/#app",
+        "name": "Store Analyzer — Shopify Theme Detector",
         "url": "https://store-analyzer.com/shopify-theme-detector/",
-        "description": "Free Shopify theme detector: enter a public store URL to get the theme name and version signals its markup shows, each labeled observed, likely or unknown with the source snippet.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "Free Shopify theme detector that reads a public storefront's markup and reports the theme name, base theme and version, labeled observed, likely or unknown.",
+        "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         },
         "publisher": {
-          "@type": "Organization",
-          "name": "Store Analyzer",
-          "url": "https://store-analyzer.com/"
+          "@id": "https://store-analyzer.com/#organization"
         }
       },
       {
         "@type": "FAQPage",
+        "@id": "https://store-analyzer.com/shopify-theme-detector/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can it detect a custom Shopify theme?",
+            "name": "Why is the theme name different from the base theme name?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not by name. A fully custom theme usually leaves no public name or version string, so the report labels the theme unknown and shows which signals were missing."
+              "text": "Stores can rename the theme they run. The name field is the store's own label, the base theme field names the theme it was built from, and the theme version beside it is that theme's schema version. All three are printed in the markup and shown side by side with the snippet behind each."
             }
           },
           {
             "@type": "Question",
-            "name": "What do the labels observed, likely and unknown mean?",
+            "name": "The store page will not load in the detector. What can I do?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Observed means the markup shows the value and the snippet is quoted. Likely means more than one signal points to it. Unknown means the public markup supports no claim."
+              "text": "Save the storefront page from your browser and paste its HTML, or drop the saved file into the detector. A page that refuses automated requests still gives you its source in the browser, and the pasted markup is read and labeled the same way as a live URL."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the detector report the theme's version every time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only when the markup prints it. The theme object carries a schema version when the theme reports one; a custom build can leave it out, and the row then reads unknown. The version shown is the theme's schema version, not a version of the store's own content."
             }
           }
         ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://store-analyzer.com/#organization",
+        "name": "Store Analyzer",
+        "url": "https://store-analyzer.com/"
       }
     ]
   }

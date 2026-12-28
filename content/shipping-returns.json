@@ -1,117 +1,65 @@
 {
   "title": "Shipping and Returns — Store Analyzer",
-  "description": "Free Store Analyzer reports render in your browser and nothing ships. How delivery works, how cancellation works, and where refunds are handled.",
-  "h1": "Shipping and Returns",
-  "heroText": "Store Analyzer is a web tool, so nothing you order here is packed, mailed or couriered. This page explains what you receive instead, what happens when you cancel a paid plan, and where refunds are handled.",
-  "ctas": [
-    {
-      "label": "Run a free report",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "See plans and prices",
-      "href": "/pricing/",
-      "primary": false
-    }
-  ],
+  "description": "Store Analyzer sells no physical goods. Here is what the page covers: report delivery, plan changes and where returns and refunds are handled.",
+  "h1": "Shipping & Returns",
+  "heroText": "Store Analyzer is software, not a shipped product. There is nothing to post, so this page explains what the shipping and returns headings mean here and where the plan questions are answered.",
+  "ctas": [],
   "sections": [
     {
-      "id": "delivery",
-      "title": "What you receive",
-      "body": "Every report is delivered on the spot: you enter a public store URL, paste its HTML or run the built-in sample, and the evidence report renders in your browser within seconds. There is no package, no download link that expires and no shipment to track.",
+      "id": "shipping",
+      "title": "Shipping",
+      "body": "No physical goods are sold, so there is no shipping, delivery window or tracking number.",
       "items": [
         {
-          "title": "Reports appear on screen",
-          "body": "The full report — platform, theme, apps, prices, currency and each finding's source snippet — renders right on the page you ran it from."
+          "title": "What you get at once",
+          "body": "A report is returned in the same request. A paid plan's limits turn on as soon as the payment is confirmed."
         },
         {
-          "title": "Exports you keep",
-          "body": "Free reports can be exported as JSON or CSV, so the result is yours to archive in whatever system your work already lives in."
-        },
-        {
-          "title": "No account for the core",
-          "body": "The free report, the local comparison and the exports work anonymously. Nothing physical or digital is reserved for paid buyers at checkout."
+          "title": "Export",
+          "body": "Reports export as JSON or CSV from the page that produced them."
         }
       ]
     },
     {
-      "id": "cancellation",
-      "title": "Cancelling a paid plan",
-      "body": "Paid plans are month-to-month or yearly subscriptions, not shipped goods, so there is nothing to send back. You can cancel at any time from your account, and your plan stays active until the end of the period you already paid for. Details on the [refund policy page](/refund/). What each plan costs and includes is listed on the [pricing page](/pricing/)."
-    },
-    {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "Refunds follow the published refund policy rather than a per-case promise. Because delivery is instant and the free tier lets you test the full core tool before paying, start there: run a free report first, and only subscribe once you know the reports fit your work. The [refund page](/refund/) and the [terms of service](/terms/) state exactly what is covered and how to request it."
-    },
-    {
-      "id": "analyzed-stores",
-      "title": "What about the stores you analyze?",
-      "body": "This page is about our own delivery. If you came here wondering whether a report covers a store's shipping and returns promises, the honest answer is no, not directly. Store Analyzer reads public markup only: it reports the platform it observes, theme and app evidence, and the product prices and currency the store's structured data exposes, each labeled observed, likely or unknown — the [methodology page](/methodology/) explains exactly how those labels are earned. A store's delivery estimates and return windows usually live outside what its public markup shows, so those findings stay unknown rather than guessed. To verify a specific store's shipping and returns terms, read the policy page the store itself publishes; our reports tell you which pages exist, not what they promise."
-    },
-    {
-      "id": "where-things-live",
-      "title": "Where each answer lives",
-      "body": "Each question on this site is answered in one place. This page owns delivery and cancellation of our own service; the other pages own the rest, and if none of them fits, write to us through the [contact page](/contact/).",
-      "table": {
-        "caption": "Site questions and where they are answered",
-        "columns": [
-          "Question",
-          "Answered on"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "What the tool reports and how to run it",
-              "Home page"
-            ]
-          },
-          {
-            "cells": [
-              "Plan prices and limits",
-              "Pricing page"
-            ]
-          },
-          {
-            "cells": [
-              "Refund requests",
-              "Refund policy"
-            ]
-          },
-          {
-            "cells": [
-              "A result that looks wrong or a missing feature",
-              "Contact page"
-            ]
-          }
-        ],
-        "lastCheckedAt": "2026-12-22"
-      }
-    }
-  ],
-  "faq": [
-    {
-      "question": "Will anything arrive by mail?",
-      "answer": "No. Store Analyzer sells nothing physical. A report renders in your browser the moment you run it, and paid plans add saved history and comparison in the same interface. There is no shipment, tracking number or delivery address to enter."
-    },
-    {
-      "question": "Can I cancel whenever I want?",
-      "answer": "Yes. Paid plans renew monthly or yearly and you can cancel at any time from your account. Cancellation stops the next renewal; the period you already paid for stays active to its end."
-    },
-    {
-      "question": "Do you handle returns of physical goods?",
-      "answer": "There are no physical goods to return. If a paid subscription did not fit, the refund policy page explains when a refund applies and how to request one; the terms of service govern the subscription itself."
+      "id": "returns",
+      "title": "Returns",
+      "body": "Returns apply to physical goods, so there is no return address or return form.",
+      "items": [
+        {
+          "title": "Plan problems",
+          "body": "If a paid plan did not turn on or you want to cancel, the answer is billing and cancellation on the [pricing page](/pricing/) plus the [refund policy](/refund/)."
+        },
+        {
+          "title": "A report that looks wrong",
+          "body": "Send the URL and the row to the [contact page](/contact/); a wrong label is repaired rather than returned."
+        },
+        {
+          "title": "No returns of data",
+          "body": "A finished report is not collected back. Delete it from your account or discard the export file."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Shipping and Returns",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Store Analyzer",
-      "url": "https://store-analyzer.com/"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://store-analyzer.com/shipping-returns/#article",
+        "headline": "Shipping & Returns",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "Store Analyzer",
+          "url": "https://store-analyzer.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Store Analyzer",
+          "url": "https://store-analyzer.com/"
+        },
+        "mainEntityOfPage": "https://store-analyzer.com/shipping-returns/"
+      }
+    ]
   }
 }

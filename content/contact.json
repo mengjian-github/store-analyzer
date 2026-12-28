@@ -1,58 +1,79 @@
 {
   "title": "Contact — Store Analyzer",
-  "description": "Write to Store Analyzer about a report that looks wrong, a missing signal, a billing question, or a privacy request. Tell us the store URL and what you expected.",
+  "description": "Reach the owner of Store Analyzer about a report that looks wrong, a missing feature, a paid plan or a privacy request. Use the message form on this page.",
   "h1": "Contact Store Analyzer",
-  "heroText": "Write through the form on this page about anything to do with your reports or your account. Messages reach the person who runs the site, and most replies go out within a couple of days.",
+  "heroText": "Store Analyzer is an independent site run by its owner. Messages about a report, the plans or the privacy policy go through the form on this page, and a reply comes back to the address you leave.",
   "ctas": [
     {
-      "label": "See the plans",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Run a report first",
-      "href": "/",
-      "primary": false
+      "label": "Send your message",
+      "href": "/contact/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What people write about",
-      "body": "One kind of message per item, with what helps us act on it.",
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Each kind of message is easier to act on when it carries the detail below.",
       "items": [
         {
           "title": "A report that looks wrong",
-          "body": "Include the store URL, the row you question, and what you expected the report to show. We will re-check the page and tell you what its markup carries now."
+          "body": "Send the store URL you ran and the row you question, plus the result you expected. Name the label that row carried — observed, likely or unknown — so the snippet behind it can be checked."
         },
         {
-          "title": "A missing signal or feature",
-          "body": "Tell us the store URL and the finding you hoped the report would carry. If a signal is observable in public markup, it may become a row."
+          "title": "A store the tool could not read",
+          "body": "Send the URL and the message the tool returned. A refused address, a blocked fetch and a page that came back empty are different cases and the message tells them apart."
         },
         {
-          "title": "A billing question",
-          "body": "Include the email you paid from and the date of the charge. If the question is about what a plan includes, check the [plan limits](/pricing/) first."
+          "title": "A paid plan or billing",
+          "body": "Give the email you used at checkout and the plan name. Billing and refund answers follow the terms this site publishes."
         },
         {
-          "title": "Privacy or deletion",
-          "body": "Say what you want removed. Reports you save stay on your own device; what the site itself keeps is in the [privacy policy](/privacy/)."
+          "title": "A privacy or deletion request",
+          "body": "Say that you want data deleted and give the email or store URL the report concerned, so the record to remove is unambiguous."
         }
       ]
     },
     {
-      "id": "not-handled",
+      "id": "what-it-cannot-help-with",
       "title": "What this site cannot help with",
-      "body": "The site reads public storefront markup only. It cannot recover private data, estimate a store's sales or traffic, help with a Shopify account or an order, or scan a store that has asked not to be scanned. Questions about a theme or app you use are best sent to its maker."
+      "body": "Store Analyzer reads public markup and nothing else. It cannot see a store's sales, traffic, customer data or private catalog, and no message changes that.",
+      "items": [
+        {
+          "title": "Admin and shop changes",
+          "body": "The site has no access to any store's admin, so it cannot edit a theme, install an app or unlock a store for you."
+        },
+        {
+          "title": "Claims about a merchant's revenue",
+          "body": "Requests to confirm or estimate a competitor's revenue are outside what the evidence report can say."
+        },
+        {
+          "title": "Support for another product",
+          "body": "Questions about Shopify itself or about a third-party app go to that provider, not to this site."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact Store Analyzer",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Store Analyzer",
-      "url": "https://store-analyzer.com/"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://store-analyzer.com/contact/#article",
+        "headline": "Contact Store Analyzer",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "Store Analyzer",
+          "url": "https://store-analyzer.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Store Analyzer",
+          "url": "https://store-analyzer.com/"
+        },
+        "mainEntityOfPage": "https://store-analyzer.com/contact/"
+      }
+    ]
   }
 }

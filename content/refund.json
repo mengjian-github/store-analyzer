@@ -1,28 +1,65 @@
 {
   "title": "Refund Policy — Store Analyzer",
-  "description": "Refunds and cancellations for Store Analyzer paid plans: cancel anytime, your plan stays active to the end of the paid period, and how to request a refund.",
+  "description": "How refunds work for Store Analyzer plans, what to include in a refund request, and how cancellation differs from a refund.",
   "h1": "Refund Policy",
-  "heroText": "Paid plans are month-to-month or yearly and you can cancel anytime. This page explains what cancellation does to your plan and how we handle a refund request.",
+  "heroText": "Store Analyzer plans are billed monthly or yearly. This page says what a refund covers and how to ask for one.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a plan",
-      "body": "You can cancel a paid plan at any time. Cancelling stops the next charge from happening; your plan and its allowances stay active until the end of the period you already paid for, and no further charge is made after that."
+      "id": "what-is-refundable",
+      "title": "What is refundable",
+      "body": "A charge for a plan you did not use is refundable. The free tool stays free, so no refund is needed to try the analyzer.",
+      "items": [
+        {
+          "title": "First charge",
+          "body": "If the plan never turned on, or you did not run a report or save one under it, ask for a refund of that charge."
+        },
+        {
+          "title": "Renewal",
+          "body": "A renewal is refundable when the request arrives before the next renewal date and the plan has not been used in the new period."
+        },
+        {
+          "title": "Intro offer",
+          "body": "The $9 first-month price on Pro is a charge for the first period and follows the same rule as any other charge."
+        }
+      ]
     },
     {
-      "id": "refund-requests",
-      "title": "Refund requests",
-      "body": "If a charge was made in error, or the service did not work as described, write to us through the [contact page](/contact/). Include the email the plan is under and what went wrong, and we will review the charge and refund it when the request is fair. We would rather refund than keep a payment that did not deliver what you paid for."
-    },
-    {
-      "id": "intro-offer",
-      "title": "First-month offer",
-      "body": "New customers can start a paid plan for $1 for the first month, then the regular monthly price, and the same cancel-anytime rule applies. If you cancel during the first month, nothing further is charged."
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Send the request through the message form on the [contact page](/contact/) with the checkout email and the plan name.",
+      "items": [
+        {
+          "title": "What happens next",
+          "body": "The request is checked against the charge and the plan state, then the payment provider returns the money to the card it came from."
+        },
+        {
+          "title": "Cancellation is not a refund",
+          "body": "Cancelling stops the next charge. The plan runs to the end of the period already paid, as the billing answers on the [pricing page](/pricing/) describe."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://store-analyzer.com/refund/#article",
+        "headline": "Refund Policy",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "Store Analyzer",
+          "url": "https://store-analyzer.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Store Analyzer",
+          "url": "https://store-analyzer.com/"
+        },
+        "mainEntityOfPage": "https://store-analyzer.com/refund/"
+      }
+    ]
   }
 }

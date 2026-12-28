@@ -1,17 +1,17 @@
 {
   "title": "Store Analyzer — Free Shopify Store Evidence Report",
-  "description": "Run a free Shopify store analyzer on any public store URL: theme, apps, prices and currency, each finding labeled observed, likely or unknown with its evidence snippet.",
+  "description": "Paste a public Shopify store URL and get a free evidence report: theme, apps, prices and currency, each labeled observed, likely or unknown. No sign-up.",
   "h1": "Shopify Store Analyzer",
-  "heroText": "Paste a public store URL below and get an evidence report of its public markup: platform, theme, apps, prices and currency — every finding labeled observed, likely or unknown, with the snippet that supports it. Free to run, no sign-up.",
+  "heroText": "Enter a public store URL, paste the page's HTML, or run the built-in sample, and this Shopify store analyzer returns an evidence report of the storefront's public markup: the platform, the visible theme and version signals, public app evidence, and prices with their currency. Every finding is labeled observed, likely or unknown with the snippet behind it. Free to run, no sign-up, and nothing behind a login is ever requested.",
   "ctas": [
     {
-      "label": "Analyze a store now",
+      "label": "Analyze a store URL",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Detect just a theme",
-      "href": "/shopify-theme-detector/",
+      "label": "Run the sample store",
+      "href": "/",
       "primary": false
     }
   ],
@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "What the tool reads and returns",
-      "body": "The analyzer reads only the public HTTPS markup of the store you point it at — no scripts are run, no pages behind a login are requested. Your browser sends the URL or the page's HTML over HTTPS to our analyzer, which returns the report in one request and keeps no copy of the input.",
+      "body": "The analyzer reads only the public HTTPS markup of the store you point it at. It runs no scripts and requests no page behind a login, and your browser sends the URL or the pasted HTML over HTTPS to our analyzer, which returns the report in one request and keeps no copy of the input.",
       "items": [
         {
           "title": "Three ways to start",
@@ -35,7 +35,7 @@
         }
       ],
       "table": {
-        "caption": "What a report row looks like",
+        "caption": "What a Store Analyzer report row carries",
         "columns": [
           "Checklist area",
           "What the report states",
@@ -47,164 +47,415 @@
               "Platform",
               "Whether the storefront markup identifies Shopify",
               "Observed"
-            ],
-            "status": "working"
+            ]
           },
           {
             "cells": [
               "Theme",
               "The visible theme name and any version signals",
               "Observed, likely or unknown"
-            ],
-            "status": "working"
+            ]
           },
           {
             "cells": [
               "Apps",
               "Public app evidence in script and meta tags",
               "Observed, likely or unknown"
-            ],
-            "status": "working"
+            ]
           },
           {
             "cells": [
               "Prices and currency",
               "Prices and currency from structured product data",
               "Observed"
-            ],
-            "status": "working"
+            ]
           },
           {
             "cells": [
               "Sample coverage",
               "Which pages the analysis could actually read",
               "Observed or unknown"
-            ],
-            "status": "working"
+            ]
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-28"
       }
     },
     {
-      "id": "examples",
-      "title": "Reading a report",
-      "body": "A row is only as strong as its evidence. Here is how the three labels differ when you act on the report.",
-      "table": {
-        "caption": "What each label means before you act on it",
-        "columns": [
-          "Label",
-          "What it means",
-          "What to do with it"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Observed",
-              "The markup itself shows it — quote it as it stands.",
-              "Use it as it stands"
-            ]
-          },
-          {
-            "cells": [
-              "Likely",
-              "The evidence points one way but is not conclusive.",
-              "Check the snippet first"
-            ]
-          },
-          {
-            "cells": [
-              "Unknown",
-              "The markup shows nothing usable — no guessing.",
-                "Ask the store owner"
-              ]
-            }
-          ]
-        },
-      "steps": [
+      "id": "how-it-reads",
+      "title": "Reading a report row by row",
+      "body": "A row is only as strong as the evidence beside it. Store Analyzer keeps three labels apart so you know what you can quote to a client and what to check first.",
+      "items": [
         {
           "title": "Observed",
           "body": "The markup itself shows it: the theme name in a meta tag, a price in the product's structured data, an app's script source. You can quote it to a client as-is."
         },
         {
           "title": "Likely",
-          "body": "The evidence points one way but is not conclusive — a theme slug that matches a known theme, an app asset whose name is suggestive. Check the snippet before you rely on it. The [theme detector](/shopify-theme-detector/) and [app detector](/shopify-app-detector/) pages dig into just that one row."
+          "body": "The evidence points one way but is not conclusive, such as a theme slug that matches a known theme or an app asset whose name is suggestive. Read the snippet before you rely on it; the [Shopify theme detector](/shopify-theme-detector/) and the [Shopify app detector](/shopify-app-detector/) pages dig into that single row."
         },
         {
           "title": "Unknown",
-          "body": "A custom theme with no visible name, or a store that blocks the request. The report says unknown rather than guessing — that is the point."
+          "body": "A custom theme with no visible name, or a store that blocks the request. The report says unknown rather than guessing."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Open the sample store",
+          "body": "Run the built-in sample to see a finished report before you point the tool at a real shop. It loads the shop sample-store.example.com, a small hand-built storefront page."
         },
         {
-          "title": "A worked moment",
-          "body": "Before a redesign proposal, a designer runs the sample store, sees the theme row marked likely, exports the report as CSV and attaches the snippet in the client deck. Nothing estimated, nothing invented. For a full pass across the checklist, run the same URL through the [store checker](/shopify-store-checker/)."
+          "title": "Read one row against its snippet",
+          "body": "Each row carries the evidence that produced it. Look at the evidence before the label."
+        },
+        {
+          "title": "Export what you will cite",
+          "body": "Save the JSON or CSV so every line in your document carries the same wording as the report."
+        },
+        {
+          "title": "Run the whole checklist",
+          "body": "Send the same URL through the [Shopify store checker](/shopify-store-checker/) for platform, theme, apps, prices and coverage in one pass."
+        }
+      ],
+      "table": {
+        "caption": "How the three labels read in practice",
+        "columns": [
+          "Label",
+          "What it rests on",
+          "How much weight to give it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Observed",
+              "A string in the public HTML or its structured data",
+              "Quote it as-is with the snippet"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "Likely",
+              "A slug or asset name that matches a known pattern",
+              "Check the snippet before relying on it"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "Unknown",
+              "No signal, a custom theme, or a blocked request",
+              "Treat the store as unread on that row"
+            ],
+            "status": "unconfirmed",
+            "observedAt": "2026-12-28"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What the report does not claim",
+      "body": "The report stops where the public markup stops. It never claims a store's sales, traffic or full catalog, and a custom theme or missing signal comes back unknown rather than guessed.",
+      "items": [
+        {
+          "title": "Public evidence only",
+          "body": "Pages behind a login, hidden endpoints and admin-only data are never requested. Only the storefront page you name is fetched."
+        },
+        {
+          "title": "Safe fetching",
+          "body": "Requests are public HTTPS only, with private, local and metadata addresses refused and every redirect checked before it is followed."
+        },
+        {
+          "title": "No estimates",
+          "body": "The tool reports what the markup shows. It does not estimate revenue, visitors or conversion, so a number it gives you is a number you can point to."
+        },
+        {
+          "title": "One page at a time",
+          "body": "A run reads the storefront page you name. Stores that render their theme only after a script runs, or that block automated requests, come back with the rows that could still be read."
         }
       ]
     },
     {
-      "id": "limitations",
-      "title": "What it will not tell you",
-      "body": "The report stays inside what the public markup can prove. That boundary is deliberate: it is what makes the findings quotable.",
+      "id": "how-to-read-money",
+      "title": "Prices and currency from structured product data",
+      "body": "Prices are read from the store's structured product data, not from scraping a price line off the page. That keeps the figure tied to the currency the store declared beside it.",
       "items": [
         {
-          "title": "No traffic or revenue",
-          "body": "Sales figures and visitor counts are not in public markup, so the report never estimates them. A tool that shows such numbers is guessing."
+          "title": "What a price row shows",
+          "body": "The amount and the currency the structure declared, with the field it came from as the snippet."
         },
         {
-          "title": "Not a full catalog",
-          "body": "The analysis reads the pages it can reach from the URL you give it. It does not crawl a store's entire catalog or its hidden endpoints."
+          "title": "Why currency detection matters",
+          "body": "A store can show one currency to one visitor and another to the next. The report states the currency the structured data declared."
         },
         {
-          "title": "No server-side app details",
-          "body": "The app row only quotes what the storefront serves in its public markup. When you need that app evidence on its own — app script tags, meta tags and linked app assets — the [Shopify app detector](/shopify-app-detector/) reads just those signals and goes deeper on each."
+          "title": "Coverage, not a catalog count",
+          "body": "Sample coverage says which pages a run could read. It is not a product count and not a claim about the store's full catalog."
+        }
+      ]
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Who runs this report",
+      "body": "Designers and small agencies run it before a redesign proposal, a migration quote or a client check-in, and they need lines they can paste into a deck. A single URL, one pass, one export.",
+      "items": [
+        {
+          "title": "You are quoting a client",
+          "body": "Export the report and attach the snippet next to each claim, so the client sees the evidence and not just your summary."
         },
         {
-          "title": "Custom themes read as unknown",
-          "body": "When a store runs a private theme with no public name, the theme row says unknown. That is the honest result, not a failure. For the theme row alone, run the store's URL through the [shopify theme detector](/shopify-theme-detector/)."
+          "title": "You are scoping a migration",
+          "body": "Theme name, version signals and the app list tell you what has to be carried over before you write an estimate."
+        },
+        {
+          "title": "You are checking a partner's store",
+          "body": "The same public markup is what anyone else can see, so the report is a fair shared starting point."
+        }
+      ]
+    },
+    {
+      "id": "worked-sample",
+      "title": "Run the sample, then break it on purpose",
+      "body": "The sample store is a hand-built storefront page that the tool analyzes exactly as it would a live URL. Editing a copy of it is the quickest way to learn what a signal looks like.",
+      "steps": [
+        {
+          "title": "Press the sample button",
+          "body": "The tool loads sample-store.example.com and runs it through the same engine a URL run uses."
+        },
+        {
+          "title": "Read the apps row",
+          "body": "The unedited sample returns four apps from the markup, each with the script or meta tag that surfaced it."
+        },
+        {
+          "title": "Switch to Paste HTML and delete one tag",
+          "body": "Remove the Klaviyo script tag from the sample text and run it again. The apps row changes with your edit and the deleted app disappears."
+        },
+        {
+          "title": "Compare the two reports",
+          "body": "The diff between the two runs is the whole method in miniature: a label, a snippet, and a finding you can check."
+        }
+      ]
+    },
+    {
+      "id": "where-it-runs",
+      "title": "Where the analysis runs and what it keeps",
+      "body": "Pasted HTML, a local saved page and the sample are parsed in your browser. A URL request goes to our analyzer, which fetches the public page and returns the report in a single response.",
+      "items": [
+        {
+          "title": "Nothing is stored from a free run",
+          "body": "The free report is not kept after the response. Only the saved history on a paid plan stores a report, and only under your own account."
+        },
+        {
+          "title": "Your file stays on your machine",
+          "body": "A local HTML file is read in the browser and never uploaded anywhere else, including when you export the finished report."
+        },
+        {
+          "title": "No scripts, no rendered page",
+          "body": "The analyzer reads the HTML as text. Anything a store loads after the page arrives is outside the read and is marked unknown rather than filled in."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When a run comes back thin",
+      "body": "A report can come back with more unknown rows than you expected. Each of these causes produces a specific, readable result rather than an error page.",
+      "steps": [
+        {
+          "title": "The store blocks automated requests",
+          "body": "Sites behind a bot challenge refuse the fetch. The platform and theme rows then come back unknown, and the report names the refusal so you can retry or paste the HTML by hand."
+        },
+        {
+          "title": "The theme renders after a script",
+          "body": "A headless or script-rendered storefront can serve almost empty HTML. Save the rendered page from your browser, then use Paste HTML or drop the file onto the tool instead."
+        },
+        {
+          "title": "The page is larger than the fetch cap",
+          "body": "Every request is bounded by size and time, so an oversized or slow page cannot stall a run. A refusal here means the page was too heavy to read, not that the store is unanalyzable."
+        },
+        {
+          "title": "The store is not on Shopify",
+          "body": "The platform row is what tells you. Other platforms are reported as not identified rather than forced into a theme guess."
+        }
+      ]
+    },
+    {
+      "id": "export-and-share",
+      "title": "Using the JSON and CSV export",
+      "body": "Both exports carry the same rows as the screen, with the label and the snippet attached to each one. Pick the format by where the report is going next.",
+      "items": [
+        {
+          "title": "CSV for the deck or the sheet",
+          "body": "One row per checklist area, one column per label and snippet. Paste it into a proposal, a spreadsheet or a client email and the wording stays the report's."
+        },
+        {
+          "title": "JSON for the next script",
+          "body": "The structured form keeps the field names and the source snippets intact, so you can feed several stores into your own comparison later."
+        },
+        {
+          "title": "The same wording everywhere",
+          "body": "A line quoted from the export matches the line the report printed, which is what lets a client check it themselves."
+        }
+      ]
+    },
+    {
+      "id": "same-answer",
+      "title": "What anyone else could see",
+      "body": "Every row comes from markup that is public to any browser. That is why the report is safe to share and why a partner or client can reproduce it.",
+      "items": [
+        {
+          "title": "It is not a private look",
+          "body": "No admin token, no collaborator login and no hidden API is used, so nobody has been given access beyond what a visitor gets. The fetch guard list is written down on the [methodology](/methodology/) page."
+        },
+        {
+          "title": "Two people, same result",
+          "body": "Run the same URL twice and you should get the same rows. A difference means the store changed, or a script-rendered page served different HTML, not that the tool disagreed with itself."
+        },
+        {
+          "title": "Where to raise a mismatch",
+          "body": "If a row looks wrong for a store you know, send the URL and the snippet you expected through the [contact](/contact/) form so it can be checked."
+        }
+      ]
+    },
+    {
+      "id": "for-agencies",
+      "title": "Checking a store before you quote a redesign",
+      "body": "Agencies and freelancers arrive with a version of the same question: what am I actually inheriting? The report answers the parts markup can prove.",
+      "items": [
+        {
+          "title": "Before a proposal",
+          "body": "Theme name and version signals tell you whether the build starts from a stock theme or a custom one, which changes the estimate before any hourly rate does."
+        },
+        {
+          "title": "Before a migration",
+          "body": "The app list is the list of integrations a migration has to carry: reviews, email, chat and analytics show up as tags even when nobody has said their names."
+        },
+        {
+          "title": "Before taking over maintenance",
+          "body": "A second report taken a week later shows which apps appeared since, when you save a run to your account and open the change diff the paid plans include."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Is the report really free?",
-      "answer": "Yes. The core analysis, the local comparison and the JSON or CSV export are free, with no sign-up required to run a report. A paid plan only adds saved report history, change diffing and multi-store comparison — see [Pricing](/pricing/)."
+      "question": "What does a Shopify store analyzer actually read?",
+      "answer": "It reads the public HTTPS markup of the storefront page you name — nothing else. No scripts run, no page behind a login is requested, and the report is returned in one request with no copy of your input kept. Rows are factory-labeled observed, likely or unknown."
     },
     {
-      "question": "What do observed, likely and unknown mean?",
-      "answer": "Observed means the markup itself shows the fact, with the snippet to prove it. Likely means the evidence points that way but is not conclusive. Unknown means the markup shows nothing usable — for example a custom theme with no public name."
+      "question": "Is the report free without an account?",
+      "answer": "Yes. The evidence report, the built-in sample and the JSON and CSV exports run free and without a sign-up. Saved report history, a same-store change diff and side-by-side comparison across stores are on the paid plans shown on the [pricing](/pricing/) page."
     },
     {
-      "question": "Can it estimate a store's sales or traffic?",
-      "answer": "No. Those numbers are not in a store's public markup, so any tool quoting them is estimating. This tool states what the markup proves and marks the rest unknown."
+      "question": "Why does a custom theme come back as unknown?",
+      "answer": "A hand-built theme can simply carry no name or version string. Rather than guess from a slug or a file name, the report prints unknown and shows you the absence. Missing signals are a finding, not an error, and that row is the one to re-check by hand."
     },
     {
-      "question": "Does it work on stores that are not on Shopify?",
-      "answer": "The report's first row identifies the platform. On a non-Shopify storefront that row says so, and the theme and app rows read whatever the markup shows."
+      "question": "Can this tool estimate a store's revenue or traffic?",
+      "answer": "No. It reports what the public markup shows and stops there. Revenue scenarios belong to whoever knows the store's visit count and conversion rate, and the tool does not estimate either. A number in the report is a number you can point at a line of source."
     },
     {
-      "question": "Do you need my store's admin access or login?",
-      "answer": "No. The tool fetches only public HTTPS pages, exactly what a visitor's browser sees. It never asks for credentials and never requests pages behind a login."
+      "question": "What happens when a store blocks the request?",
+      "answer": "Requests are public HTTPS only, with private, local and metadata addresses refused and every redirect checked before it is followed. If the store refuses the fetch, the rows that could not be read come back unknown and the report says what it could not read."
     },
     {
-      "question": "Where does my data go?",
-      "answer": "The analyzer runs on our server. Only the public page you ask the tool to read is fetched from the store; HTML you paste or upload is sent over HTTPS to the same analyzer and parsed for the report in the same request without being stored. The finished report stays in your browser unless you export or save it. Details are in the [privacy policy](/privacy/)."
-    },
-    {
-      "question": "Who runs Store Analyzer?",
-      "answer": "It is an independent site run by its owner, with no affiliation to Shopify or any theme or app maker it reports on. If a report row looks wrong, you can [write to us](/contact/)."
+      "question": "How do I hand the result to a client?",
+      "answer": "Export the finished report as JSON or CSV. Each row carries its label and the snippet that produced it, so the line you quote in a proposal is the same line the report printed, with its currency and its source beside it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Store Analyzer",
-    "url": "https://store-analyzer.com/",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Web",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": "Free Shopify store analyzer that reads a store's public markup and returns an evidence report: platform, theme, apps, prices and currency, each finding labeled observed, likely or unknown with its source snippet."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://store-analyzer.com/#organization",
+        "name": "Store Analyzer",
+        "url": "https://store-analyzer.com/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://store-analyzer.com/#website",
+        "name": "Store Analyzer",
+        "url": "https://store-analyzer.com/",
+        "publisher": {
+          "@id": "https://store-analyzer.com/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://store-analyzer.com/#app",
+        "name": "Store Analyzer",
+        "url": "https://store-analyzer.com/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any modern browser",
+        "description": "Free evidence report of a public Shopify storefront's markup: platform, theme signals, public app evidence, prices and currency, each finding labeled observed, likely or unknown with its source snippet.",
+        "publisher": {
+          "@id": "https://store-analyzer.com/#organization"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free evidence report, sample store and JSON or CSV export with no sign-up."
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://store-analyzer.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does a Shopify store analyzer actually read?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It reads the public HTTPS markup of the storefront page you name — nothing else. No scripts run, no page behind a login is requested, and the report is returned in one request with no copy of your input kept. Rows are factory-labeled observed, likely or unknown."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the report free without an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The evidence report, the built-in sample and the JSON and CSV exports run free and without a sign-up. Saved report history, a same-store change diff and side-by-side comparison across stores are on the paid plans shown on the pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does a custom theme come back as unknown?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A hand-built theme can simply carry no name or version string. Rather than guess from a slug or a file name, the report prints unknown and shows you the absence. Missing signals are a finding, not an error, and that row is the one to re-check by hand."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can this tool estimate a store's revenue or traffic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It reports what the public markup shows and stops there. Revenue scenarios belong to whoever knows the store's visit count and conversion rate, and the tool does not estimate either. A number in the report is a number you can point at a line of source."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when a store blocks the request?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Requests are public HTTPS only, with private, local and metadata addresses refused and every redirect checked before it is followed. If the store refuses the fetch, the rows that could not be read come back unknown and the report says what it could not read."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I hand the result to a client?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Export the finished report as JSON or CSV. Each row carries its label and the snippet that produced it, so the line you quote in a proposal is the same line the report printed, with its currency and its source beside it."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1,44 +1,95 @@
 {
   "title": "Terms of Service — Store Analyzer",
-  "description": "The rules for using Store Analyzer: what the service does, what it does not promise, acceptable use, and how paid plans are billed and cancelled.",
+  "description": "The terms for using Store Analyzer: what the free report and paid plans cover, what the evidence labels mean, and the limits of the site's liability.",
   "h1": "Terms of Service",
-  "heroText": "These terms cover the Store Analyzer service at store-analyzer.com. By using the site you accept them. Last updated: December 2026.",
+  "heroText": "These terms cover use of Store Analyzer: the free report, the paid plans and the exports you take away.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service does",
-      "body": "Store Analyzer reads the public markup of the Shopify storefront URLs you submit and returns an evidence report: findings labeled observed, likely or unknown, each with the snippet that supports it. It reports only what public markup shows. It does not provide sales figures, traffic estimates or a store's full catalog, and its reports are informational, not a guarantee about any store."
+      "id": "using-the-tool",
+      "title": "Using the tool",
+      "body": "Store Analyzer reads only public HTTPS storefront markup. It does not execute scripts, does not request pages behind a login and does not scan hidden endpoints.",
+      "items": [
+        {
+          "title": "What the report states",
+          "body": "Each row is labeled observed, likely or unknown with the snippet that supports it. The label is the strength of the evidence, not a verdict on the store."
+        },
+        {
+          "title": "What the tool will not claim",
+          "body": "It never claims a store's sales, traffic or full catalog, and it does not guess where the markup is silent."
+        },
+        {
+          "title": "Fair use",
+          "body": "Requests are rate-limited. Requests that try to override the fetch guards, or that target private, local or metadata addresses, are refused."
+        }
+      ]
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Submit only storefronts you may analyze, keep to the tool's rate limits, and do not use the site to attack, overload or bypass the access controls of any store or service. Automated scraping of this site's own pages and reports is not permitted without written permission."
+      "id": "plans-and-payment",
+      "title": "Plans and payment",
+      "body": "Paid plans are sold through Stripe. Prices, limits and billing periods are the ones shown on the [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "Renewal",
+          "body": "A monthly plan renews each month and a yearly plan each year at the price shown until you cancel. Cancelling stops the next charge; the plan runs to the end of the period already paid."
+        },
+        {
+          "title": "Refunds",
+          "body": "Refunds follow the [refund policy](/refund/)."
+        },
+        {
+          "title": "Cancellation",
+          "body": "Cancel from the billing portal in your signed-in account before the renewal date."
+        }
+      ]
     },
     {
-      "id": "paid-plans",
-      "title": "Paid plans and billing",
-      "body": "Paid plans add saved report history, change diffs and multi-store comparison; monthly and yearly billing as shown on the pricing page, which carries the current prices and plan limits. Plans renew automatically until cancelled: you manage or cancel your plan any time from **Manage subscription** in the account menu at the top right of the pricing page (the billing portal), and cancelling stops the next charge and keeps access to the end of the paid period; refunds follow the policy stated at checkout."
+      "id": "independence",
+      "title": "Independence",
+      "body": "Store Analyzer is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by Shopify, and the names of stores, themes and apps it reports on belong to their owners.",
+      "items": [
+        {
+          "title": "No third-party account access",
+          "body": "The site never asks for a store's admin credentials and never installs or modifies anything on a store."
+        }
+      ]
     },
     {
       "id": "liability",
-      "title": "Disclaimers and liability",
-      "body": "The service is provided as is, without warranty. Findings describe public markup at the time of the run and can be out of date the moment a store changes. Store Analyzer is an independent site run by its owner, with no affiliation to Shopify or any theme or app maker it reports on. To the extent the law allows, liability is limited to the amount you paid in the current billing period."
-    },
-    {
-      "id": "contact-terms",
-      "title": "Contact",
-      "body": "Questions about these terms go through the form on the [contact page](/contact/). The [privacy policy](/privacy/) explains what data runs and accounts involve, and the [pricing page](/pricing/) carries the current plans and prices."
+      "title": "Liability",
+      "body": "The report reflects what a storefront's public markup showed at the moment of the run. Use it as evidence to check, not as a guarantee about any store's performance.",
+      "items": [
+        {
+          "title": "No warranty",
+          "body": "The service is provided as it is; the site does not warrant that a report is complete or that a store will keep serving the same markup."
+        },
+        {
+          "title": "Changes",
+          "body": "These terms may change as the product changes; the version on this page is the one that applies."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Service",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Store Analyzer",
-      "url": "https://store-analyzer.com/"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://store-analyzer.com/terms/#article",
+        "headline": "Terms of Service",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "Store Analyzer",
+          "url": "https://store-analyzer.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Store Analyzer",
+          "url": "https://store-analyzer.com/"
+        },
+        "mainEntityOfPage": "https://store-analyzer.com/terms/"
+      }
+    ]
   }
 }
