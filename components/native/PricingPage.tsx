@@ -77,6 +77,10 @@ export default function PricingPage({ route, content, config }: PageProps) {
           <h1>{content.h1}</h1>
           <p className="sa-lead">{renderCopy(content.heroText)}</p>
           <CheckoutNotice />
+          <p className="sa-portal-line">
+            <a href="/api/pay/portal" data-shipsite-billing-portal className="ss-button sa-portal-link">Manage or cancel your plan</a>
+            <span>Opens the billing portal of your signed-in account.</span>
+          </p>
         </section>
 
         <Section id={plansSection?.id ?? "pricing-plans"} title={plansSection?.title ?? "Plans"}>

@@ -266,6 +266,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
     setSavedNote("");
   }, [variant]);
 
+  const jtbdProps = { "data-jtbd-action": "analyze" } as const;
   const ready = mode === "url" ? url.trim().length > 0 : mode === "paste" ? paste.trim().length > 0 : Boolean(file);
   const notReadyHint =
     mode === "url" ? t.urlError : mode === "paste" ? t.urlError : "Choose a saved page file to read first.";
@@ -319,6 +320,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                 aria-invalid={state === "error" && (error?.code === "empty" || error?.code === "format" || error?.code === "scheme" || error?.code === "private")}
               />
               <PrimaryAction
+                {...jtbdProps}
                 className="sa-run"
                 aria-disabled={!ready || state === "working"}
                 aria-busy={state === "working"}
@@ -355,9 +357,11 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               rows={6}
               placeholder="<!doctype html> …"
               value={paste}
+              data-tool-input="html"
               onChange={(e) => { invalidate(); setSource("paste"); setPaste(e.target.value); }}
             />
             <PrimaryAction
+              {...jtbdProps}
               className="sa-run"
               type="submit"
               form={`${id ?? variant}-form`}
@@ -405,6 +409,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               </div>
             </Dropzone>
             <PrimaryAction
+              {...jtbdProps}
               className="sa-run"
               type="button"
               hidden={mode !== "file"}

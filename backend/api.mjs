@@ -670,6 +670,40 @@ export async function handlePay(request, env, path, url) {
       if (isBrowserNavigation(request)) return redirect("/pricing/?checkout=signin&plan=");
       return json({ error: "sign_in_required" }, 409);
     }
+    // The signed-in buyer manages or cancels their subscription on the
+    // payment platform's own hosted billing portal, opened against the
+    // customer record this email paid with (created once when missing).
+    const origin = new URL(request.url).origin;
+    const email = String(session.email ?? "").trim();
+    const key = payKey(env, mode);
+    if (email && key) {
+      const auth = { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" };
+      const found = await fetch(`https://api.stripe.com/v1/customers?email=${encodeURIComponent(email)}&limit=1`, { headers: auth });
+      const foundData = await found.json().catch(() => null);
+      let customer = foundData?.data?.[0]?.id;
+      if (!customer) {
+        const created = await fetch("https://api.stripe.com/v1/customers", {
+          method: "POST",
+          headers: auth,
+          body: new URLSearchParams({ email, "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "" }).toString(),
+        });
+        const createdData = await created.json().catch(() => null);
+        customer = createdData?.id;
+      }
+      if (customer) {
+        const portal = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
+          method: "POST",
+          headers: auth,
+          body: new URLSearchParams({ customer, return_url: `${origin}/pricing/` }).toString(),
+        });
+        const portalData = await portal.json().catch(() => null);
+        if (portal.ok && portalData?.url) {
+          if (isBrowserNavigation(request)) return redirect(portalData.url);
+          return json({ url: portalData.url });
+        }
+      }
+    }
+    if (isBrowserNavigation(request)) return redirect("/pricing/?checkout=error&plan=");
     return json({ error: "portal_unavailable" }, 503);
   }
   return json({ error: "not_found" }, 404);

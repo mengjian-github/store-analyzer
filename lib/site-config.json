@@ -6,2222 +6,2255 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Store Analyzer — Free Shopify Store Evidence Report",
-    "description": "Paste a public Shopify store URL and get a free evidence report: theme, apps, prices and currency, each labeled observed, likely or unknown. No sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:9cf9637a5c9730979a8c99d3479c5ff8cdfa42239af0ede08a1d46d01970e36e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/shopify-theme-detector/",
-    "contentKey": "shopify-theme-detector",
-    "title": "Free Theme Name and Version Check | Store Analyzer",
-    "description": "Free Shopify theme detector: enter a public store URL and see the theme name, its base theme and version, each finding labeled observed, likely or unknown with the markup snippet behind it.",
-    "index": true,
-    "canonical": "/shopify-theme-detector/",
-    "navLabel": "Theme Detector",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/shopify-theme-detector/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "fe551868895b4a899573c64ec7aa23bcd78c7c7f1b1d9f78088ffb7aac613370",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:93557f52a77afef3977e0e9824b85f356eac59208d87448c278562ca8a8c58b3",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/shopify-app-detector/",
-    "contentKey": "shopify-app-detector",
-    "title": "Shopify App Detector — Free App Evidence Report | Store Analyzer",
-    "description": "Free Shopify app detector: enter a public store URL or paste its HTML and see the app evidence in the markup — scripts, meta tags, linked assets — labeled observed, likely or unknown.",
-    "index": true,
-    "canonical": "/shopify-app-detector/",
-    "navLabel": "App Detector",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/shopify-app-detector/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a3bffdddfaf4c0e4e7d90dc96e2c4951afd7766f1b0c17a1a3d906f054a328c4",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:5bc63579b5396210a2912404a0cfc32db13b450ae7f060922f606dfdb14aab96",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/shopify-store-checker/",
-    "contentKey": "shopify-store-checker",
-    "title": "Free Shopify Store Checker — Read Any Storefront's Markup",
-    "description": "A free Shopify store checker: enter a public store URL or paste its HTML and see the platform, theme, app and price signals its markup ships, with the evidence snippet and a label beside each finding.",
-    "index": true,
-    "canonical": "/shopify-store-checker/",
-    "navLabel": "Store Checker",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/shopify-store-checker/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9ac3e3e5b6ef332bdcf3a7b38be66c5caf9bc57e41b74aa754c1725b43430cf4",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:ad5a60ceec8c23b4a74a709396e4f4a7ddfaf9cde3081d5955e80185a4bdd7b8",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/methodology/",
-    "contentKey": "methodology",
-    "title": "Store Analyzer Methodology — Evidence, Labels and Limits",
-    "description": "How Store Analyzer reads public storefront markup: the Observed, Likely and Unknown labels, safe crawl rules, and the limits of a report.",
-    "index": true,
-    "canonical": "/methodology/",
-    "navLabel": "Methodology",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/methodology/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "bb7f2c6a9920a85a6ce991660a78f71f46c503d400e080a3eefd1fc8f0d1db29",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8c58142ee7434910ea9617a405aca5c8116ec8c2ef5b66c232432727f8c2b435",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Store Analyzer Pricing — Free Reports, Pro and Studio Plans",
-    "description": "Store Analyzer pricing: free evidence reports with no account, Pro from $9 for the first month then $19/mo, and Studio at $39/mo for wider multi-store comparison.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "47e6a57b78f721e40b793a4409a4335ca94e619975bde874a607ba8fbd594803",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:f12f6035f7c69202d33df0ef55442a05bbe96d58ecd035ea0f4618e2158ca271",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact — Store Analyzer",
-    "description": "Reach the owner of Store Analyzer about a report that looks wrong, a missing feature, a paid plan or a privacy request. Use the message form on this page.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "73585ed386aa3136e1fdfe9723a41eda07ea08b8db83b9984b33065da7b6110a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:935395802db99957ab38526019845651ae2314b32daa2cd1ad20d4680001a50d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Store Analyzer",
-    "description": "What Store Analyzer does with the URL or HTML you submit, what the report keeps, and how to ask for deletion.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "747ecd1a32d33eaa3c4cda1aab20f75aa7321506fc60e376ae2e04a77aa4a714",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:f065e82352147848b48828cebac4785b13cf0ca386d87b336f70eb35d0cc65bb",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service — Store Analyzer",
-    "description": "The terms for using Store Analyzer: what the free report and paid plans cover, what the evidence labels mean, and the limits of the site's liability.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "43efd9e32afb1d61d9f44d0ab414a807ec9391703049fdc03b6125c3efcdaa58",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ba60b9361827894e9331e49db7b18a1d9f13496d866e67ae885f3fe4624e079e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/shipping-returns/",
-    "contentKey": "shipping-returns",
-    "title": "Shipping and Returns — Store Analyzer",
-    "description": "Store Analyzer sells no physical goods. Here is what the page covers: report delivery, plan changes and where returns and refunds are handled.",
-    "index": true,
-    "canonical": "/shipping-returns/",
-    "navLabel": "Shipping & Returns",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/shipping-returns/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "65545c91f3ebed14b12f90e7c09407ea8e6c624cceb83416226d9bea5da02caa",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:d91170f8c39e047d3da1339dc74a6f63034aa9eca2e647a53171c9da4ee681c3",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy — Store Analyzer",
-    "description": "How refunds work for Store Analyzer plans, what to include in a refund request, and how cancellation differs from a refund.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "fe5001dc149543c5e8b747766e88a49a8d6025c0d72dc585cecca14688ad7a8b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:04557b7de4f54647b310a0e8364215c5055af2f3b801e1c262bd1e23a5a2cb47",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy — Store Analyzer",
-    "description": "The cookies Store Analyzer sets, why they are there, and how to clear or block them in your browser.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "bcfd0854a791dce4afe7f0d0f222f9c025ac32c40816582f1e62c7055c8e0b3f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2bcd87cf466c9190ca08bf85d5ccc93998ac40ca495e9ab4fafff0d53d669305",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Store Analyzer — Free Shopify Store Evidence Report",
+      "description": "Paste a public Shopify store URL and get a free evidence report: theme, apps, prices and currency, each labeled observed, likely or unknown. No sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:9cf9637a5c9730979a8c99d3479c5ff8cdfa42239af0ede08a1d46d01970e36e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/shopify-theme-detector/",
+      "contentKey": "shopify-theme-detector",
+      "title": "Free Theme Name and Version Check | Store Analyzer",
+      "description": "Free Shopify theme detector: enter a public store URL and see the theme name, its base theme and version, each finding labeled observed, likely or unknown with the markup snippet behind it.",
+      "index": true,
+      "canonical": "/shopify-theme-detector/",
+      "navLabel": "Theme Detector",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/shopify-theme-detector/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "fe551868895b4a899573c64ec7aa23bcd78c7c7f1b1d9f78088ffb7aac613370",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:93557f52a77afef3977e0e9824b85f356eac59208d87448c278562ca8a8c58b3",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/shopify-app-detector/",
+      "contentKey": "shopify-app-detector",
+      "title": "Shopify App Detector — Free App Evidence Report | Store Analyzer",
+      "description": "Free Shopify app detector: enter a public store URL or paste its HTML and see the app evidence in the markup — scripts, meta tags, linked assets — labeled observed, likely or unknown.",
+      "index": true,
+      "canonical": "/shopify-app-detector/",
+      "navLabel": "App Detector",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/shopify-app-detector/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a3bffdddfaf4c0e4e7d90dc96e2c4951afd7766f1b0c17a1a3d906f054a328c4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:5bc63579b5396210a2912404a0cfc32db13b450ae7f060922f606dfdb14aab96",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/shopify-store-checker/",
+      "contentKey": "shopify-store-checker",
+      "title": "Free Shopify Store Checker — Read Any Storefront's Markup",
+      "description": "A free Shopify store checker: enter a public store URL or paste its HTML and see the platform, theme, app and price signals its markup ships, with the evidence snippet and a label beside each finding.",
+      "index": true,
+      "canonical": "/shopify-store-checker/",
+      "navLabel": "Store Checker",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/shopify-store-checker/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9ac3e3e5b6ef332bdcf3a7b38be66c5caf9bc57e41b74aa754c1725b43430cf4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ad5a60ceec8c23b4a74a709396e4f4a7ddfaf9cde3081d5955e80185a4bdd7b8",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "title": "Store Analyzer Methodology — Evidence, Labels and Limits",
+      "description": "How Store Analyzer reads public storefront markup: the Observed, Likely and Unknown labels, safe crawl rules, and the limits of a report.",
+      "index": true,
+      "canonical": "/methodology/",
+      "navLabel": "Methodology",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/methodology/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bb7f2c6a9920a85a6ce991660a78f71f46c503d400e080a3eefd1fc8f0d1db29",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8c58142ee7434910ea9617a405aca5c8116ec8c2ef5b66c232432727f8c2b435",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Store Analyzer Pricing — Free Reports, Pro and Studio Plans",
+      "description": "Store Analyzer pricing: free evidence reports with no account, Pro from $9 for the first month then $19/mo, and Studio at $39/mo for wider multi-store comparison.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "47e6a57b78f721e40b793a4409a4335ca94e619975bde874a607ba8fbd594803",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:f12f6035f7c69202d33df0ef55442a05bbe96d58ecd035ea0f4618e2158ca271",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact — Store Analyzer",
+      "description": "Reach the owner of Store Analyzer about a report that looks wrong, a missing feature, a paid plan or a privacy request. Use the message form on this page.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "73585ed386aa3136e1fdfe9723a41eda07ea08b8db83b9984b33065da7b6110a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:935395802db99957ab38526019845651ae2314b32daa2cd1ad20d4680001a50d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Store Analyzer",
+      "description": "What Store Analyzer does with the URL or HTML you submit, what the report keeps, and how to ask for deletion.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "747ecd1a32d33eaa3c4cda1aab20f75aa7321506fc60e376ae2e04a77aa4a714",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f065e82352147848b48828cebac4785b13cf0ca386d87b336f70eb35d0cc65bb",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Store Analyzer",
+      "description": "The terms for using Store Analyzer: what the free report and paid plans cover, what the evidence labels mean, and the limits of the site's liability.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "43efd9e32afb1d61d9f44d0ab414a807ec9391703049fdc03b6125c3efcdaa58",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ba60b9361827894e9331e49db7b18a1d9f13496d866e67ae885f3fe4624e079e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/shipping-returns/",
+      "contentKey": "shipping-returns",
+      "title": "Shipping and Returns — Store Analyzer",
+      "description": "Store Analyzer sells no physical goods. Here is what the page covers: report delivery, plan changes and where returns and refunds are handled.",
+      "index": true,
+      "canonical": "/shipping-returns/",
+      "navLabel": "Shipping & Returns",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/shipping-returns/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "65545c91f3ebed14b12f90e7c09407ea8e6c624cceb83416226d9bea5da02caa",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d91170f8c39e047d3da1339dc74a6f63034aa9eca2e647a53171c9da4ee681c3",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy — Store Analyzer",
+      "description": "How refunds work for Store Analyzer plans, what to include in a refund request, and how cancellation differs from a refund.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "fe5001dc149543c5e8b747766e88a49a8d6025c0d72dc585cecca14688ad7a8b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:04557b7de4f54647b310a0e8364215c5055af2f3b801e1c262bd1e23a5a2cb47",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — Store Analyzer",
+      "description": "The cookies Store Analyzer sets, why they are there, and how to clear or block them in your browser.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bcfd0854a791dce4afe7f0d0f222f9c025ac32c40816582f1e62c7055c8e0b3f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2bcd87cf466c9190ca08bf85d5ccc93998ac40ca495e9ab4fafff0d53d669305",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    }
+  ],
   "nav": [
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Methodology",
-        "href": "/methodology/"
-      },
-      {
-        "label": "Theme Detector",
-        "href": "/shopify-theme-detector/"
-      },
-      {
-        "label": "App Detector",
-        "href": "/shopify-app-detector/"
-      },
-      {
-        "label": "Store Checker",
-        "href": "/shopify-store-checker/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Methodology",
+          "href": "/methodology/"
+        },
+        {
+          "label": "Theme Detector",
+          "href": "/shopify-theme-detector/"
+        },
+        {
+          "label": "App Detector",
+          "href": "/shopify-app-detector/"
+        },
+        {
+          "label": "Store Checker",
+          "href": "/shopify-store-checker/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#15171b",
-  "surface": "#1e2127",
-  "text": "#edebe6",
-  "accent": "#56bf92",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "Evidence console: every page is a graphite stage carrying on",
-  "navigationModel": "Conventional compact header: mark and wordmark left, five li",
-  "heroComposition": "One compact Sora line at the left content edge and the tool",
-  "radiusFamily": "Console and plan cards 14px, cards and figures 12px, control",
-  "buttonGeometry": "One filled primary, 52px, accent green fill with dark ink, 9",
-  "surfaceTreatment": "Flat tonal steps only: graphite ground #15171B, console and",
-  "backgroundTexture": "None. The one repeated graphic is the code-drawn evidence ro",
-  "dataDisplay": "The evidence row is the unit: verdict chip (green Observed /",
-  "iconLanguage": "20px grid, 2px rounded strokes, functional only: link, paste",
-  "sectionSequence": [
-    "tool",
-    "short-answer",
-    "how-it-reads",
-    "limits",
-    "how-to-read-money",
-    "who-it-is-for",
-    "worked-sample",
-    "where-it-runs",
-    "troubleshooting",
-    "export-and-share",
-    "same-answer",
-    "faq"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "Report rows settle in over 240ms with a slight upward drift",
-    "The status line swaps text in place; errors turn amber-red w",
-    "A press answers immediately: the primary darkens, nothing el"
-  ],
-  "typeScale": 1.5,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 76,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#15171b",
     "surface": "#1e2127",
     "text": "#edebe6",
     "accent": "#56bf92",
-    "secondary": "#d9a85c",
-    "gradient": {
-      "angle": 195,
-      "from": "#1d2b29",
-      "to": "#29493f"
-    },
-    "font": "'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif",
-    "headingFont": "'Sora', 'IBM Plex Sans', sans-serif"
+    "font": "system-ui, sans-serif"
   },
-  "variantDefaults": {
-    "hero": "One compact Sora line at the content's left edge, no lede, e",
-    "tool": "One bounded graphite console (#1E2127, 2px line, 14px radius",
-    "cards": "Unframed definition rows: heading above one sentence, left e",
-    "table": "One 2px ink rule under the header, even rows on the well ton",
-    "faq": "Single column, question above answer as disclosure rows, no",
-    "statusStrip": "One live role=status line flush with the console's bottom ed",
-    "input": "Text input and textarea: well fill #262A31, 2px #3A4049 bord",
-    "primary": "Primary button: 52px tall, filled #56BF92, label #0D241A at",
-    "secondary": "Secondary button: 44px tall, transparent fill, 2px #3A4049 b",
-    "actions": "Closing band on the deep ground with one underlined tool-ver",
-    "prose": "Reading lines of 45–90 characters on the shared left edge; p",
-    "select": "Select: same family as the text input, appearance:none with"
-  },
-  "aestheticDirection": "verdict-chip console",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1,
-      "section": 1.15
+  "visual": {
+    "layoutArchetype": "Evidence console: every page is a graphite stage carrying on",
+    "navigationModel": "Conventional compact header: mark and wordmark left, five li",
+    "heroComposition": "One compact Sora line at the left content edge and the tool",
+    "radiusFamily": "Console and plan cards 14px, cards and figures 12px, control",
+    "buttonGeometry": "One filled primary, 52px, accent green fill with dark ink, 9",
+    "surfaceTreatment": "Flat tonal steps only: graphite ground #15171B, console and",
+    "backgroundTexture": "None. The one repeated graphic is the code-drawn evidence ro",
+    "dataDisplay": "The evidence row is the unit: verdict chip (green Observed /",
+    "iconLanguage": "20px grid, 2px rounded strokes, functional only: link, paste",
+    "sectionSequence": [
+      "tool",
+      "short-answer",
+      "how-it-reads",
+      "limits",
+      "how-to-read-money",
+      "who-it-is-for",
+      "worked-sample",
+      "where-it-runs",
+      "troubleshooting",
+      "export-and-share",
+      "same-answer",
+      "faq"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "Report rows settle in over 240ms with a slight upward drift",
+      "The status line swaps text in place; errors turn amber-red w",
+      "A press answers immediately: the primary darkens, nothing el"
+    ],
+    "typeScale": 1.5,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 76,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#15171b",
+      "surface": "#1e2127",
+      "text": "#edebe6",
+      "accent": "#56bf92",
+      "secondary": "#d9a85c",
+      "gradient": {
+        "angle": 195,
+        "from": "#1d2b29",
+        "to": "#29493f"
+      },
+      "font": "'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif",
+      "headingFont": "'Sora', 'IBM Plex Sans', sans-serif"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0.06,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    "variantDefaults": {
+      "hero": "One compact Sora line at the content's left edge, no lede, e",
+      "tool": "One bounded graphite console (#1E2127, 2px line, 14px radius",
+      "cards": "Unframed definition rows: heading above one sentence, left e",
+      "table": "One 2px ink rule under the header, even rows on the well ton",
+      "faq": "Single column, question above answer as disclosure rows, no",
+      "statusStrip": "One live role=status line flush with the console's bottom ed",
+      "input": "Text input and textarea: well fill #262A31, 2px #3A4049 bord",
+      "primary": "Primary button: 52px tall, filled #56BF92, label #0D241A at",
+      "secondary": "Secondary button: 44px tall, transparent fill, 2px #3A4049 b",
+      "actions": "Closing band on the deep ground with one underlined tool-ver",
+      "prose": "Reading lines of 45–90 characters on the shared left edge; p",
+      "select": "Select: same family as the text input, appearance:none with"
+    },
+    "aestheticDirection": "verdict-chip console",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1.15
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0.06,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Quotable, or it says unknown.",
+      "lede": "Point Store Analyzer at any public storefront and get theme, app and price findings you can cite, each with the markup behind it."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one compact Sora line at the left content edge, nothing abov",
+              "label": "Shopify Store Analyzer",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "bounded graphite evidence console spanning the content width",
+              "capability": "store-evidence-report",
+              "motion": "rows settle in over 240ms when the report lands"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "one live role=status line flush with the console's bottom ed"
+            },
+            {
+              "type": "prose",
+              "variant": "the page's short answer, one paragraph directly under the co",
+              "emphasis": "lead"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-reads",
+                  "span": 7
+                },
+                {
+                  "type": "group",
+                  "span": 5,
+                  "children": [
+                    {
+                      "type": "cards",
+                      "variant": "the three labels as evidence rows with their chips",
+                      "source": "how-it-reads"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 7,
+                  "children": [
+                    {
+                      "type": "cards",
+                      "variant": "honest limit rows: heading above one sentence",
+                      "source": "limits"
+                    }
+                  ]
+                },
+                {
+                  "type": "prose",
+                  "source": "how-to-read-money",
+                  "span": 5
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "unframed definition rows",
+                  "source": "who-it-is-for",
+                  "span": 6
+                },
+                {
+                  "type": "group",
+                  "span": 6,
+                  "children": [
+                    {
+                      "type": "steps",
+                      "variant": "plain numbered beats, numerals at text size",
+                      "source": "worked-sample"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "media",
+              "variant": "column-width figure of the report itself, caption beneath",
+              "source": "worked-sample"
+            },
+            {
+              "type": "prose",
+              "source": "where-it-runs"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 6,
+                  "children": [
+                    {
+                      "type": "cards",
+                      "variant": "symptom-and-fix rows",
+                      "source": "troubleshooting"
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "span": 6,
+                  "children": [
+                    {
+                      "type": "cards",
+                      "variant": "unframed definition rows",
+                      "source": "export-and-share"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cards",
+              "variant": "unframed definition rows on a quiet tone step",
+              "source": "same-answer"
+            },
+            {
+              "type": "faq"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "for-agencies",
+                  "span": 7
+                },
+                {
+                  "type": "group",
+                  "span": 5,
+                  "children": [
+                    {
+                      "type": "actions",
+                      "variant": "one underlined tool verb 'Analyze a store URL' linking to #t",
+                      "source": "for-agencies"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "footer"
+            }
+          ]
+        }
+      ]
     }
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Quotable, or it says unknown.",
-    "lede": "Point Store Analyzer at any public storefront and get theme, app and price findings you can cite, each with the markup behind it."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "stack",
+  "routeCompositions": {
+    "/shopify-theme-detector/": {
+      "root": {
+        "type": "shell",
         "children": [
           {
+            "type": "nav"
+          },
+          {
             "type": "hero",
-            "variant": "one compact Sora line at the left content edge, nothing abov",
-            "label": "Shopify Store Analyzer",
+            "label": "Shopify Theme Detector",
             "emphasis": "lead"
           },
           {
             "type": "tool",
-            "variant": "bounded graphite evidence console spanning the content width",
-            "capability": "store-evidence-report",
-            "motion": "rows settle in over 240ms when the report lands"
+            "variant": "same graphite console preset for theme reading; url field, p",
+            "capability": "shopify-theme-detector"
           },
           {
-            "type": "statusStrip",
-            "variant": "one live role=status line flush with the console's bottom ed"
+            "type": "statusStrip"
           },
           {
             "type": "prose",
-            "variant": "the page's short answer, one paragraph directly under the co",
+            "variant": "short answer under the tool",
             "emphasis": "lead"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "how-it-reads",
-                "span": 7
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "the three labels as evidence rows with their chips",
-                    "source": "how-it-reads"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "honest limit rows: heading above one sentence",
-                    "source": "limits"
-                  }
-                ]
-              },
-              {
-                "type": "prose",
-                "source": "how-to-read-money",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "unframed definition rows",
-                "source": "who-it-is-for",
-                "span": 6
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "steps",
-                    "variant": "plain numbered beats, numerals at text size",
-                    "source": "worked-sample"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "media",
-            "variant": "column-width figure of the report itself, caption beneath",
-            "source": "worked-sample"
-          },
-          {
             "type": "prose",
-            "source": "where-it-runs"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "symptom-and-fix rows",
-                    "source": "troubleshooting"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "unframed definition rows",
-                    "source": "export-and-share"
-                  }
-                ]
-              }
-            ]
+            "source": "how-it-reads"
           },
           {
             "type": "cards",
-            "variant": "unframed definition rows on a quiet tone step",
-            "source": "same-answer"
+            "variant": "honest limit rows",
+            "source": "limits"
           },
           {
-            "type": "faq"
+            "type": "steps",
+            "variant": "numbered beats reading one row at a time",
+            "source": "read-a-result"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "for-agencies",
-                "span": 7
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "actions",
-                    "variant": "one underlined tool verb 'Analyze a store URL' linking to #t",
-                    "source": "for-agencies"
-                  }
-                ]
-              }
-            ]
+            "type": "steps",
+            "source": "in-practice"
+          },
+          {
+            "type": "steps",
+            "source": "worked-sample"
+          },
+          {
+            "type": "cards",
+            "variant": "unframed definition rows",
+            "source": "export-and-compare"
+          },
+          {
+            "type": "cards",
+            "variant": "symptom-and-fix rows",
+            "source": "troubleshoot"
+          },
+          {
+            "type": "actions",
+            "variant": "one underlined tool verb 'Check a theme now' linking to #too",
+            "source": "troubleshoot"
           },
           {
             "type": "footer"
           }
         ]
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/shopify-theme-detector/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Shopify Theme Detector",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "same graphite console preset for theme reading; url field, p",
-          "capability": "shopify-theme-detector"
-        },
-        {
-          "type": "statusStrip"
-        },
-        {
-          "type": "prose",
-          "variant": "short answer under the tool",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "how-it-reads"
-        },
-        {
-          "type": "cards",
-          "variant": "honest limit rows",
-          "source": "limits"
-        },
-        {
-          "type": "steps",
-          "variant": "numbered beats reading one row at a time",
-          "source": "read-a-result"
-        },
-        {
-          "type": "steps",
-          "source": "in-practice"
-        },
-        {
-          "type": "steps",
-          "source": "worked-sample"
-        },
-        {
-          "type": "cards",
-          "variant": "unframed definition rows",
-          "source": "export-and-compare"
-        },
-        {
-          "type": "cards",
-          "variant": "symptom-and-fix rows",
-          "source": "troubleshoot"
-        },
-        {
-          "type": "actions",
-          "variant": "one underlined tool verb 'Check a theme now' linking to #too",
-          "source": "troubleshoot"
-        },
-        {
-          "type": "footer"
-        }
-      ]
+    },
+    "/shopify-app-detector/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Shopify App Detector",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "same graphite console preset for app signals",
+            "capability": "shopify-app-detector"
+          },
+          {
+            "type": "statusStrip"
+          },
+          {
+            "type": "prose",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-reads"
+          },
+          {
+            "type": "cards",
+            "source": "limits"
+          },
+          {
+            "type": "steps",
+            "source": "worked-sample"
+          },
+          {
+            "type": "prose",
+            "source": "when-you-need-it"
+          },
+          {
+            "type": "cards",
+            "variant": "symptom-and-fix rows",
+            "source": "troubleshooting"
+          },
+          {
+            "type": "cards",
+            "source": "keep-and-share"
+          },
+          {
+            "type": "cards",
+            "source": "more-than-one-signal"
+          },
+          {
+            "type": "cards",
+            "source": "what-counts-as-evidence"
+          },
+          {
+            "type": "cards",
+            "source": "what-it-is-not"
+          },
+          {
+            "type": "steps",
+            "source": "reading-a-row"
+          },
+          {
+            "type": "cards",
+            "source": "who-uses-it"
+          },
+          {
+            "type": "cards",
+            "source": "before-you-quote-it"
+          },
+          {
+            "type": "cards",
+            "source": "app-blocks-and-embeds"
+          },
+          {
+            "type": "media",
+            "variant": "column-width figure of an abstract report panel, caption ben",
+            "source": "sample-store-check"
+          },
+          {
+            "type": "cards",
+            "source": "apps-that-leave-no-trace"
+          },
+          {
+            "type": "cards",
+            "source": "comparing-two-reports"
+          },
+          {
+            "type": "steps",
+            "source": "running-a-check-on-a-client-store"
+          },
+          {
+            "type": "cards",
+            "source": "choosing-a-storefront-page"
+          },
+          {
+            "type": "media",
+            "variant": "column-width figure of the three verdict chips as abstract s",
+            "source": "reading-the-labels"
+          },
+          {
+            "type": "cards",
+            "source": "when-a-store-blocks-fetches"
+          },
+          {
+            "type": "cards",
+            "source": "use-cases"
+          },
+          {
+            "type": "prose",
+            "source": "how-many-apps"
+          },
+          {
+            "type": "actions",
+            "variant": "one underlined tool verb 'List a store's apps' linking to #t",
+            "source": "how-many-apps"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/shopify-store-checker/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Shopify Store Checker",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "same graphite console preset for the checklist report",
+            "capability": "shopify-store-checker"
+          },
+          {
+            "type": "statusStrip"
+          },
+          {
+            "type": "prose",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-reads"
+          },
+          {
+            "type": "table",
+            "variant": "one 2px rule under the header, labeled rows, phone reflows t",
+            "source": "checklist",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "cards",
+            "variant": "the three chips as evidence rows",
+            "source": "labels"
+          },
+          {
+            "type": "cards",
+            "source": "limits"
+          },
+          {
+            "type": "cards",
+            "source": "one-signal-at-a-time"
+          },
+          {
+            "type": "cards",
+            "source": "who-it-is-for"
+          },
+          {
+            "type": "cards",
+            "source": "public-storefront-data"
+          },
+          {
+            "type": "cards",
+            "source": "url-and-html"
+          },
+          {
+            "type": "steps",
+            "source": "worked-sample"
+          },
+          {
+            "type": "cards",
+            "variant": "symptom-and-fix rows",
+            "source": "troubleshooting"
+          },
+          {
+            "type": "cards",
+            "source": "export-and-share"
+          },
+          {
+            "type": "actions",
+            "variant": "one underlined tool verb 'Check a store now' linking to #too",
+            "source": "check-now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/methodology/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "title and lede on the graphite field, atmospheric field art",
+                "emphasis": "lead",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "variant": "the ledger illustration as the page's hero image",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "labels"
+          },
+          {
+            "type": "cards",
+            "source": "boundaries"
+          },
+          {
+            "type": "cards",
+            "source": "crawl-safety"
+          },
+          {
+            "type": "table",
+            "variant": "one 2px rule under the header, phone reflows to labeled row",
+            "source": "signal-sources",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "steps",
+            "source": "worked-sample"
+          },
+          {
+            "type": "prose",
+            "source": "reading"
+          },
+          {
+            "type": "cards",
+            "variant": "symptom-and-fix rows",
+            "source": "troubleshooting"
+          },
+          {
+            "type": "prose",
+            "source": "limits-of-inference"
+          },
+          {
+            "type": "cards",
+            "source": "what-a-check-costs"
+          },
+          {
+            "type": "actions",
+            "variant": "one underlined tool verb 'Analyze a store now' linking to /#",
+            "source": "before-you-quote"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact line; billing toggle with its saving beside it o",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan cards side by side, featured card banded in the a",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "comparison table, recommended column tinted, phone reflows t",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "single column, question above answer, disclosure rows",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "title plus the message form as the page's first interactive",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-write-about"
+          },
+          {
+            "type": "cards",
+            "variant": "quiet boundary rows",
+            "source": "what-it-cannot-help-with"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact document title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-you-send"
+          },
+          {
+            "type": "prose",
+            "source": "what-the-site-keeps"
+          },
+          {
+            "type": "prose",
+            "source": "deletion"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "using-the-tool"
+          },
+          {
+            "type": "prose",
+            "source": "plans-and-payment"
+          },
+          {
+            "type": "prose",
+            "source": "independence"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/shipping-returns/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "shipping"
+          },
+          {
+            "type": "prose",
+            "source": "returns"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-refundable"
+          },
+          {
+            "type": "steps",
+            "source": "how-to-ask"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-cookies-do"
+          },
+          {
+            "type": "prose",
+            "source": "your-control"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
-  "/shopify-app-detector/": {
-    "root": {
-      "type": "shell",
-      "children": [
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "store-evidence-report",
+      "title": "Store evidence report",
+      "jtbd": "Enter a public store URL, paste its HTML, or run the built-in sample to get an evidence report of its public markup: Shopify, theme, apps, prices, currency, each finding labeled observed, likely or unknown with a source snippet.",
+      "inputs": [
         {
-          "type": "nav"
+          "id": "url",
+          "kind": "text",
+          "label": "Store URL",
+          "placeholder": "https://your-store.com"
         },
         {
-          "type": "hero",
-          "label": "Shopify App Detector",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "same graphite console preset for app signals",
-          "capability": "shopify-app-detector"
-        },
-        {
-          "type": "statusStrip"
-        },
-        {
-          "type": "prose",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "how-it-reads"
-        },
-        {
-          "type": "cards",
-          "source": "limits"
-        },
-        {
-          "type": "steps",
-          "source": "worked-sample"
-        },
-        {
-          "type": "prose",
-          "source": "when-you-need-it"
-        },
-        {
-          "type": "cards",
-          "variant": "symptom-and-fix rows",
-          "source": "troubleshooting"
-        },
-        {
-          "type": "cards",
-          "source": "keep-and-share"
-        },
-        {
-          "type": "cards",
-          "source": "more-than-one-signal"
-        },
-        {
-          "type": "cards",
-          "source": "what-counts-as-evidence"
-        },
-        {
-          "type": "cards",
-          "source": "what-it-is-not"
-        },
-        {
-          "type": "steps",
-          "source": "reading-a-row"
-        },
-        {
-          "type": "cards",
-          "source": "who-uses-it"
-        },
-        {
-          "type": "cards",
-          "source": "before-you-quote-it"
-        },
-        {
-          "type": "cards",
-          "source": "app-blocks-and-embeds"
-        },
-        {
-          "type": "media",
-          "variant": "column-width figure of an abstract report panel, caption ben",
-          "source": "sample-store-check"
-        },
-        {
-          "type": "cards",
-          "source": "apps-that-leave-no-trace"
-        },
-        {
-          "type": "cards",
-          "source": "comparing-two-reports"
-        },
-        {
-          "type": "steps",
-          "source": "running-a-check-on-a-client-store"
-        },
-        {
-          "type": "cards",
-          "source": "choosing-a-storefront-page"
-        },
-        {
-          "type": "media",
-          "variant": "column-width figure of the three verdict chips as abstract s",
-          "source": "reading-the-labels"
-        },
-        {
-          "type": "cards",
-          "source": "when-a-store-blocks-fetches"
-        },
-        {
-          "type": "cards",
-          "source": "use-cases"
-        },
-        {
-          "type": "prose",
-          "source": "how-many-apps"
-        },
-        {
-          "type": "actions",
-          "variant": "one underlined tool verb 'List a store's apps' linking to #t",
-          "source": "how-many-apps"
-        },
-        {
-          "type": "footer"
+          "id": "html",
+          "kind": "text",
+          "label": "Paste page HTML",
+          "multiline": true
         }
-      ]
-    }
-  },
-  "/shopify-store-checker/": {
-    "root": {
-      "type": "shell",
-      "children": [
+      ],
+      "output": {
+        "label": "Evidence report",
+        "description": "Ledger areas for platform, theme, apps, prices and currency, product links and sample coverage; every row carries an observed/likely/unknown chip, an expandable source snippet where evidence exists, a"
+      },
+      "acceptance": [
         {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Shopify Store Checker",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "same graphite console preset for the checklist report",
-          "capability": "shopify-store-checker"
-        },
-        {
-          "type": "statusStrip"
-        },
-        {
-          "type": "prose",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "how-it-reads"
-        },
-        {
-          "type": "table",
-          "variant": "one 2px rule under the header, labeled rows, phone reflows t",
-          "source": "checklist",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "cards",
-          "variant": "the three chips as evidence rows",
-          "source": "labels"
-        },
-        {
-          "type": "cards",
-          "source": "limits"
-        },
-        {
-          "type": "cards",
-          "source": "one-signal-at-a-time"
-        },
-        {
-          "type": "cards",
-          "source": "who-it-is-for"
-        },
-        {
-          "type": "cards",
-          "source": "public-storefront-data"
-        },
-        {
-          "type": "cards",
-          "source": "url-and-html"
-        },
-        {
-          "type": "steps",
-          "source": "worked-sample"
-        },
-        {
-          "type": "cards",
-          "variant": "symptom-and-fix rows",
-          "source": "troubleshooting"
-        },
-        {
-          "type": "cards",
-          "source": "export-and-share"
-        },
-        {
-          "type": "actions",
-          "variant": "one underlined tool verb 'Check a store now' linking to #too",
-          "source": "check-now"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/methodology/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
+          "id": "paste-sample-success",
+          "given": {
+            "html": "<!doctype html><html><head><title>Sample Store</title><meta name='Shopify.theme' content='{\"id\":133845456913,\"name\":\"Dawn\",\"role\":\"main\"}'><link rel='stylesheet' href='//sample-store.example.com/cdn/shop/t/42/assets/base.css'><script src='https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=AbCdEf'></script><script src='https://cdn.judge.me/panel.js'></script></head><body><a href='/products/sample-tee'>Sample tee</a><script type='application/ld+json'>{\"@type\":\"Product\",\"offers\":{\"price\":68.00,\"priceCurrency\":\"USD\"}}</script><script type='application/ld+json'>{\"offers\":{\"price\":24.00}}</script><script type='application/ld+json'>{\"offers\":{\"price\":18.50}}</script></body></html>"
+          },
+          "expect": [
             {
-              "type": "hero",
-              "variant": "title and lede on the graphite field, atmospheric field art",
-              "emphasis": "lead",
-              "span": 7
+              "kind": "contains",
+              "value": "Dawn"
             },
             {
-              "type": "media",
-              "variant": "the ledger illustration as the page's hero image",
-              "span": 5
+              "kind": "contains",
+              "value": "Klaviyo"
+            },
+            {
+              "kind": "contains",
+              "value": "68.00"
+            },
+            {
+              "kind": "contains",
+              "value": "USD"
+            },
+            {
+              "kind": "contains",
+              "value": "Observed"
             }
           ]
         },
         {
-          "type": "prose",
-          "source": "labels"
+          "id": "url-server-success",
+          "given": {
+            "url": "https://www.allbirds.com"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "Shopify"
+            }
+          ]
         },
         {
-          "type": "cards",
-          "source": "boundaries"
-        },
-        {
-          "type": "cards",
-          "source": "crawl-safety"
-        },
-        {
-          "type": "table",
-          "variant": "one 2px rule under the header, phone reflows to labeled row",
-          "source": "signal-sources",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "steps",
-          "source": "worked-sample"
-        },
-        {
-          "type": "prose",
-          "source": "reading"
-        },
-        {
-          "type": "cards",
-          "variant": "symptom-and-fix rows",
-          "source": "troubleshooting"
-        },
-        {
-          "type": "prose",
-          "source": "limits-of-inference"
-        },
-        {
-          "type": "cards",
-          "source": "what-a-check-costs"
-        },
-        {
-          "type": "actions",
-          "variant": "one underlined tool verb 'Analyze a store now' linking to /#",
-          "source": "before-you-quote"
-        },
-        {
-          "type": "footer"
+          "id": "bad-url-error",
+          "given": {
+            "url": "store.com"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "https://"
+            }
+          ],
+          "expectedState": "error"
         }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact line; billing toggle with its saving beside it o",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan cards side by side, featured card banded in the a",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "comparison table, recommended column tinted, phone reflows t",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "variant": "single column, question above answer, disclosure rows",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "title plus the message form as the page's first interactive",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-write-about"
-        },
-        {
-          "type": "cards",
-          "variant": "quiet boundary rows",
-          "source": "what-it-cannot-help-with"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact document title",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-you-send"
-        },
-        {
-          "type": "prose",
-          "source": "what-the-site-keeps"
-        },
-        {
-          "type": "prose",
-          "source": "deletion"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "using-the-tool"
-        },
-        {
-          "type": "prose",
-          "source": "plans-and-payment"
-        },
-        {
-          "type": "prose",
-          "source": "independence"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/shipping-returns/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "shipping"
-        },
-        {
-          "type": "prose",
-          "source": "returns"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-is-refundable"
-        },
-        {
-          "type": "steps",
-          "source": "how-to-ask"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-cookies-do"
-        },
-        {
-          "type": "prose",
-          "source": "your-control"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "store-evidence-report",
-    "title": "Store evidence report",
-    "jtbd": "Enter a public store URL, paste its HTML, or run the built-in sample to get an evidence report of its public markup: Shopify, theme, apps, prices, currency, each finding labeled observed, likely or unknown with a source snippet.",
-    "inputs": [
-      {
-        "id": "url",
-        "kind": "text",
-        "label": "Store URL",
-        "placeholder": "https://your-store.com"
-      },
-      {
-        "id": "html",
-        "kind": "text",
-        "label": "Paste page HTML",
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "Evidence report",
-      "description": "Ledger areas for platform, theme, apps, prices and currency, product links and sample coverage; every row carries an observed/likely/unknown chip, an expandable source snippet where evidence exists, a"
+      ],
+      "execution": "server",
+      "privacy": "in-browser",
+      "privacyNote": "Paste, local file and the built-in sample are parsed entirely in the visitor's browser and never uploaded; URL mode sends only the URL to the site's own worker, which fetches the public page once and"
     },
-    "acceptance": [
-      {
-        "id": "paste-sample-success",
-        "given": {
-          "html": "<!doctype html><html><head><title>Sample Store</title><meta name='Shopify.theme' content='{\"id\":133845456913,\"name\":\"Dawn\",\"role\":\"main\"}'><link rel='stylesheet' href='//sample-store.example.com/cdn/shop/t/42/assets/base.css'><script src='https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=AbCdEf'></script><script src='https://cdn.judge.me/panel.js'></script></head><body><a href='/products/sample-tee'>Sample tee</a><script type='application/ld+json'>{\"@type\":\"Product\",\"offers\":{\"price\":68.00,\"priceCurrency\":\"USD\"}}</script><script type='application/ld+json'>{\"offers\":{\"price\":24.00}}</script><script type='application/ld+json'>{\"offers\":{\"price\":18.50}}</script></body></html>"
+    {
+      "id": "shopify-theme-detector",
+      "title": "Shopify theme detector",
+      "jtbd": "Enter a public store URL to get the Shopify theme name and version signals its markup shows, each finding labeled observed, likely or unknown with the source snippet that supports it.",
+      "inputs": [
+        {
+          "id": "url",
+          "kind": "text",
+          "label": "Store URL",
+          "placeholder": "https://your-store.com"
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Dawn"
-          },
-          {
-            "kind": "contains",
-            "value": "Klaviyo"
-          },
-          {
-            "kind": "contains",
-            "value": "68.00"
-          },
-          {
-            "kind": "contains",
-            "value": "USD"
-          },
-          {
-            "kind": "contains",
-            "value": "Observed"
-          }
-        ]
+        {
+          "id": "html",
+          "kind": "text",
+          "label": "Paste page HTML",
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "Theme evidence report",
+        "description": "Theme name, base theme and version signals as labeled rows with expandable snippets; Export JSON / Export CSV on the report."
       },
-      {
-        "id": "url-server-success",
-        "given": {
-          "url": "https://www.allbirds.com"
+      "acceptance": [
+        {
+          "id": "paste-theme-success",
+          "given": {
+            "html": "<!doctype html><html><head><meta name='Shopify.theme' content='{\"id\":133845456913,\"name\":\"Dawn\",\"role\":\"main\"}'><link rel='stylesheet' href='//sample-store.example.com/cdn/shop/t/42/assets/base.css'></head><body><p>storefront</p></body></html>"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Dawn"
+            },
+            {
+              "kind": "contains",
+              "value": "theme"
+            },
+            {
+              "kind": "contains",
+              "value": "Observed"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "non-empty"
+        {
+          "id": "url-server-success",
+          "given": {
+            "url": "https://www.allbirds.com"
           },
-          {
-            "kind": "contains",
-            "value": "Shopify"
-          }
-        ]
-      },
-      {
-        "id": "bad-url-error",
-        "given": {
-          "url": "store.com"
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "Shopify"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "https://"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "server",
-    "privacy": "in-browser",
-    "privacyNote": "Paste, local file and the built-in sample are parsed entirely in the visitor's browser and never uploaded; URL mode sends only the URL to the site's own worker, which fetches the public page once and"
-  },
-  {
-    "id": "shopify-theme-detector",
-    "title": "Shopify theme detector",
-    "jtbd": "Enter a public store URL to get the Shopify theme name and version signals its markup shows, each finding labeled observed, likely or unknown with the source snippet that supports it.",
-    "inputs": [
-      {
-        "id": "url",
-        "kind": "text",
-        "label": "Store URL",
-        "placeholder": "https://your-store.com"
-      },
-      {
-        "id": "html",
-        "kind": "text",
-        "label": "Paste page HTML",
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "Theme evidence report",
-      "description": "Theme name, base theme and version signals as labeled rows with expandable snippets; Export JSON / Export CSV on the report."
+        {
+          "id": "bad-url-error",
+          "given": {
+            "url": "store.com"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "https://"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "server",
+      "privacy": "in-browser",
+      "privacyNote": "Same split as the store report: local inputs never leave the browser, URL mode fetches once server-side and retains nothing."
     },
-    "acceptance": [
-      {
-        "id": "paste-theme-success",
-        "given": {
-          "html": "<!doctype html><html><head><meta name='Shopify.theme' content='{\"id\":133845456913,\"name\":\"Dawn\",\"role\":\"main\"}'><link rel='stylesheet' href='//sample-store.example.com/cdn/shop/t/42/assets/base.css'></head><body><p>storefront</p></body></html>"
+    {
+      "id": "shopify-app-detector",
+      "title": "Shopify app detector",
+      "jtbd": "Enter a public store URL to list the public app evidence in its markup - script tags, meta tags and linked app assets - each labeled observed, likely or unknown with its source snippet.",
+      "inputs": [
+        {
+          "id": "url",
+          "kind": "text",
+          "label": "Store URL",
+          "placeholder": "https://your-store.com"
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Dawn"
-          },
-          {
-            "kind": "contains",
-            "value": "theme"
-          },
-          {
-            "kind": "contains",
-            "value": "Observed"
-          }
-        ]
+        {
+          "id": "html",
+          "kind": "text",
+          "label": "Paste page HTML",
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "App evidence report",
+        "description": "One row per app signal — scripts, meta tags, linked assets — each labeled with its snippet; apps that leave no trace are listed as unknown with the reason; Export JSON / Export CSV on the report."
       },
-      {
-        "id": "url-server-success",
-        "given": {
-          "url": "https://www.allbirds.com"
+      "acceptance": [
+        {
+          "id": "paste-apps-success",
+          "given": {
+            "html": "<!doctype html><html><head><script src='https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=AbCdEf'></script><script src='https://cdn.judge.me/panel.js'></script></head><body><p>storefront</p></body></html>"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Klaviyo"
+            },
+            {
+              "kind": "contains",
+              "value": "Judge.me"
+            },
+            {
+              "kind": "contains",
+              "value": "Observed"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "non-empty"
+        {
+          "id": "url-server-success",
+          "given": {
+            "url": "https://www.allbirds.com"
           },
-          {
-            "kind": "contains",
-            "value": "Shopify"
-          }
-        ]
-      },
-      {
-        "id": "bad-url-error",
-        "given": {
-          "url": "store.com"
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "https://"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "server",
-    "privacy": "in-browser",
-    "privacyNote": "Same split as the store report: local inputs never leave the browser, URL mode fetches once server-side and retains nothing."
-  },
-  {
-    "id": "shopify-app-detector",
-    "title": "Shopify app detector",
-    "jtbd": "Enter a public store URL to list the public app evidence in its markup - script tags, meta tags and linked app assets - each labeled observed, likely or unknown with its source snippet.",
-    "inputs": [
-      {
-        "id": "url",
-        "kind": "text",
-        "label": "Store URL",
-        "placeholder": "https://your-store.com"
-      },
-      {
-        "id": "html",
-        "kind": "text",
-        "label": "Paste page HTML",
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "App evidence report",
-      "description": "One row per app signal — scripts, meta tags, linked assets — each labeled with its snippet; apps that leave no trace are listed as unknown with the reason; Export JSON / Export CSV on the report."
+        {
+          "id": "bad-url-error",
+          "given": {
+            "url": "store.com"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "https://"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "server",
+      "privacy": "in-browser",
+      "privacyNote": "Local inputs parsed in the browser; URL mode fetched once by the site's own worker, nothing retained."
     },
-    "acceptance": [
-      {
-        "id": "paste-apps-success",
-        "given": {
-          "html": "<!doctype html><html><head><script src='https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=AbCdEf'></script><script src='https://cdn.judge.me/panel.js'></script></head><body><p>storefront</p></body></html>"
+    {
+      "id": "shopify-store-checker",
+      "title": "Shopify store checker",
+      "jtbd": "Enter a public store URL, paste its HTML, or run the sample to check the store against an observable checklist - platform, theme, apps, prices, currency, coverage - each row labeled and sourced.",
+      "inputs": [
+        {
+          "id": "url",
+          "kind": "text",
+          "label": "Store URL",
+          "placeholder": "https://your-store.com"
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Klaviyo"
-          },
-          {
-            "kind": "contains",
-            "value": "Judge.me"
-          },
-          {
-            "kind": "contains",
-            "value": "Observed"
-          }
-        ]
+        {
+          "id": "html",
+          "kind": "text",
+          "label": "Paste page HTML",
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "Checklist report",
+        "description": "One row per checklist area — platform, theme, apps, prices and currency, product links, sample coverage — each labeled and sourced; Export JSON / Export CSV on the report."
       },
-      {
-        "id": "url-server-success",
-        "given": {
-          "url": "https://www.allbirds.com"
+      "acceptance": [
+        {
+          "id": "paste-checklist-success",
+          "given": {
+            "html": "<!doctype html><html><head><meta name='Shopify.theme' content='{\"name\":\"Dawn\"}'></head><body><a href='/products/sample-tee'>Sample tee</a><script type='application/ld+json'>{\"@type\":\"Product\",\"offers\":{\"price\":68.00,\"priceCurrency\":\"USD\"}}</script></body></html>"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "platform"
+            },
+            {
+              "kind": "contains",
+              "value": "68.00"
+            },
+            {
+              "kind": "contains",
+              "value": "USD"
+            },
+            {
+              "kind": "contains",
+              "value": "coverage"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "bad-url-error",
-        "given": {
-          "url": "store.com"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "https://"
-          }
-        ],
-        "expectedState": "error"
-      }
+        {
+          "id": "url-server-success",
+          "given": {
+            "url": "https://www.allbirds.com"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "Shopify"
+            }
+          ]
+        }
+      ],
+      "execution": "server",
+      "privacy": "in-browser",
+      "privacyNote": "Local inputs parsed in the browser; URL mode fetched once by the site's own worker, nothing retained."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Enter a public store URL, paste its HTML, or run the built-in sample to get an evidence report of its public markup: Shopify, theme, apps, prices, currency, each finding labeled observed, likely or unknown with a source snippet.",
+      "Enter a public store URL to get the Shopify theme name and version signals its markup shows, each finding labeled observed, likely or unknown with the source snippet that supports it.",
+      "Enter a public store URL to list the public app evidence in its markup - script tags, meta tags and linked app assets - each labeled observed, likely or unknown with its source snippet.",
+      "Enter a public store URL, paste its HTML, or run the sample to check the store against an observable checklist - platform, theme, apps, prices, currency, coverage - each row labeled and sourced."
     ],
-    "execution": "server",
-    "privacy": "in-browser",
-    "privacyNote": "Local inputs parsed in the browser; URL mode fetched once by the site's own worker, nothing retained."
+    "requiresAuth": true,
+    "requiresBilling": true
   },
-  {
-    "id": "shopify-store-checker",
-    "title": "Shopify store checker",
-    "jtbd": "Enter a public store URL, paste its HTML, or run the sample to check the store against an observable checklist - platform, theme, apps, prices, currency, coverage - each row labeled and sourced.",
-    "inputs": [
-      {
-        "id": "url",
-        "kind": "text",
-        "label": "Store URL",
-        "placeholder": "https://your-store.com"
-      },
-      {
-        "id": "html",
-        "kind": "text",
-        "label": "Paste page HTML",
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "Checklist report",
-      "description": "One row per checklist area — platform, theme, apps, prices and currency, product links, sample coverage — each labeled and sourced; Export JSON / Export CSV on the report."
-    },
-    "acceptance": [
-      {
-        "id": "paste-checklist-success",
-        "given": {
-          "html": "<!doctype html><html><head><meta name='Shopify.theme' content='{\"name\":\"Dawn\"}'></head><body><a href='/products/sample-tee'>Sample tee</a><script type='application/ld+json'>{\"@type\":\"Product\",\"offers\":{\"price\":68.00,\"priceCurrency\":\"USD\"}}</script></body></html>"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "platform"
-          },
-          {
-            "kind": "contains",
-            "value": "68.00"
-          },
-          {
-            "kind": "contains",
-            "value": "USD"
-          },
-          {
-            "kind": "contains",
-            "value": "coverage"
-          }
-        ]
-      },
-      {
-        "id": "url-server-success",
-        "given": {
-          "url": "https://www.allbirds.com"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "Shopify"
-          }
-        ]
-      }
-    ],
-    "execution": "server",
-    "privacy": "in-browser",
-    "privacyNote": "Local inputs parsed in the browser; URL mode fetched once by the site's own worker, nothing retained."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Enter a public store URL, paste its HTML, or run the built-in sample to get an evidence report of its public markup: Shopify, theme, apps, prices, currency, each finding labeled observed, likely or unknown with a source snippet.","Enter a public store URL to get the Shopify theme name and version signals its markup shows, each finding labeled observed, likely or unknown with the source snippet that supports it.","Enter a public store URL to list the public app evidence in its markup - script tags, meta tags and linked app assets - each labeled observed, likely or unknown with its source snippet.","Enter a public store URL, paste its HTML, or run the sample to check the store against an observable checklist - platform, theme, apps, prices, currency, coverage - each row labeled and sourced."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "b7caa9eb356b5673a58d209d0063680cbddd63cc73c94d9cac788184330b5d6f",
   "assetPlan": [
-  {
-    "path": "/images/official/og-1.png",
-    "subject": "Store Analyzer — Free Shopify Store Evidence Report share image",
-    "purpose": "",
-    "alt": "Store Analyzer — Free Shopify Store Evidence Report — official share image",
-    "source": "https://store-analyzer.com/images/derived/share/brand/logo.5dac23fb.1200x630.png",
-    "sourcePage": "https://store-analyzer.com/",
-    "license": "public-web-editorial-use",
-    "attribution": "store-analyzer.com",
-    "kind": "factual",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "worked-sample",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as a column-width figure in the worked-sample section below the tool, on the console surface with a caption line beneath, never above the tool",
-    "caption": "The store's own share image of the evidence report."
-  },
-  {
-    "path": "/images/slots/app-detector-report.svg",
-    "subject": "Abstract report panel: portrait graphite card with staggered evidence bars and one green verdict chip, no legible text",
-    "purpose": "",
-    "alt": "Abstract illustration of a portrait evidence report panel with label chips",
-    "source": "https://images.pexels.com/photos/8370967/pexels-photo-8370967.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/shallow-focus-of-a-document-8370967/",
-    "license": "pexels-license",
-    "attribution": "cottonbro studio via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/shopify-app-detector/",
-    "sectionId": "sample-store-check",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Column-width figure inside the sample-store-check section, caption beneath; the page draws its real evidence rows in code beside it"
-  },
-  {
-    "path": "/images/slots/app-detector-labels.svg",
-    "subject": "Abstract trio of verdict chips: one filled green, one filled amber, one outlined slate, on graphite",
-    "purpose": "",
-    "alt": "Abstract illustration of three label chips in green, amber and slate",
-    "source": "https://images.pexels.com/photos/24517725/pexels-photo-24517725.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-of-blue-crates-24517725/",
-    "license": "pexels-license",
-    "attribution": "Jan van der Wolf via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/shopify-app-detector/",
-    "sectionId": "reading-the-labels",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Column-width figure in the reading-the-labels section, caption beneath; the site's chip geometry repeats it everywhere"
-  },
-  {
-    "path": "/images/entities/platform.svg",
-    "subject": "Platform",
-    "purpose": "",
-    "alt": "Platform",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Platform",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/theme.svg",
-    "subject": "Theme",
-    "purpose": "",
-    "alt": "Theme",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Theme",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/apps.svg",
-    "subject": "Apps",
-    "purpose": "",
-    "alt": "Apps",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Apps",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/prices-and-currency.svg",
-    "subject": "Prices and currency",
-    "purpose": "",
-    "alt": "Prices and currency",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Prices and currency",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sample-coverage.svg",
-    "subject": "Sample coverage",
-    "purpose": "",
-    "alt": "Sample coverage",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Sample coverage",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/observed.svg",
-    "subject": "Observed",
-    "purpose": "",
-    "alt": "Observed",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Observed",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/likely.svg",
-    "subject": "Likely",
-    "purpose": "",
-    "alt": "Likely",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Likely",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/unknown.svg",
-    "subject": "Unknown",
-    "purpose": "",
-    "alt": "Unknown",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Unknown",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/theme-name-field.svg",
-    "subject": "Theme name",
-    "purpose": "",
-    "alt": "Theme name",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "theme-name-field",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/schema-name-field.svg",
-    "subject": "Base theme",
-    "purpose": "",
-    "alt": "Base theme",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "schema-name-field",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/schema-version-field.svg",
-    "subject": "Theme version",
-    "purpose": "",
-    "alt": "Theme version",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "schema-version-field",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/theme-store-id-field.svg",
-    "subject": "Theme store ID",
-    "purpose": "",
-    "alt": "Theme store ID",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "theme-store-id-field",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/theme-role-field.svg",
-    "subject": "Role",
-    "purpose": "",
-    "alt": "Role",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "theme-role-field",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/app-detector-script-tag.svg",
-    "subject": "Script tag from a vendor CDN",
-    "purpose": "",
-    "alt": "Script tag from a vendor CDN",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "app-detector-script-tag",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/app-detector-meta-tag.svg",
-    "subject": "Meta tag in a vendor namespace",
-    "purpose": "",
-    "alt": "Meta tag in a vendor namespace",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "app-detector-meta-tag",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/app-detector-linked-asset.svg",
-    "subject": "Linked app asset",
-    "purpose": "",
-    "alt": "Linked app asset",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "app-detector-linked-asset",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/app-detector-admin-only.svg",
-    "subject": "Admin-only or headless integration",
-    "purpose": "",
-    "alt": "Admin-only or headless integration",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "app-detector-admin-only",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/checker-platform.svg",
-    "subject": "Platform",
-    "purpose": "",
-    "alt": "Platform",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "checker-platform",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/checker-theme.svg",
-    "subject": "Theme name and version",
-    "purpose": "",
-    "alt": "Theme name and version",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "checker-theme",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/checker-apps.svg",
-    "subject": "Apps",
-    "purpose": "",
-    "alt": "Apps",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "checker-apps",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/checker-prices.svg",
-    "subject": "Prices and currency",
-    "purpose": "",
-    "alt": "Prices and currency",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "checker-prices",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/checker-coverage.svg",
-    "subject": "Sample coverage",
-    "purpose": "",
-    "alt": "Sample coverage",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "checker-coverage",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/signal-platform.svg",
-    "subject": "Platform",
-    "purpose": "",
-    "alt": "Platform",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "signal-platform",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/signal-theme.svg",
-    "subject": "Theme name and version",
-    "purpose": "",
-    "alt": "Theme name and version",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "signal-theme",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/signal-apps.svg",
-    "subject": "Apps",
-    "purpose": "",
-    "alt": "Apps",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "signal-apps",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/signal-price.svg",
-    "subject": "Price and currency",
-    "purpose": "",
-    "alt": "Price and currency",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "signal-price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/signal-private-metrics.svg",
-    "subject": "Sales, traffic, conversion rate",
-    "purpose": "",
-    "alt": "Sales, traffic, conversion rate",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "signal-private-metrics",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/limit-saved-reports.svg",
-    "subject": "Saved reports",
-    "purpose": "",
-    "alt": "Saved reports",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "limit-saved-reports",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/limit-compared-stores.svg",
-    "subject": "Compared stores",
-    "purpose": "",
-    "alt": "Compared stores",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "limit-compared-stores",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/limit-history-days.svg",
-    "subject": "History kept (days)",
-    "purpose": "",
-    "alt": "History kept (days)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "limit-history-days",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/feature-change-diff.svg",
-    "subject": "Change diff between two runs",
-    "purpose": "",
-    "alt": "Change diff between two runs",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "feature-change-diff",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/feature-core-report.svg",
-    "subject": "Evidence report, theme and app detection",
-    "purpose": "",
-    "alt": "Evidence report, theme and app detection",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "feature-core-report",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/official/og-1.png",
+      "subject": "Store Analyzer — Free Shopify Store Evidence Report share image",
+      "purpose": "",
+      "alt": "Store Analyzer — Free Shopify Store Evidence Report — official share image",
+      "source": "https://store-analyzer.com/images/derived/share/brand/logo.5dac23fb.1200x630.png",
+      "sourcePage": "https://store-analyzer.com/",
+      "license": "public-web-editorial-use",
+      "attribution": "store-analyzer.com",
+      "kind": "factual",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "worked-sample",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a column-width figure in the worked-sample section below the tool, on the console surface with a caption line beneath, never above the tool",
+      "caption": "The store's own share image of the evidence report."
+    },
+    {
+      "path": "/images/slots/app-detector-report.svg",
+      "subject": "Abstract report panel: portrait graphite card with staggered evidence bars and one green verdict chip, no legible text",
+      "purpose": "",
+      "alt": "Abstract illustration of a portrait evidence report panel with label chips",
+      "source": "https://images.pexels.com/photos/8370967/pexels-photo-8370967.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/shallow-focus-of-a-document-8370967/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/shopify-app-detector/",
+      "sectionId": "sample-store-check",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Column-width figure inside the sample-store-check section, caption beneath; the page draws its real evidence rows in code beside it"
+    },
+    {
+      "path": "/images/slots/app-detector-labels.svg",
+      "subject": "Abstract trio of verdict chips: one filled green, one filled amber, one outlined slate, on graphite",
+      "purpose": "",
+      "alt": "Abstract illustration of three label chips in green, amber and slate",
+      "source": "https://images.pexels.com/photos/24517725/pexels-photo-24517725.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-of-blue-crates-24517725/",
+      "license": "pexels-license",
+      "attribution": "Jan van der Wolf via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/shopify-app-detector/",
+      "sectionId": "reading-the-labels",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Column-width figure in the reading-the-labels section, caption beneath; the site's chip geometry repeats it everywhere"
+    },
+    {
+      "path": "/images/entities/platform.svg",
+      "subject": "Platform",
+      "purpose": "",
+      "alt": "Platform",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Platform",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/theme.svg",
+      "subject": "Theme",
+      "purpose": "",
+      "alt": "Theme",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Theme",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/apps.svg",
+      "subject": "Apps",
+      "purpose": "",
+      "alt": "Apps",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Apps",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/prices-and-currency.svg",
+      "subject": "Prices and currency",
+      "purpose": "",
+      "alt": "Prices and currency",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Prices and currency",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sample-coverage.svg",
+      "subject": "Sample coverage",
+      "purpose": "",
+      "alt": "Sample coverage",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sample coverage",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/observed.svg",
+      "subject": "Observed",
+      "purpose": "",
+      "alt": "Observed",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Observed",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/likely.svg",
+      "subject": "Likely",
+      "purpose": "",
+      "alt": "Likely",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Likely",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/unknown.svg",
+      "subject": "Unknown",
+      "purpose": "",
+      "alt": "Unknown",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Unknown",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/theme-name-field.svg",
+      "subject": "Theme name",
+      "purpose": "",
+      "alt": "Theme name",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "theme-name-field",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/schema-name-field.svg",
+      "subject": "Base theme",
+      "purpose": "",
+      "alt": "Base theme",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "schema-name-field",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/schema-version-field.svg",
+      "subject": "Theme version",
+      "purpose": "",
+      "alt": "Theme version",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "schema-version-field",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/theme-store-id-field.svg",
+      "subject": "Theme store ID",
+      "purpose": "",
+      "alt": "Theme store ID",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "theme-store-id-field",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/theme-role-field.svg",
+      "subject": "Role",
+      "purpose": "",
+      "alt": "Role",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "theme-role-field",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/app-detector-script-tag.svg",
+      "subject": "Script tag from a vendor CDN",
+      "purpose": "",
+      "alt": "Script tag from a vendor CDN",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "app-detector-script-tag",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/app-detector-meta-tag.svg",
+      "subject": "Meta tag in a vendor namespace",
+      "purpose": "",
+      "alt": "Meta tag in a vendor namespace",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "app-detector-meta-tag",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/app-detector-linked-asset.svg",
+      "subject": "Linked app asset",
+      "purpose": "",
+      "alt": "Linked app asset",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "app-detector-linked-asset",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/app-detector-admin-only.svg",
+      "subject": "Admin-only or headless integration",
+      "purpose": "",
+      "alt": "Admin-only or headless integration",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "app-detector-admin-only",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/checker-platform.svg",
+      "subject": "Platform",
+      "purpose": "",
+      "alt": "Platform",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "checker-platform",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/checker-theme.svg",
+      "subject": "Theme name and version",
+      "purpose": "",
+      "alt": "Theme name and version",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "checker-theme",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/checker-apps.svg",
+      "subject": "Apps",
+      "purpose": "",
+      "alt": "Apps",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "checker-apps",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/checker-prices.svg",
+      "subject": "Prices and currency",
+      "purpose": "",
+      "alt": "Prices and currency",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "checker-prices",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/checker-coverage.svg",
+      "subject": "Sample coverage",
+      "purpose": "",
+      "alt": "Sample coverage",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "checker-coverage",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/signal-platform.svg",
+      "subject": "Platform",
+      "purpose": "",
+      "alt": "Platform",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "signal-platform",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/signal-theme.svg",
+      "subject": "Theme name and version",
+      "purpose": "",
+      "alt": "Theme name and version",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "signal-theme",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/signal-apps.svg",
+      "subject": "Apps",
+      "purpose": "",
+      "alt": "Apps",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "signal-apps",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/signal-price.svg",
+      "subject": "Price and currency",
+      "purpose": "",
+      "alt": "Price and currency",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "signal-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/signal-private-metrics.svg",
+      "subject": "Sales, traffic, conversion rate",
+      "purpose": "",
+      "alt": "Sales, traffic, conversion rate",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "signal-private-metrics",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-saved-reports.svg",
+      "subject": "Saved reports",
+      "purpose": "",
+      "alt": "Saved reports",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-saved-reports",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-compared-stores.svg",
+      "subject": "Compared stores",
+      "purpose": "",
+      "alt": "Compared stores",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-compared-stores",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/limit-history-days.svg",
+      "subject": "History kept (days)",
+      "purpose": "",
+      "alt": "History kept (days)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "limit-history-days",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/feature-change-diff.svg",
+      "subject": "Change diff between two runs",
+      "purpose": "",
+      "alt": "Change diff between two runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "feature-change-diff",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/feature-core-report.svg",
+      "subject": "Evidence report, theme and app detection",
+      "purpose": "",
+      "alt": "Evidence report, theme and app detection",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "feature-core-report",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#15171B;--surface:#1E2127;--surface-alt:#262A31;--text:#EDEBE6;--text-muted:#A3A9B4;--accent:#56BF92;--on-accent:#0D241A;--secondary:#D9A85C;--line:#3A4049;--radius:9px;--radius-panel:14px}\nbody{background:var(--background);color:var(--text);font:400 17px/1.6 'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif}\nh1,h2,h3{font-family:'Sora','IBM Plex Sans',sans-serif;font-weight:600;letter-spacing:-0.01em;text-wrap:balance}\n \n.ss-primary{min-height:52px;padding:0 28px;border:0;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);font:600 16px 'IBM Plex Sans',sans-serif;cursor:pointer;transition:background 150ms cubic-bezier(.3,0,.2,1)}\n.ss-primary:hover{background:#3FA97C}\n.ss-primary:active{background:#368F6B}\n.ss-primary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n \n.ss-primary[aria-disabled=\"true\"]{background:#2E5A48;color:#7FA895;cursor:not-allowed}\n \n.ss-secondary{min-height:44px;padding:0 22px;border-radius:var(--radius);background:transparent;border:2px solid var(--line);color:var(--text);font:600 15px 'IBM Plex Sans',sans-serif;cursor:pointer;transition:border-color 150ms,background 150ms}\n.ss-secondary:hover{border-color:#A3A9B4;background:var(--surface-alt)}\n.ss-secondary:active{border-color:var(--text)}\n.ss-secondary:disabled,.ss-secondary[aria-disabled=\"true\"]{border-color:#2A2F36;color:#6C737D}\n.ss-secondary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n \n.ss-input,textarea.ss-input{min-height:48px;padding:10px 14px;background:var(--surface-alt);border:2px solid var(--line);border-radius:var(--radius);color:var(--text);font:400 16px/1.5 'IBM Plex Sans',sans-serif}\n.ss-input:hover{border-color:#A3A9B4}\n.ss-input:focus-visible{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}\n.ss-input[aria-invalid=\"true\"]{border-color:var(--secondary)}\n \n.ss-select{appearance:none;min-height:48px;padding:10px 40px 10px 14px;background:var(--surface-alt);border:2px solid var(--line);border-radius:var(--radius);color:var(--text);font:400 16px 'IBM Plex Sans',sans-serif;cursor:pointer;background-image:none}\n.ss-select:hover{border-color:#A3A9B4}\n.ss-select:focus-visible{outline:2px solid var(--accent);outline-offset:0}\n \ninput[type=\"range\"].ss-slider{accent-color:var(--accent);min-height:44px;cursor:pointer}\ninput[type=\"range\"].ss-slider:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n \n.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center}\n.ss-drop:hover{border-color:#A3A9B4}\n.ss-drop.ss-dragover{border-color:var(--accent);border-style:solid}\n.ss-drop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n \n.ss-quiet{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--text);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}\n.ss-quiet:hover{color:var(--accent)}\n.ss-quiet:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n \n@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important;animation-iteration-count:1!important}}",
-  "qualityData": {"cloudUploads":true,"retentionDays":0,"donation":false,"uploadNotice":{"notice":"Uploaded files are used for this job only and deleted when it finishes.","optOut":""}},
+  "qualityData": {
+    "cloudUploads": true,
+    "retentionDays": 0,
+    "donation": false,
+    "uploadNotice": {
+      "notice": "Uploaded files are used for this job only and deleted when it finishes.",
+      "optOut": ""
+    }
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "store-evidence-report",
-    "shopify-theme-detector",
-    "shopify-app-detector",
-    "shopify-store-checker"
+    "executableCapabilityIds": [
+      "store-evidence-report",
+      "shopify-theme-detector",
+      "shopify-app-detector",
+      "shopify-store-checker"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap"],
   "ogImage": "/images/official/og-1.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tools",
-    "links": [
-      {
-        "label": "Store Analyzer",
-        "href": "/"
-      },
-      {
-        "label": "Shopify Theme Detector",
-        "href": "/shopify-theme-detector/"
-      },
-      {
-        "label": "Shopify App Detector",
-        "href": "/shopify-app-detector/"
-      },
-      {
-        "label": "Shopify Store Checker",
-        "href": "/shopify-store-checker/"
-      }
-    ]
-  },
-  {
-    "title": "Learn",
-    "links": [
-      {
-        "label": "Methodology",
-        "href": "/methodology/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Shipping & Returns",
-        "href": "/shipping-returns/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "Store Analyzer",
+          "href": "/"
+        },
+        {
+          "label": "Shopify Theme Detector",
+          "href": "/shopify-theme-detector/"
+        },
+        {
+          "label": "Shopify App Detector",
+          "href": "/shopify-app-detector/"
+        },
+        {
+          "label": "Shopify Store Checker",
+          "href": "/shopify-store-checker/"
+        }
+      ]
+    },
+    {
+      "title": "Learn",
+      "links": [
+        {
+          "label": "Methodology",
+          "href": "/methodology/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Shipping & Returns",
+          "href": "/shipping-returns/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Store Analyzer is an independent site run by its owner. It reads public storefront markup only and is not affiliated with Shopify, Eliotron or Koala Apps. Reports describe evidence, not a store's sales or traffic.",
+  "analyticsTags": {
+    "ga4": "G-41CG0XFFC7",
+    "clarity": "zx222qu0wt",
+    "gtm": "GTM-TDT25FJ6",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "store-analyzer.com"
+    }
   }
-],
-  "footerNote": "Store Analyzer is an independent site run by its owner. It reads public storefront markup only and is not affiliated with Shopify, Eliotron or Koala Apps. Reports describe evidence, not a store's sales or traffic."
 }
