@@ -64,6 +64,8 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Short key points set beside the prose, so a screen never runs as bare text. */
+  aside?: { title: string; body: string }[];
 };
 
 export type PageContent = {

@@ -43,8 +43,11 @@ function SectionTable({ table }: { table: PageTable }) {
 
 /** One approved section, in its array position, with its parts in kind order. */
 function PageSectionView({ section }: { section: PageSection }) {
+  const aside = section.aside?.length ? (
+    <Points items={section.aside.map((item) => ({ title: item.title, text: item.body }))} />
+  ) : null;
   return (
-    <Section id={section.id} title={section.title}>
+    <Section id={section.id} title={section.title} aside={aside}>
       {section.body}
       {section.body2 ? <p>{section.body2}</p> : null}
       {section.items?.length ? (

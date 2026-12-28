@@ -20,7 +20,6 @@
       "id": "what-markup-proves",
       "title": "What app markup can and cannot prove",
       "body": "To detect Shopify apps, the detector fetches the storefront's public HTTPS page once, the way a browser does, and reads it without executing anything. It scans three kinds of markup: script tags many apps inject from their own CDN or a /apps/ path; meta tags that chat, review and analytics apps leave; and linked assets such as stylesheets and app-block code only a specific integration would emit. That is enough to answer \"what apps does a Shopify store use\" for every app that surfaces on the storefront. It is not enough to see everything a merchant runs: apps that work only in the Shopify admin, private backend integrations and headless services leave no visible trace, and the report marks the absence unknown rather than inventing a list. Store Analyzer never claims a store's sales, traffic or full catalog.",
-      "body2": "The same discipline pays off when you check any store you are about to work with. An agency pitching a redesign, an app vendor guessing which stack a merchant already runs, or a buyer doing due diligence on an acquisition all need the same first answer: what apps does a Shopify store use, and how sure can anyone be? Run the public URL through the detector, export the CSV, and you start every later conversation from evidence instead of a guess. If the store is not yours, keep the report to that public evidence; it is exactly what a competitor or a partner could see too, and that shared ground is what makes it a useful shopify app detector report rather than a claim.",
       "table": {
         "caption": "Fetch limits that protect the tool and the stores it reads",
         "columns": [
@@ -53,7 +52,21 @@
             ]
           }
         ]
-      }
+      },
+      "aside": [
+        {
+          "title": "Who runs this check",
+          "body": "An agency pitching a redesign, an app vendor guessing which stack a merchant already runs, or a buyer doing due diligence on an acquisition all need the same first answer: what apps does a Shopify store use, and how sure can anyone be?"
+        },
+        {
+          "title": "Start from evidence",
+          "body": "Run the public URL through the detector, export the CSV, and you start every later conversation from evidence instead of a guess."
+        },
+        {
+          "title": "Keep it to the public page",
+          "body": "If the store is not yours, keep the report to that public evidence; it is exactly what a competitor or a partner could see too, and that shared ground is what makes it a useful shopify app detector report rather than a claim."
+        }
+      ]
     },
     {
       "id": "sample-run",
@@ -111,6 +124,20 @@
           "title": "Troubleshooting your own run",
           "body": "A URL that fails is usually not public HTTPS, behind a redirect loop, or over the size cap — try the store's plain homepage first. If you pasted HTML and an app vanished from the report, your edit removed the exact script tag its signature matched; view-source the live store and paste the full head instead. If the platform row comes back unknown on a URL run, the page probably served a consent wall or a bot challenge instead of markup - retry once, and if it still fails, judge the store by its rendered page rather than the tool. If the CSV opens with garbled characters in your spreadsheet, import it as UTF-8; the file itself is always UTF-8."
         }
+      ],
+      "aside": [
+        {
+          "title": "4 apps observed",
+          "body": "Klaviyo, Judge.me, Google Analytics 4 and Meta Pixel, one script tag each, every row carrying the snippet that named it."
+        },
+        {
+          "title": "Dawn 4.2.1",
+          "body": "The window.Shopify bootstrap scripts carry the theme name and version: Dawn 4.2.1."
+        },
+        {
+          "title": "USD prices",
+          "body": "The ld+json Offer blocks read price 68.00 with priceCurrency USD, so the price check passes on the public evidence alone."
+        }
       ]
     },
     {
@@ -130,12 +157,57 @@
           "title": "Unknown",
           "body": "No readable app signal. A custom theme can load nothing identifiable, so the report says unknown rather than guessing — an honest empty answer, not a fabricated list."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The three labels, and what settles each",
+        "columns": [
+          "Label",
+          "What the evidence shows",
+          "How you confirm it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "observed",
+              "The snippet names the app or its vendor directly: a script tag pointing at a known app domain, a meta tag a vendor's own code writes.",
+              "Search the quoted snippet in view-source; the claim and its source sit in the same report row."
+            ]
+          },
+          {
+            "cells": [
+              "likely",
+              "The signal is app-shaped but does not name its maker: an unattributed bundle, a generic integration path with no vendor string.",
+              "The report names the test that would settle it; run that test on the live page before repeating the claim."
+            ]
+          },
+          {
+            "cells": [
+              "unknown",
+              "No readable app signal on the public page.",
+              "Treat it as no public evidence, never as proof an app is absent."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "app-embeds",
       "title": "Why theme app embeds can hide installed apps",
-      "body": "Many Shopify apps reach the storefront through a theme app embed: a block the merchant toggles in the theme editor, which is what injects the app's script tag into the page. A merchant can switch that toggle off — during a redesign, while pausing a subscription, or by accident — and the app stays installed and billing in the admin while its script disappears from the storefront. The detector reads the storefront, so it reports what the page shows: an app whose embed is off is invisible to markup and comes back unknown. This is also the most common answer to a puzzling run: a store you know runs an app, a report that never names it. Check the theme editor's App embeds panel before doubting the evidence - the toggle, not the detector, decided what the page loads. That is why the report is evidence of what the storefront loads, not an invoice of what the store pays for. To answer \"what apps does a Shopify store use\" completely you would need admin access, which no public tool has; treat an unknown row as no public evidence, never as proof an app is absent."
+      "body": "Many Shopify apps reach the storefront through a theme app embed: a block the merchant toggles in the theme editor, and that toggle is what injects the app's script tag into the page. The detector reads the storefront, so it reports what the page actually shows.",
+      "items": [
+        {
+          "title": "Off in the theme editor",
+          "body": "A merchant can switch that toggle off during a redesign, while pausing a subscription, or by accident, and the app stays installed and billing in the admin while its script disappears from the storefront."
+        },
+        {
+          "title": "The most common puzzling run",
+          "body": "A store you know runs an app, and a report that never names it. Check the theme editor's App embeds panel before doubting the evidence: the toggle, not the detector, decided what the page loads."
+        },
+        {
+          "title": "Evidence, not an invoice",
+          "body": "That is why the report is evidence of what the storefront loads, not an invoice of what the store pays for. To answer what apps a Shopify store uses completely you would need admin access, which no public tool has; treat an unknown row as no public evidence, never as proof an app is absent."
+        }
+      ]
     },
     {
       "id": "verify",

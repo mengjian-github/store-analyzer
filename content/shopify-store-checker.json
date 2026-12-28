@@ -75,8 +75,7 @@
               "Storefront markers that identify Shopify",
               "observed / unknown"
             ],
-            "status": "working",
-            "recordKey": "check-platform"
+            "status": "working"
           },
           {
             "cells": [
@@ -84,8 +83,7 @@
               "Theme signals in public markup",
               "observed / likely / unknown"
             ],
-            "status": "working",
-            "recordKey": "check-theme-name"
+            "status": "working"
           },
           {
             "cells": [
@@ -93,8 +91,7 @@
               "Version hints the theme leaves in the page",
               "observed / unknown"
             ],
-            "status": "working",
-            "recordKey": "check-theme-version"
+            "status": "working"
           },
           {
             "cells": [
@@ -102,8 +99,7 @@
               "Script tags, meta tags and linked app assets",
               "observed / likely"
             ],
-            "status": "working",
-            "recordKey": "check-app-evidence"
+            "status": "working"
           },
           {
             "cells": [
@@ -111,8 +107,7 @@
               "Structured product data on public pages",
               "observed / unknown"
             ],
-            "status": "working",
-            "recordKey": "check-prices-currency"
+            "status": "working"
           },
           {
             "cells": [
@@ -120,11 +115,9 @@
               "How many public pages the sample reached",
               "observed"
             ],
-            "status": "working",
-            "recordKey": "check-coverage"
+            "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-22"
+        ]
       }
     }
   ],

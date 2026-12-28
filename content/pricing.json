@@ -85,8 +85,7 @@
               "2000"
             ],
             "status": "working",
-            "recordKey": "plan-analyses",
-            "observedAt": "2026-12-22"
+            "recordKey": "plan-analyses"
           },
           {
             "cells": [
@@ -96,8 +95,7 @@
               "5000"
             ],
             "status": "working",
-            "recordKey": "plan-saved",
-            "observedAt": "2026-12-22"
+            "recordKey": "plan-saved"
           },
           {
             "cells": [
@@ -107,8 +105,7 @@
               "10"
             ],
             "status": "working",
-            "recordKey": "plan-compare",
-            "observedAt": "2026-12-22"
+            "recordKey": "plan-compare"
           },
           {
             "cells": [
@@ -118,8 +115,7 @@
               "Yes"
             ],
             "status": "working",
-            "recordKey": "plan-diff",
-            "observedAt": "2026-12-22"
+            "recordKey": "plan-diff"
           },
           {
             "cells": [
@@ -129,8 +125,7 @@
               "Yes"
             ],
             "status": "working",
-            "recordKey": "plan-export",
-            "observedAt": "2026-12-22"
+            "recordKey": "plan-export"
           },
           {
             "cells": [
@@ -140,11 +135,9 @@
               "$19/mo or $190/yr"
             ],
             "status": "working",
-            "recordKey": "plan-price",
-            "observedAt": "2026-12-22"
+            "recordKey": "plan-price"
           }
-        ],
-        "lastCheckedAt": "2026-12-22"
+        ]
       }
     },
     {

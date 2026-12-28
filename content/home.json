@@ -115,11 +115,11 @@
             "cells": [
               "Unknown",
               "The markup shows nothing usable — no guessing.",
-                "Ask the store owner"
-              ]
-            }
-          ]
-        },
+              "Ask the store owner"
+            ]
+          }
+        ]
+      },
       "steps": [
         {
           "title": "Observed",
@@ -142,25 +142,40 @@
     {
       "id": "limitations",
       "title": "What it will not tell you",
-      "body": "The report stays inside what the public markup can prove. That boundary is deliberate: it is what makes the findings quotable.",
-      "items": [
-        {
-          "title": "No traffic or revenue",
-          "body": "Sales figures and visitor counts are not in public markup, so the report never estimates them. A tool that shows such numbers is guessing."
-        },
-        {
-          "title": "Not a full catalog",
-          "body": "The analysis reads the pages it can reach from the URL you give it. It does not crawl a store's entire catalog or its hidden endpoints."
-        },
-        {
-          "title": "No server-side app details",
-          "body": "The app row only quotes what the storefront serves in its public markup. When you need that app evidence on its own — app script tags, meta tags and linked app assets — the [Shopify app detector](/shopify-app-detector/) reads just those signals and goes deeper on each."
-        },
-        {
-          "title": "Custom themes read as unknown",
-          "body": "When a store runs a private theme with no public name, the theme row says unknown. That is the honest result, not a failure. For the theme row alone, run the store's URL through the [shopify theme detector](/shopify-theme-detector/)."
-        }
-      ]
+      "body": "The report stays inside what the public markup can prove. That boundary is deliberate: it is what makes the findings quotable. When you need one signal on its own, the [Shopify app detector](/shopify-app-detector/) reads just the app evidence and the [shopify theme detector](/shopify-theme-detector/) just the theme row.",
+      "table": {
+        "caption": "What a report never claims",
+        "columns": [
+          "Never in a report",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sales figures or visitor counts",
+              "They are not in public markup; a tool that shows such numbers is guessing."
+            ]
+          },
+          {
+            "cells": [
+              "The store's entire catalog",
+              "The analysis reads only the pages it can reach from the URL you give it, never hidden endpoints."
+            ]
+          },
+          {
+            "cells": [
+              "Server-side app details",
+              "The app row quotes only what the storefront serves in its public markup."
+            ]
+          },
+          {
+            "cells": [
+              "A private theme's name",
+              "With no public name to read, the theme row says unknown — the honest result, not a failure."
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [

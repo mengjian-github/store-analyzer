@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Check any storefront's theme",
-      "body": "The detector reads only what a storefront serves publicly over HTTPS. Give it a store address, paste saved HTML instead, or open the built-in sample, and it returns a compact evidence report: the platform, the theme name, the theme version, and the app evidence it can see, each row labeled and carrying its source snippet.",
+      "body": "Give it a store address, paste saved HTML instead, or open the built-in sample, and it returns a compact evidence report: the platform, the theme name, the theme version, and the app evidence it can see, each row labeled and carrying its source snippet.",
       "items": [
         {
           "title": "Observed",
@@ -32,6 +32,20 @@
         {
           "title": "Unknown",
           "body": "A custom theme, missing signals, or signals that only render behind client-side code. The report says unknown plainly rather than filling the gap with a guess."
+        }
+      ],
+      "aside": [
+        {
+          "title": "Free, no sign-up",
+          "body": "Enter a URL, paste HTML or run the sample without an account."
+        },
+        {
+          "title": "Every row sourced",
+          "body": "Each label carries the snippet that supports it, so you can verify it yourself."
+        },
+        {
+          "title": "Yours to keep",
+          "body": "Export the report as JSON or CSV, or save it to compare over time on a paid plan."
         }
       ]
     },
@@ -75,75 +89,44 @@
               "Platform",
               "Whether the storefront is built on Shopify at all",
               "observed"
-            ],
-            "recordKey": "signal-platform",
-            "evidenceRefs": [
-              "ev_102"
-            ],
-            "observedAt": "2026-12-22"
+            ]
           },
           {
             "cells": [
               "Theme name",
               "The theme the storefront renders, when its markup states it",
               "observed or likely"
-            ],
-            "recordKey": "signal-theme-name",
-            "evidenceRefs": [
-              "ev_102"
-            ],
-            "observedAt": "2026-12-22"
+            ]
           },
           {
             "cells": [
               "Theme version",
               "A version string only when the theme exposes one publicly",
               "observed or unknown"
-            ],
-            "recordKey": "signal-theme-version",
-            "evidenceRefs": [
-              "ev_102"
-            ],
-            "observedAt": "2026-12-22"
+            ]
           },
           {
             "cells": [
               "App evidence",
               "Public app traces such as script tags and linked app assets",
               "likely or unknown"
-            ],
-            "recordKey": "signal-app-evidence",
-            "evidenceRefs": [
-              "ev_102"
-            ],
-            "observedAt": "2026-12-22"
+            ]
           },
           {
             "cells": [
               "Structured data",
               "The product prices and currency the page states in its product markup",
               "observed"
-            ],
-            "recordKey": "signal-prices",
-            "evidenceRefs": [
-              "ev_102"
-            ],
-            "observedAt": "2026-12-22"
+            ]
           },
           {
             "cells": [
               "Sample coverage",
               "How much of the report the given input could support",
               "per run"
-            ],
-            "recordKey": "signal-coverage",
-            "evidenceRefs": [
-              "ev_102"
-            ],
-            "observedAt": "2026-12-22"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-12-22"
+        ]
       }
     }
   ],

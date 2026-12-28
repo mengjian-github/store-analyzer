@@ -1203,6 +1203,24 @@
             }
           ],
           "expectedState": "error"
+        },
+        {
+          "id": "url-public-success",
+          "given": {
+            "source-mode": "url",
+            "store-url": "https://www.allbirds.com/"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "observed"
+            },
+            {
+              "kind": "contains",
+              "value": "Export JSON"
+            }
+          ],
+          "expectedState": "result"
         }
       ],
       "execution": "server",
