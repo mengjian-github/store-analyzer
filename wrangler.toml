@@ -29,14 +29,6 @@ ANALYTICS_CLARITY_ID = "zx222qu0wt"
 ANALYTICS_PLAUSIBLE_DOMAIN = "store-analyzer.com"
 ANALYTICS_PLAUSIBLE_SCRIPT = "https://plausible.shipsolo.io/js/script.js"
 INDEXNOW_KEY = "f011cc5ab9a32c34fcffcf7273d3bf49"
-STRIPE_PRICE_PRO = "price_1UpXvxGILeKe9Uoa8NsQDFQI"
-STRIPE_PRICE_PRO_ANNUAL = "price_1UpXvyGILeKe9UoanEQQQHYc"
-STRIPE_PRICE_STUDIO = "price_1UpXvzGILeKe9Uoa4pPfifNm"
-STRIPE_PRICE_STUDIO_ANNUAL = "price_1UpXw1GILeKe9Uoayhj9kDwe"
-STRIPE_COUPON_PRO = "6CPdlkXk"
-STRIPE_COUPON_STUDIO = "iOLtT1i8"
-
-[[top-level.d1_databases]]
 
 [env.preview]
 name = "store-analyzer-com-preview"
@@ -54,6 +46,10 @@ enabled = true
 [env.preview.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_id = "0872edfe-a908-4042-b74a-cdef037cd0dc"
+
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://store-analyzer-com-preview.xjtumj.workers.dev"
 SHIPSITE_ENVIRONMENT = "preview"
@@ -65,11 +61,11 @@ ANALYTICS_CLARITY_ID = "zx222qu0wt"
 ANALYTICS_PLAUSIBLE_DOMAIN = "store-analyzer.com"
 ANALYTICS_PLAUSIBLE_SCRIPT = "https://plausible.shipsolo.io/js/script.js"
 INDEXNOW_KEY = "f011cc5ab9a32c34fcffcf7273d3bf49"
-
-[[env.preview.d1_databases]]
-binding = "DB"
-database_name = "store-analyzer-preview"
-database_id = "0872edfe-a908-4042-b74a-cdef037cd0dc"
+STRIPE_PRICE_PRO = "price_1Urk0TGILeKe9UoaU6MMlnrC"
+STRIPE_PRICE_PRO_ANNUAL = "price_1Urk0UGILeKe9UoabfvnXQS2"
+STRIPE_PRICE_STUDIO = "price_1Urk0VGILeKe9UoaOXjtarwd"
+STRIPE_PRICE_STUDIO_ANNUAL = "price_1Urk0XGILeKe9UoaRhReSHNG"
+STRIPE_COUPON_PRO = "Qv0mWEvy"
 
 [env.production]
 name = "store-analyzer-com"
@@ -87,6 +83,11 @@ enabled = true
 [env.production.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_id = "6ed8de4f-eb4a-45d0-ab6f-d698baa900da"
+
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://store-analyzer.com"
 SHIPSITE_ENVIRONMENT = "production"
@@ -102,10 +103,5 @@ STRIPE_PRICE_PRO = "price_1UqzQtGILeKe9Uoa4gRZzciP"
 STRIPE_PRICE_PRO_ANNUAL = "price_1UqzQuGILeKe9UoaKF1bl9Ja"
 STRIPE_PRICE_STUDIO = "price_1UqzQvGILeKe9UoaEMYIDkgh"
 STRIPE_PRICE_STUDIO_ANNUAL = "price_1UqzQxGILeKe9UoanGfJ54kO"
-STRIPE_COUPON_PRO = "wOVPtBT7"
-STRIPE_COUPON_STUDIO = "vPty97AD"
+STRIPE_COUPON_PRO = "ytuT7CFg"
 
-[[env.production.d1_databases]]
-binding = "DB"
-database_name = "store-analyzer-production"
-database_id = "6ed8de4f-eb4a-45d0-ab6f-d698baa900da"

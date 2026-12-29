@@ -7,7 +7,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { analyzePages, reportToCsv, reportToJson } from "@/lib/evidence.mjs";
-import { SAMPLE_STORE_HTML, SAMPLE_STORE_NAME, SAMPLE_STORE_URL } from "@/lib/sample-store";
+import { SAMPLE_PUBLIC_URL, SAMPLE_STORE_HTML, SAMPLE_STORE_NAME, SAMPLE_STORE_URL } from "@/lib/sample-store";
 import type { UiStrings } from "@/lib/ui-strings";
 import { Fields, Field, Dropzone, PrimaryAction, Section } from "@/components/Layout";
 import { track } from "@/lib/shipsite-events";
@@ -32,7 +32,9 @@ function checkPublicUrl(raw: string): string | null {
   if (!value) return "empty";
   let url: URL;
   try {
-    url = new URL(value.startsWith("http") ? value : `https://${value}`);
+    if (!/^https:\/\//i.test(value)) return "scheme";
+    url = new URL(value);
+    if (url.username || url.password) return "format";
   } catch {
     return "format";
   }
@@ -57,7 +59,8 @@ const ERROR_CODES: Record<string, string> = {
 function errorMessage(t: UiStrings, code: string): string {
   switch (code) {
     case "api_key_missing": return "The analysis service is not connected yet (server API key missing). No report was computed in your browser — please try again once the service is connected.";
-    case "empty": case "format": case "scheme": case "private": return t.urlError;
+    case "empty": case "format": case "scheme": return t.urlError;
+    case "private": return "Enter a public https:// store address. Private and local addresses are not supported.";
     case "network": case "not_reachable": return t.errorNetwork;
     case "timeout": return t.errorTimeout;
     case "local_size": return "Choose an HTML file or paste markup up to 2,000,000 characters.";
@@ -100,8 +103,7 @@ const STAGES = (t: UiStrings) => [t.workingFetch, t.workingParse, t.workingMatch
 
 export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToolProps) {
   const [mode, setMode] = useState<"url" | "paste" | "file">("url");
-  // Which source the mode chips reflect; "sample" runs the built-in sample store.
-  const [source, setSource] = useState<"url" | "paste" | "file" | "sample">("url");
+  const [source, setSource] = useState<"url" | "paste" | "file">("url");
   const [url, setUrl] = useState("");
   const [pages, setPages] = useState(5);
   const [paste, setPaste] = useState("");
@@ -176,7 +178,9 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
   // Analyze local inputs in this tab. Only the public URL mode needs a network request.
   const runLocal = useCallback((kind: "sample" | "paste" | "file", html: string, sourceUrl: string) => {
     invalidate();
-    setSource(kind);
+    const nextMode = kind === "sample" ? "url" : kind;
+    setSource(nextMode);
+    setMode(nextMode);
     track("tool_used", { variant, mode: kind });
     if (html.length > 2_000_000) { fail("local_size"); return; }
     if (!/<[a-z][a-z0-9-]*(?:\s|\/?>)/i.test(html)) { fail("local_format"); return; }
@@ -189,61 +193,18 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
     }
   }, [invalidate, finish, fail, variant]);
 
-  // The report spec runs on the site's own backend: sample, pasted and local
-  // file HTML are sent to /api/analyze/url, and the browser never computes a
-  // report itself. If the service is not connected, the route's answer (for
-  // example 503 api_key_missing) shows as the not-connected state.
-  const runServerHtml = useCallback(async (kind: "sample" | "paste" | "file", html: string, sourceUrl: string) => {
-    const version = invalidate();
-    setSource(kind);
-    track("tool_used", { variant, mode: kind });
-    if (html.length > 2_000_000) { fail("local_size"); return; }
-    if (!/<[a-z][a-z0-9-]*(?:\s|\/?>)/i.test(html)) { fail("local_format"); return; }
-    setState("working");
-    setError(null);
-    setReport(null);
-    beginClock();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    const clock = window.setTimeout(() => controller.abort(), 45000);
-    try {
-      const res = await fetch("/api/analyze/url", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ html, variant, sourceUrl: sourceUrl.trim().slice(0, 300) }),
-        signal: controller.signal,
-      });
-      const payload = await res.json().catch(() => null);
-      if (version !== inputVersion.current) return;
-      if (!res.ok) {
-        fail(payload?.error && ERROR_CODES[payload.error] ? payload.error : "upstream_error");
-        return;
-      }
-      const next = payload?.report as Report | undefined;
-      if (!next?.rows?.length) { fail("generic"); return; }
-      finish(next);
-    } catch {
-      if (version === inputVersion.current) fail(controller.signal.aborted ? "timeout" : "network");
-    } finally {
-      window.clearTimeout(clock);
-      if (abortRef.current === controller) abortRef.current = null;
-    }
-  }, [invalidate, variant, beginClock, finish, fail]);
-
-  // One entry for sample/paste/file: the report variant goes to the backend,
-  // the other variants keep their in-tab analyzer.
+  // URL goes to the server endpoint.
   const runHtml = useCallback((kind: "sample" | "paste" | "file", html: string, sourceUrl: string) => {
-    if (variant === "report") void runServerHtml(kind, html, sourceUrl);
-    else runLocal(kind, html, sourceUrl);
-  }, [variant, runServerHtml, runLocal]);
+    runLocal(kind, html, sourceUrl);
+  }, [runLocal]);
 
-  const runUrl = useCallback(async () => {
+  const runUrl = useCallback(async (override?: string) => {
     const version = invalidate();
     setSource("url");
-    const problem = checkPublicUrl(url);
+    const problem = checkPublicUrl(override ?? url);
     if (problem) { fail(problem); return; }
     track("tool_used", { variant, mode: "url" });
-    const target = url.trim().startsWith("http") ? url.trim() : `https://${url.trim()}`;
+    const target = (override ?? url).trim();
     setState("working");
     setError(null);
     setReport(null);
@@ -307,20 +268,18 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
     setSavedNote("");
   }, [variant]);
 
+  const jtbdProps = { "data-jtbd-action": "analyze" } as const;
   const ready = mode === "url" ? url.trim().length > 0 : mode === "paste" ? paste.trim().length > 0 : Boolean(file);
-  const notReadyHint =
-    mode === "url" ? t.urlError : mode === "paste" ? t.urlError : "Choose a saved page file to read first.";
-  const fileName = mode === "file" && file ? file.name : mode === "url" ? url.trim() : paste.trim() ? "Pasted page" : "";
   const slug = report?.sourceUrl?.replace(/^https?:\/\//, "").replace(/[^\w.-]+/g, "-") || "report";
 
   return (
     <div data-variant={variant}>
-      <section id={id} className="ss-tool" data-operation="analyze" data-capability={variant === "report" ? "store-evidence-report" : "store-evidence"} data-state={state} data-error={state === "error" ? (error ? ERROR_CODES[error.code] ?? "upstream_error" : undefined) : undefined} aria-label={t.resultsLabel}>
+      <section id={id} className="ss-tool" data-operation="analyze" data-capability={{ report: "store-evidence-report", theme: "shopify-theme-detector", apps: "shopify-app-detector", checklist: "shopify-store-checker" }[variant]} data-state={state} data-error={state === "error" ? (error ? ERROR_CODES[error.code] ?? "upstream_error" : undefined) : undefined} aria-label={t.resultsLabel}>
         {/* Source mode: the ways a visitor brings a storefront in — URL,
             pasted HTML, a saved local file, or the built-in sample store. */}
-        <fieldset className="sa-modes" data-tool-input="source-mode" aria-label={t.urlLabel}>
-          {([["url", t.urlLabel], ["paste", t.pasteLabel], ["file", mode === "file" ? file?.name ?? "Local file" : "Local file"], ["sample", t.sampleLabel]] as const).map(
-            ([value, label]) => (
+        <fieldset className="sa-modes" data-tool-input="source-mode" aria-label="Input source">
+          {([["url", t.urlLabel, "URL"], ["paste", t.pasteLabel, "HTML"], ["file", "Local file", "File"]] as const).map(
+            ([value, label, shortLabel]) => (
               <label
                 key={value}
                 className={`sa-mode${source === value ? " is-active" : ""}`}
@@ -330,60 +289,77 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                   className="sa-visually-hidden"
                   name={`${id ?? variant}-source-mode`}
                   value={value}
+                  aria-label={label}
                   checked={source === value}
                   onChange={() => {
-                    if (value === "sample") {
-                      void runHtml("sample", SAMPLE_STORE_HTML, SAMPLE_STORE_URL);
-                    } else {
-                      invalidate();
-                      setMode(value);
-                    }
+                    invalidate();
+                    setMode(value);
                     setSource(value);
                   }}
                 />
-                {label}
+                <span className="sa-mode-full">{label}</span>
+                <span className="sa-mode-short">{shortLabel}</span>
               </label>
             ),
           )}
         </fieldset>
 
-        {mode === "url" ? (
-          <div className="sa-input">
+        {/* Preserve edits on mode changes without exposing inactive controls. */}
+          <div className="sa-input sa-url-panel" hidden={mode !== "url"}>
             <label className="sa-label" htmlFor={`${id ?? variant}-url`}>{t.urlLabel}</label>
             <div className="sa-url-row">
               <input
                 id={`${id ?? variant}-url`}
                 className="sa-input-field"
                 type="url"
+                data-tool-input="url"
                 inputMode="url"
                 autoComplete="url"
                 placeholder={t.urlPlaceholder}
                 value={url}
-                onChange={(e) => { invalidate(); setSource("url"); setUrl(e.target.value); }}
+                onChange={(e) => { invalidate(); setMode("url"); setSource("url"); setUrl(e.target.value); }}
                 onKeyDown={(e) => { if (e.key === "Enter" && ready && state !== "working") void runUrl(); }}
                 aria-invalid={state === "error" && (error?.code === "empty" || error?.code === "format" || error?.code === "scheme" || error?.code === "private")}
               />
               <PrimaryAction
+                {...(mode === "url" ? jtbdProps : {})}
                 className="sa-run"
                 aria-disabled={!ready || state === "working"}
                 aria-busy={state === "working"}
-                type="submit"
-                form={`${id ?? variant}-form`}
+                type="button"
                 onClick={() => {
-                  if (!ready) { resultRef.current?.closest(".ss-tool")?.querySelector<HTMLInputElement>(".sa-input-field")?.focus(); return; }
+                  if (!ready) { document.getElementById(`${id ?? variant}-url`)?.focus(); return; }
                   if (state === "working") return;
                   void runUrl();
                 }}
               >
-                {state === "working" ? t.runPending : t.runLabel}
+                {!ready ? "Enter a store URL" : state === "working" ? t.runPending : t.runLabel}
               </PrimaryAction>
             </div>
-            <p className="sa-hint">{ready ? t.urlHint : notReadyHint}</p>
+            <button
+              type="button"
+              className="sa-linklike sa-sample"
+              data-shipsite-sample="url"
+              data-demo-sample
+              onClick={() => { if (state === "working") return; invalidate(); setSource("url"); setMode("url"); setUrl(SAMPLE_PUBLIC_URL); void runUrl(SAMPLE_PUBLIC_URL); }}
+            >
+              {t.sampleUrlLabel}
+            </button>
+            <p className="sa-hint">{t.urlHint}</p>
           </div>
-        ) : null}
 
-        {mode === "paste" ? (
-          <form className="sa-input" id={`${id ?? variant}-form`} onSubmit={(e) => { e.preventDefault(); if (ready && state !== "working") runHtml("paste", paste, "pasted page"); }}>
+        <form
+          hidden={mode !== "paste"}
+          className="sa-input sa-paste-panel"
+          id={`${id ?? variant}-form`}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (state === "working") return;
+            if (mode !== "paste") return;
+            if (paste.trim()) { runHtml("paste", paste, "pasted page"); return; }
+            document.getElementById(`${id ?? variant}-paste`)?.focus();
+          }}
+        >
             <label className="sa-label" htmlFor={`${id ?? variant}-paste`}>Paste a page's HTML</label>
             <textarea
               onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && ready && state !== "working") runHtml("paste", paste, "pasted page"); }}
@@ -392,25 +368,32 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               rows={6}
               placeholder="<!doctype html> …"
               value={paste}
-              onChange={(e) => { invalidate(); setSource("paste"); setPaste(e.target.value); }}
+              data-tool-input="html"
+              onChange={(e) => { invalidate(); setMode("paste"); setSource("paste"); setPaste(e.target.value); }}
             />
             <PrimaryAction
+              {...(mode === "paste" ? jtbdProps : {})}
               className="sa-run"
               type="submit"
               form={`${id ?? variant}-form`}
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
-              onClick={() => { if (ready && state !== "working") runHtml("paste", paste, "pasted page"); }}
             >
-              {state === "working" ? t.runPending : t.runLabel}
+              {!ready ? "Paste page HTML first" : state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
-            <p className="sa-hint">Sent over HTTPS to our analyzer to read the public markup.</p>
+            <button
+              type="button"
+              className="sa-linklike sa-sample"
+              data-shipsite-sample="paste"
+              data-demo-sample
+              onClick={() => { if (state === "working") return; invalidate(); setMode("paste"); setSource("paste"); setPaste(SAMPLE_STORE_HTML); runHtml("paste", SAMPLE_STORE_HTML, SAMPLE_STORE_URL); }}
+            >
+              {t.samplePasteLabel ?? "Try the sample page"}
+            </button>
+            <p className="sa-hint">Analyzed in this tab. Your HTML stays on this device.</p>
           </form>
-        ) : null}
 
-        {/* Always mounted (hidden with `hidden`, which keeps it attached and in the DOM) so the file input is
-            reachable whatever mode is selected; only its panel is shown in "file" mode. */}
-        <div className="sa-input" hidden={mode !== "file"}>
+        <div className="sa-input sa-file-panel" hidden={mode !== "file"}>
             <Dropzone
               over={dragOver}
               file={
@@ -437,25 +420,22 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                   void pickFile(e.dataTransfer.files?.[0]);
                 }}
               >
-                <p>{fileName || "Drop a saved page (.html) here, or choose a file"}</p>
+                {!file ? <p>Drop a saved page (.html) here, or choose a file</p> : null}
                 {file ? <p className="sa-filemeta">{file.name} · {Math.max(1, Math.round(file.text.length / 1024))} KB</p> : null}
               </div>
             </Dropzone>
             <PrimaryAction
+              {...(mode === "file" ? jtbdProps : {})}
               className="sa-run"
               type="button"
               aria-disabled={!ready || state === "working"}
               aria-busy={state === "working"}
               onClick={() => { if (file && state !== "working") runHtml("file", file.text, file.name); }}
             >
-              {state === "working" ? t.runPending : t.runLabel}
+              {!ready ? "Choose an HTML file" : state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
+            <p className="sa-hint">Your file stays on this device.</p>
           </div>
-
-        {/* The one other action on the first screen: the built-in sample */}
-        <button type="button" className="sa-linklike sa-sample" data-demo-sample onClick={() => runHtml("sample", SAMPLE_STORE_HTML, SAMPLE_STORE_URL)}>
-          {t.sampleLabel}: {SAMPLE_STORE_NAME}
-        </button>
 
         {state === "working" ? (
           <div className="sa-working">

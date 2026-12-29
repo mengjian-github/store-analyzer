@@ -46,11 +46,18 @@ async function testToolPage(page, route) {
   const urlInput = await page.$("input[type='url']");
   record(`url-input-${route}`, Boolean(urlInput), urlInput ? "found" : "not found");
 
-  const sampleBtn = await page.$("button:has-text('Try a sample')");
+  // The URL sample is the approved server-mode case: it must reach /api/analyze/url.
+  let serverCalled = false;
+  const onReq = (request) => {
+    if (request.url().includes("/api/analyze/url")) serverCalled = true;
+  };
+  page.on("request", onReq);
+
+  const sampleBtn = await page.$("[data-shipsite-sample]");
   if (sampleBtn) {
     await sampleBtn.click();
     await page.waitForTimeout(500);
-    record(`sample-${route}`, true, "clicked");
+    record(`sample-${route}`, true, serverCalled ? "clicked (server)" : "clicked (local)");
   } else {
     record(`sample-${route}`, false, "not found");
   }
@@ -58,24 +65,38 @@ async function testToolPage(page, route) {
   const runBtn = await page.$("button[data-shipsite-primary]");
   if (runBtn) {
     await runBtn.click();
-    await page.waitForTimeout(3000);
+    await page.waitForSelector(".sa-table tr", { timeout: 20000 });
     record(`run-${route}`, true, "clicked");
   } else {
     record(`run-${route}`, false, "not found");
   }
 
-  const table = await page.$(".sa-table");
-  if (table) {
-    const rows = await page.$$eval(".sa-table tr", (trs) => trs.length);
-    record(`result-${route}`, rows > 0, `${rows} rows`);
-  } else {
-    record(`result-${route}`, false, "no table");
-  }
+  const rows = await page.$$eval(".sa-table tr", (trs) => trs.length);
+  record(`result-${route}`, rows > 0, `${rows} rows`);
 
   const exportJson = await page.$("button:has-text('Export JSON')");
   const exportCsv = await page.$("button:has-text('Export CSV')");
   record(`export-json-${route}`, Boolean(exportJson), exportJson ? "found" : "not found");
   record(`export-csv-${route}`, Boolean(exportCsv), exportCsv ? "found" : "not found");
+
+  for (const [label, magic] of [["Export JSON", "{"], ["Export CSV", ""]]) {
+    const btn = await page.$(`button:has-text('${label}')`);
+    if (!btn) continue;
+    try {
+      const [download] = await Promise.all([page.waitForEvent("download"), btn.click()]);
+      const path = await download.path();
+      const buf = readFileSync(path);
+      const head = buf.subarray(0, 40).toString("latin1");
+      const isJson = label === "Export JSON";
+      const ok = isJson ? head.trimStart().startsWith("{") : /^[a-zA-Z"'].+[,\n]/.test(head);
+      recordDownload(isJson ? "json" : "csv", ok && buf.length > 0, isJson ? "application/json" : "text/csv", buf.length, head.slice(0, 24));
+    } catch {
+      recordDownload(label.toLowerCase(), false, "", 0, "download failed");
+    }
+  }
+
+  page.off("request", onReq);
+  if (route === "/") record(`url-sample-server-${route}`, serverCalled, serverCalled ? "/api/analyze/url called" : "server route never called");
 
   await measureOverflow(page, route);
 }
@@ -152,6 +173,7 @@ async function runChromium(browser) {
   await testContactPage(page, "/contact/");
   await testPricingPage(page, "/pricing/");
 
+  await testLegalPage(page, "/methodology/");
   for (const route of ["/privacy/", "/terms/", "/shipping-returns/", "/cookies/", "/refund/"]) {
     await testLegalPage(page, route);
   }
@@ -183,6 +205,20 @@ async function runPhone(browser) {
     record("phone-run-visible", Boolean(box && box.y + box.height <= 844), box ? `bottom=${box.y + box.height}` : "not found");
   } else {
     record("phone-run-visible", false, "not found");
+  }
+
+  // The core job must complete on the phone too.
+  const phoneSample = await page.$("[data-shipsite-sample]");
+  if (phoneSample) {
+    await phoneSample.click();
+    await page.waitForTimeout(400);
+  }
+  if (runBtn) {
+    await runBtn.click();
+    await page.waitForSelector(".sa-table tr", { timeout: 20000 });
+    record("phone-result", true, "table rendered");
+  } else {
+    record("phone-result", false, "no run button");
   }
 
   await measureOverflow(page, "/ (phone)");

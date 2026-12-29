@@ -81,11 +81,11 @@ async function sessionOf(env, request) {
 // states the same numbers, and /api/pay/plan reports them per tier so QA can
 // diff the two.
 const TIERS = {
-  free: { label: "Free", priceMonthly: 0, period: "month", analysesPerMonth: 25, savedReports: 1, comparisonStores: 0 },
-  pro: { label: "Pro", priceMonthly: 9, period: "month", analysesPerMonth: 500, savedReports: 500, comparisonStores: 2 },
-  "pro-annual": { label: "Pro Annual", priceAnnual: 90, period: "year", analysesPerMonth: 500, savedReports: 500, comparisonStores: 2 },
-  studio: { label: "Studio", priceMonthly: 19, period: "month", analysesPerMonth: 2000, savedReports: 5000, comparisonStores: 10 },
-  "studio-annual": { label: "Studio Annual", priceAnnual: 190, period: "year", analysesPerMonth: 2000, savedReports: 5000, comparisonStores: 10 },
+  free: { label: "Free", priceMonthly: 0, period: "month", analysesPerMonth: 25, savedReports: 0, comparisonStores: 0, historyMonths: 0 },
+  pro: { label: "Pro", priceMonthly: 19, period: "month", analysesPerMonth: 500, savedReports: 100, comparisonStores: 5, historyMonths: 12 },
+  "pro-annual": { label: "Pro Annual", priceAnnual: 190, period: "year", analysesPerMonth: 500, savedReports: 100, comparisonStores: 5, historyMonths: 12 },
+  studio: { label: "Studio", priceMonthly: 39, period: "month", analysesPerMonth: 2000, savedReports: 500, comparisonStores: 25, historyMonths: 24 },
+  "studio-annual": { label: "Studio Annual", priceAnnual: 390, period: "year", analysesPerMonth: 2000, savedReports: 500, comparisonStores: 25, historyMonths: 24 },
 };
 
 // ---------- /api/analyze/url ----------
@@ -511,7 +511,17 @@ export async function handlePay(request, env, path, url) {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
     return handlePayRelay(request, env);
   }
-  if (path === "/api/pay/plan") return json({ tiers: TIERS, mode: mode ?? "setup", keysBound: Boolean(mode) });
+  if (path === "/api/pay/plan") {
+    const limits = (t) => ({ saved_reports: t.savedReports, compared_stores: t.comparisonStores, history_months: t.historyMonths });
+    const plan = (id, t) => ({ tier: id, name: t.label, price_usd: t.period === "year" ? t.priceAnnual : t.priceMonthly, period: t.period === "year" ? "year" : "month", limits: limits(t) });
+    return json({
+      tiers: TIERS,
+      plans: Object.entries(TIERS).map(([id, t]) => plan(id, t)),
+      default_plan: plan("free", TIERS.free),
+      mode: mode ?? "setup",
+      keysBound: Boolean(mode),
+    });
+  }
   // Plain facts about this site's payment wiring: whether checkout can run
   // (keysBound) and which mode the charging key is in, the project the
   // products belong to, and the price ids checkout charges with per tier.
@@ -542,7 +552,11 @@ export async function handlePay(request, env, path, url) {
       return json({ error: "stripe_not_connected" }, 503);
     }
     if (!await rateLimit(env, request, "checkout", 10)) return json({ error: "rate_limited" }, 429);
-    const tier = url.searchParams.get("plan") ?? url.searchParams.get("tier");
+    const rawTier = url.searchParams.get("plan") ?? url.searchParams.get("tier") ?? "";
+    const alias = { "pro_yearly": "pro-annual", "studio_yearly": "studio-annual" };
+    const requested = alias[rawTier] ?? rawTier;
+    const isAnnual = requested.endsWith("-annual") || url.searchParams.get("period") === "annual";
+    const tier = isAnnual ? requested.replace(/-annual$/, "") : requested;
     if (!TIERS[tier] || tier === "free") return json({ error: "unknown_plan" }, 400);
     const session = await sessionOf(env, request);
     if (!session) {
@@ -559,7 +573,6 @@ export async function handlePay(request, env, path, url) {
     if (!env.DB) return json({ error: "backend_unavailable" }, 503);
     // Create a Stripe Checkout session for the tier's price; the checkout
     // completes through Stripe's hosted page and /api/pay/webhook grants it.
-    const isAnnual = url.searchParams.get("period") === "annual";
     const period = isAnnual ? "year" : "month";
     const annualTier = TIERS[`${tier}-annual`];
     if (isAnnual && !annualTier) return json({ error: "unknown_plan" }, 400);
@@ -657,6 +670,40 @@ export async function handlePay(request, env, path, url) {
       if (isBrowserNavigation(request)) return redirect("/pricing/?checkout=signin&plan=");
       return json({ error: "sign_in_required" }, 409);
     }
+    // The signed-in buyer manages or cancels their subscription on the
+    // payment platform's own hosted billing portal, opened against the
+    // customer record this email paid with (created once when missing).
+    const origin = new URL(request.url).origin;
+    const email = String(session.email ?? "").trim();
+    const key = payKey(env, mode);
+    if (email && key) {
+      const auth = { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" };
+      const found = await fetch(`https://api.stripe.com/v1/customers?email=${encodeURIComponent(email)}&limit=1`, { headers: auth });
+      const foundData = await found.json().catch(() => null);
+      let customer = foundData?.data?.[0]?.id;
+      if (!customer) {
+        const created = await fetch("https://api.stripe.com/v1/customers", {
+          method: "POST",
+          headers: auth,
+          body: new URLSearchParams({ email, "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "" }).toString(),
+        });
+        const createdData = await created.json().catch(() => null);
+        customer = createdData?.id;
+      }
+      if (customer) {
+        const portal = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
+          method: "POST",
+          headers: auth,
+          body: new URLSearchParams({ customer, return_url: `${origin}/pricing/` }).toString(),
+        });
+        const portalData = await portal.json().catch(() => null);
+        if (portal.ok && portalData?.url) {
+          if (isBrowserNavigation(request)) return redirect(portalData.url);
+          return json({ url: portalData.url });
+        }
+      }
+    }
+    if (isBrowserNavigation(request)) return redirect("/pricing/?checkout=error&plan=");
     return json({ error: "portal_unavailable" }, 503);
   }
   return json({ error: "not_found" }, 404);

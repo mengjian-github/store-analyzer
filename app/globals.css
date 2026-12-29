@@ -99,8 +99,59 @@
 /* The modes are one group with clear vertical rhythm; the label sits above
    its control; the hint reads as guidance, the sample as the secondary. */
 .sa-modes {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--ss-related) var(--space-m);
 }
+/* Each mode is a real control: a visible pill with a drawn radio marker,
+   44px tall, active mode carrying the accent. */
+.sa-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 44px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: var(--radius-control, 8px);
+  cursor: pointer;
+  font-weight: 500;
+  background: transparent;
+}
+.sa-mode::before {
+  content: "";
+  inline-size: 15px;
+  block-size: 15px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, currentColor 55%, transparent);
+  flex: 0 0 auto;
+}
+.sa-mode:hover { border-color: color-mix(in srgb, currentColor 60%, transparent); }
+.sa-mode.is-active {
+  border-color: var(--sa-accent, #56bf92);
+  color: var(--text);
+}
+.sa-mode.is-active::before {
+  border-color: var(--sa-accent, #56bf92);
+  background: var(--sa-accent, #56bf92);
+}
+/* Text fields read as fields on desktop too: a visible edge, 48px tall. */
+.sa-input-field {
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: var(--radius-control, 8px);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  color: var(--text);
+  font: inherit;
+  box-sizing: border-box;
+}
+.sa-input-field:focus-visible {
+  outline: 2px solid var(--sa-accent, #56bf92);
+  outline-offset: 1px;
+  border-color: var(--sa-accent, #56bf92);
+}
+textarea.sa-input-field { padding: 0.7rem 0.9rem; }
 .sa-input > .sa-label {
   display: block;
   color: var(--text);
@@ -161,6 +212,26 @@ header.ss-header .ss-header-drawer summary {
 @media (max-width: 640px) {
   header.ss-header .ss-header-row > .ss-header-nav { display: none; }
   header.ss-header .ss-header-menu { display: block; }
+  /* Phone bar: full brand + menu + one-line sign-in; the duplicate Run link
+     folds into the drawer instead of crowding the brand. */
+  header.ss-header .ss-header-actions > a.ss-header-cta { display: none; }
+  header.ss-header .ss-header-actions {
+    display: flex !important;
+    align-items: center;
+    gap: 8px !important;
+    max-inline-size: none !important;
+    padding-block: 0 !important;
+  }
+  header.ss-header .ss-header-actions [data-shipsite-google-login],
+  header.ss-header .ss-header-actions [data-shipsite-retry-config] {
+    max-inline-size: var(--sa-account-width, none);
+    white-space: var(--sa-account-space, nowrap);
+    font-size: 12px !important;
+    padding: var(--sa-account-padding, 4px 10px);
+    min-height: var(--sa-account-height, 36px);
+    flex: 0 0 auto;
+  }
+  header.ss-header .ss-header-actions [data-shipsite-account] { flex: 0 0 auto; }
 }
 /* ── The sign-in-required notice the Worker redirects to ── */
 .ss-notice {
@@ -315,4 +386,172 @@ main .sa-result .sa-evidence li > * { min-width:0; }
   main .sa-result .sa-table tbody tr { display:grid; grid-template-columns:minmax(0,1fr); gap:.625rem; border-block-start:1px solid color-mix(in srgb,currentColor 30%,transparent); padding-block:1rem; }
   main .sa-result .sa-table tbody tr > :is(th,td) { display:block; min-inline-size:0; inline-size:100%; padding:0; border:0; }
   main .sa-result .sa-table tbody td[data-column]::before { content:attr(data-column); display:block; margin-block-end:.35rem; font-weight:600; }
+}
+
+/* ── The tool's local-file input, when another mode is active: it stays in the
+   DOM for keyboards and tests but rests quietly, one compact row ── */
+.sa-file-panel.is-idle {
+  padding: 8px 12px;
+  opacity: 0.72;
+}
+.sa-file-panel.is-idle .sa-drop {
+  min-height: 0;
+  padding: 8px 12px;
+  border-style: solid;
+  border-color: color-mix(in srgb, currentColor 18%, transparent);
+}
+.sa-file-panel.is-idle .sa-filemeta { display: none; }
+
+/* ── The paste panel, same contract as the file panel: mounted in every mode,
+   one compact row while another mode is active ── */
+.sa-paste-panel { display: grid; gap: 10px; }
+.sa-paste-panel.is-idle { padding: 8px 12px; opacity: 0.72; }
+.sa-paste-panel.is-idle .sa-paste { min-height: 0; height: 2.75rem; }
+.sa-paste-panel.is-idle .sa-hint { display: none; }
+
+/* Pricing page: three-tier grid with one monthly/annual switch. */
+.sa-pricing .ss-container { max-width: 1120px; }
+.sa-pricing-hero { padding: 36px 0 8px; }
+.sa-pricing-hero h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.14; margin: 0 0 12px; max-width: 22ch; }
+.sa-pricing-hero .sa-lead { max-width: 68ch; margin: 0; color: var(--sa-muted, #b9c2cf); }
+.sa-billing-toggle { display: inline-flex; gap: 6px; padding: 4px; border-radius: 10px; background: #1d222a; margin: 4px 0 24px; }
+.sa-billing-toggle button { min-height: 40px; padding: 8px 16px; border: 0; border-radius: 8px; background: transparent; color: #c7d0dc; font: inherit; cursor: pointer; }
+.sa-billing-toggle button:hover { color: #ffffff; background: #272e38; }
+.sa-billing-toggle button.is-active { background: #56bf92; color: #0b1712; font-weight: 600; }
+.sa-pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.sa-plan-card { background: #1a1f26; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; position: relative; }
+.sa-plan-card.is-featured { background: #1f2826; box-shadow: inset 0 0 0 2px #56bf92; }
+.sa-plan-card h3 { margin: 0 0 12px; font-size: 22px; }
+.sa-tier-badge { align-self: flex-start; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: #56bf92; color: #0b1712; margin-bottom: 10px; }
+.sa-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 10px; margin-bottom: 10px; }
+.sa-price-row strong { font-size: 40px; line-height: 1.1; font-variant-numeric: tabular-nums; color: #f3f5f7; }
+.sa-price-row s { font-size: 20px; color: #aab3c0; }
+.sa-price-note { font-size: 14px; color: #c7d0dc; }
+.sa-save-line { margin: 0 0 10px; font-weight: 600; color: #7ad7ab; font-size: 15px; }
+.sa-plan-copy { font-size: 15px; line-height: 1.55; color: #d3dae3; margin: 0 0 20px; }
+.sa-plan-actions { margin-top: auto; }
+.sa-plan-card .sa-checkout-btn { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; text-align: center; text-decoration: none; padding: 12px 16px; box-sizing: border-box; white-space: normal; line-height: 1.3; }
+.sa-plan-card a.sa-secondary.sa-checkout-btn { background: transparent; color: #e8ecf1; box-shadow: inset 0 0 0 1px #4a5563; }
+.sa-plan-card a.sa-secondary.sa-checkout-btn:hover { background: #252c36; }
+.sa-price-terms { font-size: 13px; line-height: 1.45; color: #b4bdc9; margin: 12px 0 0; }
+@media (max-width: 900px) { .sa-pricing-grid { grid-template-columns: 1fr; } }
+
+/* Evidence tool refinements: sr-only radio inputs, one tidy panel, high-contrast hints. */
+.sa-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+fieldset.sa-modes {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.sa-mode.is-active {
+  background: color-mix(in srgb, var(--sa-accent, #56bf92) 16%, transparent);
+  border-color: var(--sa-accent, #56bf92);
+}
+.sa-mode:has(input:focus-visible) {
+  outline: 2px solid var(--sa-accent, #56bf92);
+  outline-offset: 2px;
+}
+.sa-url-row > .ss-action { flex: 0 0 auto; }
+.sa-url-row > .ss-action > .sa-run { white-space: nowrap; }
+.sa-file-panel.is-idle { display: none !important; }
+.sa-file-panel:not(.is-idle) { display: grid; gap: 14px; margin-block: 0.25rem 0.75rem; }
+.sa-file-panel:not(.is-idle) .ss-drop {
+  padding: 28px 20px;
+  border: 2px dashed color-mix(in srgb, var(--sa-accent, #56bf92) 55%, transparent);
+  border-radius: var(--radius-control, 10px);
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+.sa-hint {
+  color: color-mix(in srgb, var(--text) 85%, transparent) !important;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin-block: 0.5rem 0;
+}
+.sa-linklike.sa-sample {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: 0.15rem 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-quiet) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.sa-linklike.sa-sample:hover { color: var(--text) !important; }
+@media (max-width: 640px) {
+  .sa-url-row > .ss-action { flex: 1 1 100%; }
+  .sa-url-row > .ss-action > .sa-run { inline-size: 100%; }
+}
+
+/* Doc/legal/methodology heads that sit directly under <main> clear the header
+   by 36px; h1 scale stays 30–44px (owner rule 30–32px phone, 40–46px desktop). */
+.sa-page > .sa-doc-head,
+main > .ss-page-head { padding-block-start: 36px; }
+.sa-doc-head h1, .ss-page-head h1 { font-size: clamp(30px, 3.05vw, 44px); line-height: 1.14; }
+
+/* Only the selected input, its action, and its example share the stage. */
+.ss-tool .sa-input[hidden], .sa-mode-short { display: none; }
+.ss-tool .sa-input:not([hidden]) { min-inline-size: 0; }
+.ss-tool .sa-input .sa-run[aria-disabled="true"] {
+  opacity: 1;
+  color: var(--text);
+  background: var(--surface-alt);
+  border-color: var(--line);
+  box-shadow: none;
+}
+.ss-tool .sa-filemeta { overflow-wrap: anywhere; }
+.ss-tool .sa-url-row { align-items: stretch; }
+.ss-tool .sa-url-row > .ss-action { margin: 0; }
+.ss-tool .sa-url-row > .ss-action > button { height: 100%; }
+@media (max-width: 680px) {
+  .ss-tool fieldset.sa-modes {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .ss-tool .sa-mode { min-inline-size: 0; padding: 6px 2px; gap: 5px; font-size: 14px; justify-content: center; }
+  .sa-mode .sa-mode-full { display: none; }
+  .sa-mode .sa-mode-short { display: inline; }
+  .ss-tool .sa-mode::before { inline-size: 9px; block-size: 9px; }
+  .ss-tool .sa-url-row { gap: 12px; }
+  .ss-tool .sa-run { inline-size: 100%; }
+}
+@media (max-width: 400px) {
+  header.ss-header .ss-header-actions :is([data-shipsite-google-login],[data-shipsite-retry-config]) {
+    --sa-account-width: 7rem;
+    --sa-account-space: normal;
+    text-wrap: balance;
+    line-height: 1.25;
+    --sa-account-padding: 5px 8px;
+    --sa-account-height: 44px;
+  }
+  header.ss-header .ss-brand-name { word-break: normal; overflow-wrap: normal; }
+}
+
+.ss-hero:has(.sa-modes) .ss-hero-intro:has(> p:only-child) {
+  text-align: center;
+  margin-inline: auto;
+}
+.ss-hero:has(.sa-modes) .ss-hero-intro > p:only-child {
+  max-inline-size: 78ch;
+  text-wrap: pretty;
+}
+@media (max-width: 680px) {
+  .ss-hero:has(.sa-modes) .ss-hero-intro:has(> p:only-child) { text-align: start; }
 }

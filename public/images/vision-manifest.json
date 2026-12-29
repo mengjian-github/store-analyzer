@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-28T17:53:29.877Z",
+  "assets": {
+    "/images/official/og-1.png": {
+      "path": "/images/official/og-1.png",
+      "width": 1200,
+      "height": 630,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Dark navy share image with a centered logo: yellow bracket shape beside three ascending white bars on a plain background, no other text or detail.",
+      "subjectTags": [
+        "logo",
+        "bar chart",
+        "bracket",
+        "dark background",
+        "store analyzer",
+        "minimalist"
+      ],
+      "composition": "logo-mark",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "entity-icon",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-28T17:53:29.877Z",
+      "sourceEtag": "8ce384887807d75bcb7921a730cd0931"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-28T17:53:29.877Z"
+  }
+}

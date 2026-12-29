@@ -1,77 +1,78 @@
 {
-  "title": "Store Analyzer Pricing — Pro and Studio Plans",
-  "description": "The evidence report is free without an account. Pro and Studio add saved report history, change diffs and multi-store comparison, from $1 for your first month.",
+  "title": "Store Analyzer Pricing — Free Reports, Pro and Studio Plans",
+  "description": "Store Analyzer pricing: free evidence reports with no account, Pro from $9 for the first month then $19/mo, and Studio at $39/mo for wider multi-store comparison.",
   "h1": "Store Analyzer pricing",
-  "heroText": "These plans are for people who compare stores regularly: merchants checking rivals, and designers and agencies rebuilding or researching themes. The free report always stays free. The paid plans keep your report history on your device, diff a store over time, and compare stores side by side.",
+  "heroText": "Pick a plan by how many reports you keep, how many stores you compare, and how far back you look. The free evidence report is the same analyzer a paid plan runs, and every finding carries the same label; the plans add saved history, change diff and multi-store comparison.",
   "ctas": [
     {
-      "label": "Start Pro — $1 first month",
+      "label": "Subscribe to Pro",
       "href": "/pricing/",
       "primary": true,
-      "action": "coming-soon",
+      "action": "checkout",
       "product": "pro",
       "provider": "stripe"
     },
     {
-      "label": "Start Studio — $1 first month",
+      "label": "Subscribe to Pro yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "coming-soon",
+      "action": "checkout",
+      "product": "pro_yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Subscribe to Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
       "product": "studio",
       "provider": "stripe"
     },
     {
-      "label": "Pro yearly",
+      "label": "Subscribe to Studio yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "coming-soon",
-      "product": "pro-yearly",
+      "action": "checkout",
+      "product": "studio_yearly",
       "provider": "stripe"
-    },
-    {
-      "label": "Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "coming-soon",
-      "product": "studio-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Use the free report",
-      "href": "/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "One plan per card, billed monthly or yearly.",
+      "body": "Three plans, one analyzer. The free report needs no account and no card.",
       "items": [
         {
-          "title": "Free",
-          "body": "The [full evidence report](/), the built-in sample, paste HTML, local comparison, and export to JSON or CSV. Anonymous, no sign-in, and no paid service runs on your behalf."
+          "title": "Free — $0",
+          "body": "An evidence report for any public store, every finding labeled. Nothing is saved between runs, so the saved-report and comparison limits the table sets are not part of this plan."
         },
         {
-          "title": "Pro — $1 first month, then $9/mo",
-          "body": "500 analyses per month, 500 saved reports, comparison stores: 2. Built for a merchant watching a couple of rival stores."
+          "title": "Pro — $19/mo · Recommended",
+          "body": "$9 for your first month, then $19/mo — new customers only. Your runs are saved, and two runs of the same store can be compared to show what changed."
         },
         {
-          "title": "Pro yearly",
-          "body": "$7.50/mo as the headline rate, save 17%, billed $90 yearly. The same 500 analyses, 500 saved reports and 2 comparison stores as the monthly plan, billed once a year."
+          "title": "Pro yearly — $190 a year",
+          "body": "The same Pro column billed once a year, for a merchant who already knows the handful of stores they track."
         },
         {
-          "title": "Studio — $1 first month, then $19/mo",
-          "body": "2000 analyses per month, 5000 saved reports, comparison stores: 10. Built for agencies and designers working across a client list."
+          "title": "Studio — $39/mo",
+          "body": "The Studio column, with the same change diff, for an agency or a team comparing a wider store set."
         },
         {
-          "title": "Studio yearly",
-          "body": "$15.83/mo as the headline rate, save 17%, billed $190 yearly. The same 2000 analyses, 5000 saved reports and 10 comparison stores, billed once a year."
+          "title": "Studio yearly — $390 a year",
+          "body": "The same Studio column billed once a year, for a team tracking stores across a year."
         }
-      ],
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Every plan runs the same analyzer and the same labels. The table is where the paid plans differ.",
       "table": {
-        "caption": "What separates the plans",
+        "caption": "Plan limits, one value per plan",
         "columns": [
+          "Feature or limit",
           "Free",
           "Pro",
           "Studio"
@@ -79,143 +80,158 @@
         "rows": [
           {
             "cells": [
-              "Analyses per month",
-              "Included with the free report",
-              "500",
-              "2000"
+              "Saved reports",
+              "not available",
+              "100",
+              "500"
             ],
             "status": "working",
-            "recordKey": "plan-analyses",
-            "observedAt": "2026-12-22"
+            "recordKey": "limit-saved-reports",
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://store-analyzer.com/pricing/"
           },
           {
             "cells": [
-              "Saved report history",
-              "—",
-              "500",
-              "5000"
+              "Compared stores",
+              "not available",
+              "5",
+              "25"
             ],
             "status": "working",
-            "recordKey": "plan-saved",
-            "observedAt": "2026-12-22"
+            "recordKey": "limit-compared-stores",
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://store-analyzer.com/pricing/"
           },
           {
             "cells": [
-              "Stores per comparison",
-              "—",
-              "2",
-              "10"
+              "History kept (days)",
+              "not available",
+              "365",
+              "730"
             ],
             "status": "working",
-            "recordKey": "plan-compare",
-            "observedAt": "2026-12-22"
+            "recordKey": "limit-history-days",
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://store-analyzer.com/pricing/"
           },
           {
             "cells": [
-              "Change diff between reports",
-              "—",
-              "Yes",
-              "Yes"
+              "Change diff between two runs",
+              "not available",
+              "included",
+              "included"
             ],
             "status": "working",
-            "recordKey": "plan-diff",
-            "observedAt": "2026-12-22"
+            "recordKey": "feature-change-diff",
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://store-analyzer.com/pricing/"
           },
           {
             "cells": [
-              "Export JSON and CSV",
-              "Yes",
-              "Yes",
-              "Yes"
+              "Evidence report, theme and app detection",
+              "included",
+              "included",
+              "included"
             ],
             "status": "working",
-            "recordKey": "plan-export",
-            "observedAt": "2026-12-22"
-          },
-          {
-            "cells": [
-              "Price",
-              "$0",
-              "$9/mo or $90/yr",
-              "$19/mo or $190/yr"
+            "recordKey": "feature-core-report",
+            "evidenceRefs": [
+              "ev_209"
             ],
-            "status": "working",
-            "recordKey": "plan-price",
-            "observedAt": "2026-12-22"
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://store-analyzer.com/"
           }
-        ],
-        "lastCheckedAt": "2026-12-22"
+        ]
       }
     },
     {
-      "id": "comparison",
-      "title": "Pro or Studio?",
-      "body": "Both paid plans carry the same features — saved history, change diff and multi-store comparison. They differ only in the caps in the table above: Studio is sized for a client list, Pro for one merchant's shortlist. Payments are handled by Stripe."
-    },
-    {
       "id": "faq",
-      "title": "Billing, cancelling and refunds",
-      "body": "The questions below cover what the cards and table leave out: what happens at renewal, how to cancel, and what happens to what you saved."
+      "title": "Billing questions",
+      "body": "The answers below state the terms that apply to each charge, and the [methodology page](/methodology/) explains how a report is built before you decide to pay for more of them."
     }
   ],
   "faq": [
     {
-      "question": "What happens after the $1 first month ends?",
-      "answer": "The intro price covers the first billing period only, for new customers. After that the plan renews at its regular monthly price, shown on the card before checkout. Cancel any time before the first month ends and nothing further is charged."
+      "question": "What am I charged, and how often?",
+      "answer": "A monthly plan charges at its monthly price today and again each month until you cancel. A yearly plan charges its yearly price once and renews each year. The figures are on the cards above; the period is the one you picked at checkout."
     },
     {
-      "question": "Can I switch between monthly and yearly billing?",
-      "answer": "Yes, at any time. Yearly plans carry the same allowances as their monthly twins, billed once a year instead of monthly. Cancelling stops the next renewal; it does not cut off the period you already paid for."
+      "question": "Is there a discount on the first month?",
+      "answer": "Pro has an intro offer: $9 for your first month, then $19/mo, for new customers only. Studio and both yearly plans are charged at their regular price."
     },
     {
       "question": "How do I cancel?",
-      "answer": "Sign in and open **Manage subscription** in the account menu at the top right of this page — it opens the billing portal where you cancel in one step. You can also write through the [contact page](/contact/). Cancelling keeps the plan active until the end of the period you paid for, then stops renewing. Your saved reports stay on your own device either way."
+      "answer": "Cancel in the billing portal of your signed-in account before the next renewal date. Saved reports, comparison and history stay until the end of the period you already paid for; after that the account falls back to the free tool."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "The $1 first month exists so you can try a plan before it renews. If a charge was made in error, or the service did not work as described, write to us through the [contact page](/contact/) with the email the plan is under and what went wrong. We review every request fairly and refund when it is fair — there is no fixed time window for asking."
+      "question": "Can I get a refund, and where are the details?",
+      "answer": "Refund rules, what to include in a request and the difference between a refund and a cancellation are on the [refund policy](/refund/) page. Send the request through the [contact page](/contact/) with the checkout email and plan name."
+    },
+    {
+      "question": "What if I buy a plan for a store I have not run yet?",
+      "answer": "Run the free report first. Currency detection, the theme and app findings and the price list are the same on a paid plan, so there is nothing to gain from paying before you have seen what the free report says about that store."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Store Analyzer Pro",
-        "description": "Saved report history, change diff and multi-store comparison for the Store Analyzer evidence reports.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Store Analyzer"
-        },
+        "@type": "BreadcrumbList",
+        "@id": "https://store-analyzer.com/pricing/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Store Analyzer",
+            "item": "https://store-analyzer.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://store-analyzer.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://store-analyzer.com/pricing/#product",
+        "name": "Store Analyzer",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://store-analyzer.com/pricing/",
         "offers": [
           {
             "@type": "Offer",
             "name": "Pro",
-            "price": "9.00",
+            "price": "19.00",
             "priceCurrency": "USD",
-            "description": "500 analyses per month, 500 saved reports, comparison stores: 2. $1 first month for new customers.",
+            "availability": "https://schema.org/InStock",
+            "url": "https://store-analyzer.com/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "190.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
             "url": "https://store-analyzer.com/pricing/"
           },
           {
             "@type": "Offer",
             "name": "Studio",
-            "price": "19.00",
+            "price": "39.00",
             "priceCurrency": "USD",
-            "description": "2000 analyses per month, 5000 saved reports, comparison stores: 10. $1 first month for new customers.",
+            "availability": "https://schema.org/InStock",
             "url": "https://store-analyzer.com/pricing/"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
+          },
           {
-            "@type": "Question",
-            "name": "How do I cancel?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel from your account settings or through the contact page. Cancelling keeps the plan active until the end of the period you paid for, then stops renewing."
-            }
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "390.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://store-analyzer.com/pricing/"
           }
         ]
       }

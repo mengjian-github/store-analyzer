@@ -1,157 +1,339 @@
 {
-  "title": "Free Shopify Store Checker — Store Analyzer",
-  "description": "Run a free Shopify store checker over any public storefront: platform, theme, app evidence, prices and currency, each finding labeled observed, likely or unknown.",
+  "title": "Free Shopify Store Checker — Read Any Storefront's Markup",
+  "description": "A free Shopify store checker: enter a public store URL or paste its HTML and see the platform, theme, app and price signals its markup ships, with the evidence snippet and a label beside each finding.",
   "h1": "Free Shopify Store Checker",
-  "heroText": "Paste a store's public URL and get an evidence report of what its markup actually shows: the platform, the theme name and version signals, app evidence, product prices and currency. Every finding is labeled observed, likely or unknown, with the snippet that supports it. Nothing is claimed about sales, traffic or a store's private catalog. Want one signal at a time? The [theme detector](/shopify-theme-detector/) and [app detector](/shopify-app-detector/) each focus on one.",
+  "heroText": "Enter a public store address or paste the page's HTML, and the Shopify store checker returns an evidence report of what the storefront markup actually shows: whether the page identifies Shopify, the theme name and version signals, the apps that leave public traces, and the product prices and currency found in structured data. Each finding arrives as observed, likely or unknown with the snippet that supports it, so you can check the claim yourself before you repeat it. The [methodology page](/methodology/) explains how the labels are graded.",
   "ctas": [
     {
       "label": "Check a store now",
-      "href": "#tool",
+      "href": "/shopify-store-checker/",
       "primary": true
     }
   ],
   "sections": [
     {
       "id": "tool",
-      "title": "Run the store checker",
-      "body": "The checker reads only what the store publishes to any visitor: the HTML of public pages, no accounts and nothing behind a login. You give it one thing — the store's address — and it returns the report below the tool. The [free store analyzer on the home page](/) and the [Shopify theme detector](/shopify-theme-detector/) show full reports before you point it at a real store.",
+      "title": "The checker",
+      "body": "Paste a public store address, or drop in a saved page when you already have the HTML. The checker reads that page's public storefront data and returns the report below."
+    },
+    {
+      "id": "how-it-reads",
+      "title": "How it reads a store",
+      "body": "A checker earns trust by showing its working, so every row carries the snippet it came from. Nothing is inferred where the markup is silent, and nothing is reported as fact unless the page states it.",
       "items": [
         {
           "title": "Platform",
-          "body": "Whether the storefront markup identifies Shopify, stated as observed when the evidence is in the page itself."
+          "body": "Shopify marks its storefronts in the page source, and the checker reports what it finds there as observed. A store on another cart platform comes back as not found, without a guess about what is running."
         },
         {
-          "title": "Theme",
-          "body": "The theme name and version signals the markup shows. A custom or unlisted theme is reported as unknown, not guessed."
+          "title": "Theme name and version",
+          "body": "Theme name, version and identifier come from the theme markers a rendered storefront carries. A custom or renamed theme has no marker to read, so it is reported as unknown."
         },
         {
           "title": "Apps",
-          "body": "App evidence from script tags, meta tags and linked app assets, so you can see which integrations a store runs in public."
+          "body": "Script tags, meta tags and linked app assets are matched against the public footprints integrations leave behind. A matched script is observed; a shared asset path that usually comes from a given integration is likely."
         },
         {
           "title": "Prices and currency",
-          "body": "Product prices and the currency, read from the structured data product pages publish, with how many product links supported the read."
+          "body": "Product prices come out of the structured product data a storefront publishes, not from reading pixels in the HTML. Currency is read from the same markup, so a formatted figure and its code are reported together."
         },
         {
           "title": "Sample coverage",
-          "body": "How many public pages the report could actually check, so a thin sample is never presented as a full picture."
+          "body": "The report states how many public pages it could actually read. One page read, one page of coverage, and the report says so instead of presenting the store as thoroughly sampled."
         }
       ]
     },
     {
-      "id": "how-it-works",
-      "title": "How the report is built",
-      "body": "Each row of the report carries its own label and its own evidence, so you can tell what the markup proves from what the checker infers. The three labels mean different things, and the difference matters when you quote a finding to a client or a team. The full grading rules, the evidence each label needs and the boundaries the checker does not cross are written out on the [methodology page](/methodology/).",
-      "steps": [
-        {
-          "title": "Observed",
-          "body": "The value came straight from the page: a theme marker in the markup, a price in structured data, a script tag naming an app. The report shows the snippet, so you can check it yourself."
-        },
-        {
-          "title": "Likely",
-          "body": "The page does not state the value, but public markers point to it strongly — for example app assets that a known integration serves. It is still a judgment, and the report says which snippet led to it."
-        },
-        {
-          "title": "Unknown",
-          "body": "No public evidence exists: a custom theme, a removed app, prices behind a region switch. The report leaves it unknown rather than filling the gap with a guess."
-        }
-      ]
-    },
-    {
-      "id": "examples",
-      "title": "What the report covers",
-      "body": "The checklist below is the whole of what one run covers. Each row is labeled on its own and sourced to the markup that produced it, and the finished report can be exported as JSON or CSV for your own notes.",
+      "id": "checklist",
+      "title": "What a report row says",
+      "body": "Each row is one question about the storefront, answered from the markup with a label and the evidence behind it.",
       "table": {
-        "caption": "The store checker's observable checklist",
+        "caption": "What a store check reports and how each row is labelled",
         "columns": [
           "Check",
-          "What it reads",
-          "Label it can earn"
+          "Read from",
+          "Possible label"
         ],
         "rows": [
           {
             "cells": [
               "Platform",
-              "Storefront markers that identify Shopify",
-              "observed / unknown"
+              "Shopify markers in the page source",
+              "Observed"
             ],
             "status": "working",
-            "recordKey": "check-platform"
+            "recordKey": "checker-platform",
+            "evidenceRefs": [
+              "ev_306"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://store-analyzer.com/shopify-store-checker/"
           },
           {
             "cells": [
-              "Theme name",
-              "Theme signals in public markup",
-              "observed / likely / unknown"
+              "Theme name and version",
+              "Theme markers and asset paths",
+              "Observed, likely, unknown"
             ],
             "status": "working",
-            "recordKey": "check-theme-name"
-          },
-          {
-            "cells": [
-              "Theme version",
-              "Version hints the theme leaves in the page",
-              "observed / unknown"
+            "recordKey": "checker-theme",
+            "evidenceRefs": [
+              "ev_306"
             ],
-            "status": "working",
-            "recordKey": "check-theme-version"
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://store-analyzer.com/shopify-store-checker/"
           },
           {
             "cells": [
               "Apps",
-              "Script tags, meta tags and linked app assets",
-              "observed / likely"
+              "Script tags, meta tags, linked app assets",
+              "Observed, likely"
             ],
             "status": "working",
-            "recordKey": "check-app-evidence"
+            "recordKey": "checker-apps",
+            "evidenceRefs": [
+              "ev_306"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://store-analyzer.com/shopify-store-checker/"
           },
           {
             "cells": [
               "Prices and currency",
-              "Structured product data on public pages",
-              "observed / unknown"
+              "Structured product data in the page",
+              "Observed"
             ],
             "status": "working",
-            "recordKey": "check-prices-currency"
+            "recordKey": "checker-prices",
+            "evidenceRefs": [
+              "ev_306"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://store-analyzer.com/shopify-store-checker/"
           },
           {
             "cells": [
-              "Coverage",
-              "How many public pages the sample reached",
-              "observed"
+              "Sample coverage",
+              "Public pages actually read",
+              "Observed count"
             ],
             "status": "working",
-            "recordKey": "check-coverage"
+            "recordKey": "checker-coverage",
+            "evidenceRefs": [
+              "ev_306"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://store-analyzer.com/shopify-store-checker/"
           }
         ],
-        "lastCheckedAt": "2026-12-22"
+        "lastCheckedAt": "2026-12-28"
       }
+    },
+    {
+      "id": "labels",
+      "title": "Observed, likely, unknown",
+      "body": "The three labels are a promise about how well the claim is backed. A row's label is decided by the evidence, never by how confident the page looks.",
+      "items": [
+        {
+          "title": "Observed",
+          "body": "The value is written in the page you asked about: a theme marker, a script tag, a price in the product data. Open the snippet and you see the same characters."
+        },
+        {
+          "title": "Likely",
+          "body": "The page does not state it outright, but markers that belong to one integration or theme point there. The snippet names what pointed, and you decide whether that is enough."
+        },
+        {
+          "title": "Unknown",
+          "body": "The markup is silent, the theme is custom, or a script was removed. Unknown is written instead of a guess, and it is the answer a careful audit is allowed to give."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What it will not tell you",
+      "body": "This is a reader of public storefront data, and its reach ends where the page source ends. It never claims sales, traffic, a private catalog or checkout data.",
+      "items": [
+        {
+          "title": "No revenue or traffic figures",
+          "body": "The checker does not estimate a store's sales or visits. Those numbers have to be inferred from outside data, and this report deliberately leaves that inference to you."
+        },
+        {
+          "title": "Silence is reported as unknown",
+          "body": "A custom theme, a removed app, a price behind a region switch: the checker writes unknown and moves on. Unknown is a finding, not a failure of the check."
+        },
+        {
+          "title": "Public pages only",
+          "body": "It reads what any visitor can load over a standard https address. Nothing behind a login, an admin, an unusual port or a private network is requested."
+        },
+        {
+          "title": "One page per check",
+          "body": "A check fetches the single page you name, limits how much of it is read, and does not crawl the rest of the store's catalog or probe hidden endpoints."
+        }
+      ]
+    },
+    {
+      "id": "one-signal-at-a-time",
+      "title": "One signal at a time",
+      "body": "The checker answers the full question in one pass. When you only need the theme, or only need the apps, a narrower page gives the same evidence with a tighter report.",
+      "items": [
+        {
+          "title": "Theme only",
+          "body": "The [Shopify theme detector](/shopify-theme-detector/) returns the theme name, version and identifier signals for a storefront on their own."
+        },
+        {
+          "title": "Apps only",
+          "body": "The [Shopify app detector](/shopify-app-detector/) lists the app evidence a storefront leaves in scripts, meta tags and linked assets."
+        },
+        {
+          "title": "The full report",
+          "body": "The [Store Analyzer home page](/) runs the same check with the built-in sample beside it, if you would rather see the shape of a report before pointing it at a real store."
+        }
+      ]
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Who uses a store check",
+      "body": "Most checks are run before a decision that costs money or a migration. The report is written for the person who has to defend that decision.",
+      "items": [
+        {
+          "title": "Agencies before a proposal",
+          "body": "Document the stack a store runs before you quote a rebuild, and attach the snippet each claim rests on so the client can verify it."
+        },
+        {
+          "title": "Designers and developers",
+          "body": "Confirm which theme and apps a storefront carries before you plan a redesign, so the rebuild budget covers the integrations already in use."
+        },
+        {
+          "title": "Merchants checking their own store",
+          "body": "Read your own storefront the way a stranger's browser sees it: the theme version your customers load, and the apps whose scripts still appear in the page."
+        }
+      ]
+    },
+    {
+      "id": "public-storefront-data",
+      "title": "What public storefront data can say",
+      "body": "A product price shown to search engines lives in Google's product structured data, which is why a price in the markup is a readable fact rather than a guess.",
+      "items": [
+        {
+          "title": "Price and availability",
+          "body": "A product page can state its price, currency and availability in markup a checker can read, as [Google's product snippet documentation](https://developers.google.com/search/docs/appearance/structured-data/product-snippet) describes. A store without that markup returns no price, and the report says so."
+        },
+        {
+          "title": "One currency per address",
+          "body": "Google asks that a product sold in several currencies have a distinct address per currency, so the currency a checker reads belongs to the page it read. A store that localises prices by region can therefore show different figures on the same product."
+        },
+        {
+          "title": "What is never in the markup",
+          "body": "No page carries a store's sales, its traffic or its customer data. A checker that returns those numbers is estimating them, whatever the label says."
+        }
+      ]
+    },
+    {
+      "id": "url-and-html",
+      "title": "Two ways to give it a page",
+      "body": "A check needs one public page, and there are two ways to hand it over. They read the same markup and return the same rows.",
+      "items": [
+        {
+          "title": "Give it a store address",
+          "body": "The checker fetches that one public page over https and reads the markup it gets back. Nothing else on the store is requested, which is why one check reports one page of coverage."
+        },
+        {
+          "title": "Paste the page source",
+          "body": "If a fetch is blocked or you are working from a saved copy, paste the HTML instead. The same rows come back from the same markup, with the same labels and snippets."
+        },
+        {
+          "title": "What the fetch will not do",
+          "body": "The checker does not run the page's scripts, does not render the page like a browser, and does not walk the store. If a value is rendered in by a script, the raw page may not contain it, and the row says unknown."
+        }
+      ]
+    },
+    {
+      "id": "worked-sample",
+      "title": "A worked check",
+      "body": "The built-in sample is a demonstration storefront with known markup, so you can see the report's shape without spending a check on a stranger's store.",
+      "steps": [
+        {
+          "title": "Run the sample",
+          "body": "The sample page identifies Shopify and a theme marker reading Dawn 4.2.1, with the theme identifier shown beside the name."
+        },
+        {
+          "title": "Read the app evidence",
+          "body": "Two integrations leave public traces in the sample markup, Klaviyo and Judge.me, and each one is listed with the script, meta tag or asset that led to it."
+        },
+        {
+          "title": "Read the prices",
+          "body": "Structured product data in the sample carries three prices in USD: 68.00, 24.00 and 18.50. The report shows the currency code and how many product links supported the read."
+        },
+        {
+          "title": "Check the coverage",
+          "body": "The sample's coverage line tells you how many pages were read. A real store that returns a thin coverage line is telling you to trust the report less."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When a check comes back empty",
+      "body": "Most empty reports come from the address rather than the store. Each message names what the checker refused and why.",
+      "items": [
+        {
+          "title": "The page could not be fetched",
+          "body": "A store behind a challenge, a slow host or a redirect to a private address returns no report. Try a different public page of the same store, or paste the HTML you saved from your own browser."
+        },
+        {
+          "title": "Nothing found on a page that looks like a store",
+          "body": "Check whether the address is the storefront or a landing page built elsewhere. A launch page on a different host will not carry the store's theme and product markup."
+        },
+        {
+          "title": "A price or currency read as unknown",
+          "body": "Some themes publish price markup only on product pages, not on the home page. Check a product address, and confirm the conversion the report used against the [methodology page](/methodology/)."
+        },
+        {
+          "title": "A check that returned a partial page",
+          "body": "Very large pages are read up to a fixed size. If the response was cut short, the report lists the rows it could read and says the coverage is partial rather than filling the rest in."
+        }
+      ]
+    },
+    {
+      "id": "export-and-share",
+      "title": "Export, compare, share",
+      "body": "A report you cannot take with you is a screenshot. The checker exports its own rows and keeps your comparisons on your device.",
+      "items": [
+        {
+          "title": "JSON and CSV export",
+          "body": "Every report exports as JSON for a pipeline or CSV for a spreadsheet, with the label and evidence snippet kept on each row."
+        },
+        {
+          "title": "Side-by-side comparison",
+          "body": "Two checks can sit side by side locally, so the difference between a store and its nearest competitor reads in one glance."
+        },
+        {
+          "title": "Saved history on a paid plan",
+          "body": "Reports are not stored for you on the free check. [See the plans](/pricing/) if you want saved reports, a change diff and multi-store comparison."
+        }
+      ]
+    },
+    {
+      "id": "check-now",
+      "title": "Check the store in front of you",
+      "body": "One public address, one report, and the snippet under every line. [See how the labels are graded](/methodology/) before you quote a row to a client."
     }
   ],
   "faq": [
     {
-      "question": "Does it show sales, traffic or revenue figures?",
-      "answer": "No. Those numbers live in a store's private data, and no public page publishes them. This report sticks to what the markup shows and never claims private sales, actual traffic or a full catalog. If a figure depends on a guess, it does not appear here."
+      "question": "Can the checker tell me how much a store sells?",
+      "answer": "No. Sales and traffic are not in a storefront's public markup, and the checker does not estimate them. It reports what the page states — platform, theme, apps, prices and currency — and leaves revenue out of the report rather than guessing at it."
     },
     {
-      "question": "Do I need an account or a paid plan to run a check?",
-      "answer": "No. The full report, the local comparison of two results and the JSON and CSV export are free and anonymous, with no sign-in. Paid plans on the [pricing page](/pricing/) add saved report history, change diffs over time and store comparison across shops — useful once checking becomes part of your weekly work."
+      "question": "Does it work on a myshopify.com address or a custom domain?",
+      "answer": "Either works if the address is public and served over https. A custom domain and a myshopify.com address can show different markup, because themes and markets are configured per domain. Check the address a customer actually lands on."
     },
     {
-      "question": "Why does a theme sometimes come back unknown?",
-      "answer": "Because the page itself gives nothing to read. Many stores run a custom theme or one that leaves no name in the markup, and no public evidence means no claim. The checker reports unknown instead of guessing, which is why its theme answers differ from a bare list of popular themes."
+      "question": "Can I check more than one store at once?",
+      "answer": "One check reads one page. If you need two reports side by side, run the check twice and use the local comparison; the checker does not crawl a catalog or queue a list of stores in one pass."
     },
     {
-      "question": "Is it safe to check a store I do not own?",
-      "answer": "Yes for anything a visitor can see. The checker requests public pages over HTTPS the same way a browser does, respects blocks and access restrictions, and never probes hidden endpoints or private areas. It reads markup; it does not execute scripts or interact with the store."
-    },
-    {
-      "question": "How is this different from the theme and app detector pages?",
-      "answer": "Those are single-signal tools: the theme detector reports only the theme, the app detector only the app evidence, and each is faster when that is all you need. This page runs the full checklist — platform, theme, apps, prices, currency and coverage — in one report."
-    },
-    {
-      "question": "Where does the app evidence come from?",
-      "answer": "From the store's own public pages: script tags, meta tags and links to app assets that the storefront serves. The same scripts are listed in Shopify's [App Store](https://apps.shopify.com/), which is what the integration makers publish. An app that runs only server-side, with no public traces, will not appear. When app evidence is the one signal you need, the [Shopify app detector](/shopify-app-detector/) checks just the app scripts, meta tags and linked assets on their own page."
+      "question": "Why does a store I know sells with a bigger catalog show just a few products?",
+      "answer": "A check reads the single page you gave it, and a storefront home page typically shows only a handful of products. The coverage line counts what was read. For a wider read, check a collection or product page address instead."
     }
   ],
   "schema": {
@@ -159,16 +341,13 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Store Analyzer",
+        "@id": "https://store-analyzer.com/shopify-store-checker/#app",
+        "name": "Store Analyzer Shopify Store Checker",
         "url": "https://store-analyzer.com/shopify-store-checker/",
-        "applicationCategory": "DeveloperApplication",
+        "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
-        "description": "Free Shopify store checker: reads a public storefront's markup and reports platform, theme, app evidence, prices and currency, each finding labeled observed, likely or unknown.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
+        "isAccessibleForFree": true,
+        "description": "A free Shopify store checker that reads a public storefront's markup and reports the platform, theme, app evidence, product prices and currency with a label and snippet per finding.",
         "publisher": {
           "@type": "Organization",
           "name": "Store Analyzer",
@@ -177,53 +356,62 @@
       },
       {
         "@type": "FAQPage",
+        "@id": "https://store-analyzer.com/shopify-store-checker/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does it show sales, traffic or revenue figures?",
+            "name": "Is the Shopify store checker free, and do I need an account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Those numbers live in a store's private data, and no public page publishes them. This report sticks to what the markup shows and never claims private sales, actual traffic or a full catalog."
+              "text": "Yes, the check is free and no account is needed. Point it at a public store address, paste the page HTML or run the built-in sample, and the report renders on the same page. You only sign in if you want saved reports and comparison history."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an account or a paid plan to run a check?",
+            "name": "Can the checker tell me how much a store sells?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The full report, the local comparison of two results and the JSON and CSV export are free and anonymous, with no sign-in. Paid plans add saved report history, change diffs over time and multi-store comparison."
+              "text": "No. Sales and traffic are not in a storefront's public markup, and the checker does not estimate them. It reports what the page states — platform, theme, apps, prices and currency — and leaves revenue out of the report rather than guessing at it."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does a theme sometimes come back unknown?",
+            "name": "Does it work on a myshopify.com address or a custom domain?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Because the page itself gives nothing to read. A custom theme or one that leaves no name in the markup yields no public evidence, and the checker reports unknown instead of guessing."
+              "text": "Either works if the address is public and served over https. A custom domain and a myshopify.com address can show different markup, because themes and markets are configured per domain. Check the address a customer actually lands on."
             }
           },
           {
             "@type": "Question",
-            "name": "Is it safe to check a store I do not own?",
+            "name": "Can I check more than one store at once?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes for anything a visitor can see. The checker requests public pages over HTTPS the way a browser does, respects blocks, and never probes hidden endpoints or private areas."
+              "text": "One check reads one page. If you need two reports side by side, run the check twice and use the local comparison; the checker does not crawl a catalog or queue a list of stores in one pass."
             }
           },
           {
             "@type": "Question",
-            "name": "How is this different from the theme and app detector pages?",
+            "name": "Why does a store I know sells with a bigger catalog show just a few products?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Those report one signal each — the theme, or the app evidence. This page runs the full checklist of platform, theme, apps, prices, currency and coverage in one report."
+              "text": "A check reads the single page you gave it, and a storefront home page typically shows only a handful of products. The coverage line counts what was read. For a wider read, check a collection or product page address instead."
             }
           },
           {
             "@type": "Question",
-            "name": "Where does the app evidence come from?",
+            "name": "What does 'likely' mean, and why not call it observed?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "From the store's own public pages: script tags, meta tags and links to app assets that the storefront serves."
+              "text": "Observed means the value is written in the page. Likely means the page does not state it, but public markers point to one integration or theme strongly enough to name it and show the snippet that led there. The full grading rules are on the methodology page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I see a report before pointing the checker at a store?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The built-in sample runs a demonstration storefront with known markup and returns a full report, labels and snippets included. Nothing about a real store is fetched until you enter a real address, and the sample stays selectable after you have run your own check."
             }
           }
         ]
