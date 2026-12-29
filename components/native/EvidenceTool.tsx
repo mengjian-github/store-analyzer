@@ -510,10 +510,10 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               </table>
             </div>
             <div className="sa-actions">
-              <button type="button" className="sa-secondary" onClick={() => download(`${slug}.json`, "application/json", reportToJson(report))}>
+              <button type="button" className="sa-secondary" onClick={() => { download(`${slug}.json`, "application/json", reportToJson(report)); track("export", { variant, format: "json" }); }}>
                 {t.downloadJson}
               </button>
-              <button type="button" className="sa-secondary" onClick={() => download(`${slug}.csv`, "text/csv", reportToCsv(report))}>
+              <button type="button" className="sa-secondary" onClick={() => { download(`${slug}.csv`, "text/csv", reportToCsv(report)); track("export", { variant, format: "csv" }); }}>
                 {t.downloadCsv}
               </button>
               <button type="button" className="sa-secondary" onClick={saveComparison}>{t.compareReplace}</button>

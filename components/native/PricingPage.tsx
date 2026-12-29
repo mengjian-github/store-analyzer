@@ -7,6 +7,7 @@ import type { PageContent, PageSection } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { CheckoutNotice } from "./CheckoutNotice";
 import { ContentSections } from "./SectionFlow";
+import { track } from "@/lib/shipsite-events";
 
 function renderCopy(value: string) {
   const text = String(value ?? "");
@@ -52,6 +53,7 @@ function CheckoutLink({
       data-shipsite-cta
       data-shipsite-moment="page"
       data-shipsite-offer={offer}
+      onClick={() => track("cta_click", { moment: "page", product, offer })}
     >
       {children}
     </a>
@@ -77,6 +79,9 @@ export default function PricingPage({ route, content, config }: PageProps) {
           <h1>{content.h1}</h1>
           <p className="sa-lead">{renderCopy(content.heroText)}</p>
           <CheckoutNotice />
+          <p className="sa-price-note sa-updated-line">
+            <time dateTime="2026-12-28">Pricing last updated 28 December 2026</time>
+          </p>
           <p className="sa-portal-line">
             <a href="/api/pay/portal" data-shipsite-billing-portal className="ss-button sa-portal-link">Manage or cancel your plan</a>
             <span>Opens the billing portal of your signed-in account.</span>
@@ -100,7 +105,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                 className={billing === "year" ? "is-active" : ""}
                 onClick={() => setBilling("year")}
               >
-                Annual save 17%
+                Annual · 17% off the regular monthly price
               </button>
             </div>
 
@@ -145,7 +150,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                     <strong>$15.83</strong>
                     <span className="sa-price-note">per month</span>
                   </div>
-                  <p className="sa-save-line">Save 17% · Billed $190 yearly</p>
+                  <p className="sa-save-line">Year one: save $28 — $190 vs $218 billed monthly ($9 intro month + 11 × $19)</p>
                   {proYearItem ? <p className="sa-plan-copy">{proYearItem.body}</p> : null}
                   <div className="sa-plan-actions">
                     <CheckoutLink
@@ -156,7 +161,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                       Get Pro annual — $190/year
                     </CheckoutLink>
                   </div>
-                  <p className="sa-price-terms">Billed $190 once a year instead of $228 monthly.</p>
+                  <p className="sa-price-terms">Billed $190 once a year. The 17% compares with the regular monthly price ($19/month, $228 over a year); with the first-month intro offer your first year on monthly billing is $218, so the annual plan saves $28 in year one.</p>
                 </div>
               </article>
 
@@ -184,7 +189,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                     <strong>$32.50</strong>
                     <span className="sa-price-note">per month</span>
                   </div>
-                  <p className="sa-save-line">Save 17% · Billed $390 yearly</p>
+                  <p className="sa-save-line">Save 17% · $390 a year vs $468 at the regular $39/month</p>
                   {studioYearItem ? <p className="sa-plan-copy">{studioYearItem.body}</p> : null}
                   <div className="sa-plan-actions">
                     <CheckoutLink
@@ -195,7 +200,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                       Start Studio annual — $390/year
                     </CheckoutLink>
                   </div>
-                  <p className="sa-price-terms">Billed $390 once a year instead of $468 monthly.</p>
+                  <p className="sa-price-terms">Billed $390 once a year — 17% less than twelve months at the regular $39/month ($468).</p>
                 </div>
               </article>
             </div>
