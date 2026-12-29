@@ -8,7 +8,7 @@
     {
       "id": "shipping",
       "title": "Shipping",
-      "body": "No physical goods are sold, so there is no shipping, delivery window or tracking number.",
+      "body": "No physical goods are sold, so there is no shipping, delivery window or tracking number. Every report is generated on demand from the URL or page you give the tool, and nothing is posted to an address.",
       "items": [
         {
           "title": "What you get at once",
@@ -16,14 +16,14 @@
         },
         {
           "title": "Export",
-          "body": "Reports export as JSON or CSV from the page that produced them."
+          "body": "Reports export as JSON or CSV from the page that produced them. The export files are yours to keep; the site does not email them or hold them for collection."
         }
       ]
     },
     {
       "id": "returns",
       "title": "Returns",
-      "body": "Returns apply to physical goods, so there is no return address or return form.",
+      "body": "Returns apply to physical goods, so there is no return address or return form. What stands in for one here is the plan itself: you can cancel when you want, and the questions a return would settle are answered as billing and refund questions.",
       "items": [
         {
           "title": "Plan problems",
@@ -36,6 +36,25 @@
         {
           "title": "No returns of data",
           "body": "A finished report is not collected back. Delete it from your account or discard the export file."
+        }
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": "Where the plan questions live",
+      "body": "Because nothing ships, the questions this heading usually answers — delivery times, return labels, exchanges — do not exist here. The ones that do exist are answered on their own pages.",
+      "items": [
+        {
+          "title": "Prices and plan limits",
+          "body": "What each plan includes and costs is on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "Cancelling and refunds",
+          "body": "Cancellation and the conditions for a refund are in the [refund policy](/refund/) and the [terms](/terms/)."
+        },
+        {
+          "title": "Anything else",
+          "body": "Write through the [contact page](/contact/); the same form covers billing, a wrong report row and account questions."
         }
       ]
     }

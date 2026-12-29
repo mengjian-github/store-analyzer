@@ -54,7 +54,7 @@
         },
         {
           "title": "Label each field",
-          "body": "Each field gets one of three labels — observed, likely or unknown — according to how directly the snippet states the value."
+          "body": "Each field gets one of three labels — observed, likely or unknown — according to how directly the snippet states the value. Likely means the signals agree but rest on a theme fingerprint; unknown means the page carries nothing to decide on."
         },
         {
           "title": "Show the snippet",
@@ -167,7 +167,7 @@
         },
         {
           "title": "Labels have a meaning",
-          "body": "Observed means the snippet states it outright. Likely means the signals agree but rest on a fingerprint. Unknown means the page carries nothing to decide on. [Read the full methodology](/methodology/) for how each label is assigned."
+          "body": "Observed means the snippet states the value outright, and the label never outruns its snippet. [Read the full methodology](/methodology/) for how each label is assigned."
         },
         {
           "title": "No private numbers",

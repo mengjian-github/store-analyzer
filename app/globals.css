@@ -139,7 +139,7 @@
   inline-size: 100%;
   min-block-size: 48px;
   padding: 0.5rem 0.9rem;
-  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
   border-radius: var(--radius-control, 8px);
   background: color-mix(in srgb, currentColor 6%, transparent);
   color: var(--text);
@@ -327,6 +327,15 @@ header.ss-header .ss-header-drawer summary {
 [data-shipsite-report] table.data-table th:first-child,
 table.data-table td:first-child {
   min-inline-size: 14rem;
+}
+
+/* Content tables (Checklist area, theme-detector fields): on narrow
+   screens keep the label column wide enough for its words and let the
+   table scroll inside .ss-scroll instead of squeezing the cells. */
+@media (max-width: 480px) {
+  main .ss-scroll > table:not(.data-table) {
+    min-inline-size: 32rem;
+  }
 }
 
 /* The legal pages are continuous reading. Keep each heading with the text it introduces. */
