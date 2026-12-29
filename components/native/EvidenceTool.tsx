@@ -347,8 +347,19 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
           </div>
         ) : null}
 
-        {mode === "paste" ? (
-          <form className="sa-input" id={`${id ?? variant}-form`} onSubmit={(e) => { e.preventDefault(); if (ready && state !== "working") runHtml("paste", paste, "pasted page"); }}>
+        {/* Always mounted so the paste textarea stays reachable whatever mode is
+            selected; it renders as one compact row when another mode is active. */}
+        <form
+          className={`sa-input sa-paste-panel${mode !== "paste" ? " is-idle" : ""}`}
+          id={`${id ?? variant}-form`}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (state === "working") return;
+            if (mode !== "paste") { invalidate(); setMode("paste"); setSource("paste"); }
+            if (paste.trim()) { runHtml("paste", paste, "pasted page"); return; }
+            document.getElementById(`${id ?? variant}-paste`)?.focus();
+          }}
+        >
             <label className="sa-label" htmlFor={`${id ?? variant}-paste`}>Paste a page's HTML</label>
             <textarea
               onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && ready && state !== "working") runHtml("paste", paste, "pasted page"); }}
@@ -358,22 +369,30 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
               placeholder="<!doctype html> …"
               value={paste}
               data-tool-input="html"
-              onChange={(e) => { invalidate(); setSource("paste"); setPaste(e.target.value); }}
+              onChange={(e) => { invalidate(); setMode("paste"); setSource("paste"); setPaste(e.target.value); }}
             />
             <PrimaryAction
               {...jtbdProps}
               className="sa-run"
               type="submit"
               form={`${id ?? variant}-form`}
-              aria-disabled={!ready || state === "working"}
+              aria-disabled={state === "working"}
               aria-busy={state === "working"}
-              onClick={() => { if (ready && state !== "working") runHtml("paste", paste, "pasted page"); }}
+              onClick={() => { if (mode !== "paste") { invalidate(); setMode("paste"); setSource("paste"); } if (!paste.trim()) document.getElementById(`${id ?? variant}-paste`)?.focus(); }}
             >
               {!ready ? "Paste page HTML first" : state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
+            <button
+              type="button"
+              className="sa-linklike sa-sample"
+              data-shipsite-sample="paste"
+              data-demo-sample
+              onClick={() => { if (state === "working") return; invalidate(); setMode("paste"); setSource("paste"); setPaste(SAMPLE_STORE_HTML); runHtml("paste", SAMPLE_STORE_HTML, SAMPLE_STORE_URL); }}
+            >
+              {t.samplePasteLabel ?? "Try the sample page"}
+            </button>
             <p className="sa-hint">Analyzed in this tab — the markup stays on your device.</p>
           </form>
-        ) : null}
 
         {/* Always mounted so the file input stays reachable whatever mode is
             selected; it renders as one compact row when another mode is active. */}

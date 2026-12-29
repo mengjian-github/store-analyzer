@@ -402,6 +402,13 @@ main .sa-result .sa-evidence li > * { min-width:0; }
 }
 .sa-file-panel.is-idle .sa-filemeta { display: none; }
 
+/* ── The paste panel, same contract as the file panel: mounted in every mode,
+   one compact row while another mode is active ── */
+.sa-paste-panel { display: grid; gap: 10px; }
+.sa-paste-panel.is-idle { padding: 8px 12px; opacity: 0.72; }
+.sa-paste-panel.is-idle .sa-paste { min-height: 0; height: 2.75rem; }
+.sa-paste-panel.is-idle .sa-hint { display: none; }
+
 /* Pricing page: three-tier grid with one monthly/annual switch. */
 .sa-pricing .ss-container { max-width: 1120px; }
 .sa-pricing-hero { padding: 36px 0 8px; }
