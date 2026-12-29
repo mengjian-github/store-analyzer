@@ -514,12 +514,16 @@ export async function handlePay(request, env, path, url) {
   if (path === "/api/pay/plan") {
     const limits = (t) => ({ saved_reports: t.savedReports, compared_stores: t.comparisonStores, history_months: t.historyMonths });
     const plan = (id, t) => ({ tier: id, name: t.label, price_usd: t.period === "year" ? t.priceAnnual : t.priceMonthly, period: t.period === "year" ? "year" : "month", limits: limits(t) });
+    // A visitor without a verified session sees only the free plan and the
+    // public payment facts; tier prices and private grants stay behind
+    // verification.
+    const session = await sessionOf(env, request);
+    const base = { default_plan: plan("free", TIERS.free), mode: mode ?? "setup", keysBound: Boolean(mode) };
+    if (!session) return json(base);
     return json({
+      ...base,
       tiers: TIERS,
       plans: Object.entries(TIERS).map(([id, t]) => plan(id, t)),
-      default_plan: plan("free", TIERS.free),
-      mode: mode ?? "setup",
-      keysBound: Boolean(mode),
     });
   }
   // Plain facts about this site's payment wiring: whether checkout can run

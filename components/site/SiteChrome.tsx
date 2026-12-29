@@ -31,7 +31,11 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
     </Link>
   ));
   return (
-    <KitHeader
+    <>
+      <a className="ss-skip-link" href="#main">
+        {t.skipToContent ?? "Skip to main content"}
+      </a>
+      <KitHeader
       brand={<Brand name={config.brandName} logo={config.brandLogo} href="/" />}
       links={links}
       actions={
@@ -44,6 +48,7 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
       }
       menuLabel={t.menu}
     />
+    </>
   );
 }
 

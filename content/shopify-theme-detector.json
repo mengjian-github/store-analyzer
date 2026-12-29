@@ -1,8 +1,8 @@
 {
-  "title": "Free Theme Name and Version Check | Store Analyzer",
+  "title": "Shopify Theme Detector: Free Theme Name and Version Check | Store Analyzer",
   "description": "Free Shopify theme detector: enter a public store URL and see the theme name, its base theme and version, each finding labeled observed, likely or unknown with the markup snippet behind it.",
   "h1": "Shopify Theme Detector",
-  "heroText": "Store Analyzer's Shopify theme detector reads a public storefront's markup and reports the theme name, the base theme it was built from, and the theme version, each finding labeled observed, likely or unknown and shown with the snippet that supports it. It is free, needs no account, and runs on the URL you paste; if the URL cannot be fetched you can paste the page HTML or run the built-in sample instead. Nothing here claims a store's sales, traffic or full catalog — the report covers what the public markup shows.",
+  "heroText": "Store Analyzer's Shopify theme detector reads a public storefront's markup and reports the theme name, the base theme it was built from, and the theme version, each finding labeled observed, likely or unknown and shown with the snippet that supports it. It is free, needs no account, and runs on the URL you paste; if the URL cannot be fetched you can paste the page HTML or run the built-in sample instead.",
   "ctas": [
     {
       "label": "Check this store's theme",
@@ -54,7 +54,7 @@
         },
         {
           "title": "Label each field",
-          "body": "A field is observed when the snippet shows it outright; likely when the signals agree but rest on a theme fingerprint; unknown when nothing in the page supports it."
+          "body": "Each field gets one of three labels — observed, likely or unknown — according to how directly the snippet states the value."
         },
         {
           "title": "Show the snippet",
