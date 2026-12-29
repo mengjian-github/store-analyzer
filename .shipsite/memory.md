@@ -20,11 +20,11 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-29 · QA keeps finding: route-1:jtbd-e2e-failed:analyze:store-evidence-report:server_spec_never_called_its_route: this spec runs on the site's own backend, yet every sample produced a result without one request to the site's / — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_14b36f24-d25)
 - 2026-12-28 · QA keeps finding: site-outcome:checkout-manage-missing: the site sells a subscription and its pricing page offers no way to manage or cancel it, on the page or in its menus (a control marked data-shipsite-billing-portal  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_0481f30f-a16-infra-qa)
 - 2026-12-28 · QA keeps finding: real-use-run:store-evidence-report: no file input for Local HTML file (data-tool-input="html-file"), in Chromium — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_0481f30f-a16-infra-qa)
 - 2026-12-28 · 本设计阶段无法出图：render_draft 报 owner_browser_unavailable(cloud_browser_held)，首页首屏草稿（idle/ready/working/result 四态，两处外域片段已改为样例域）已保存但未渲染。 — why: 站长未开放本月 Cloudflare 浏览器额度，平台提示本阶段只继续 check_design／look_at_reference；草稿完整，浏览器恢复后可直接渲染。 (from run_a54a8803-c04-design)
 - 2026-12-28 · QA keeps finding: route-1:jtbd-e2e-failed:analyze:store-evidence-report:tool-spec-url-sample-missing: Supply one approved public HTTPS URL success case for the server mode. Keep local examples, paste and files offline an — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_0e7b5848-a59-infra-qa)
-- 2026-12-27 · QA keeps finding: route-1:jtbd-e2e-failed:analyze:store-evidence-report:server_spec_never_called_its_route: this spec runs on the site's own backend, yet every sample produced a result without one request to the site's / — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_df6fff1d-ae9-infra-qa)
 
 ## Lessons
 - 2026-12-28 · check_design 的 components finding 只认设计文档正文（prose）里的组件说明一节，不认 variant_defaults、visual_recipe.css 或顶层 components 字段；正文需逐项写明 primary／secondary／not-ready／upload area／text input／select／slider 及状态。 — why: Store Analyzer 设计阶段连查三次仍报 components，把英文控件关键词写进 prose 的「组件」一节后立即 passes。 (from run_a54a8803-c04-design)
