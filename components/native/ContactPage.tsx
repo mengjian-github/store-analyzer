@@ -7,6 +7,7 @@ import type { PageProps } from "./page-props";
 
 export default function ContactPage({ route, content, config }: PageProps) {
   const t = uiStringsFor(config.language);
+  const lastUpdated = route?.lastModified ?? "2026-12-28";
   return (
     <>
       <SiteHeader config={config} route={route} />
@@ -19,6 +20,9 @@ export default function ContactPage({ route, content, config }: PageProps) {
           <ContactForm />
         </Section>
         <ContentSections content={content} />
+        <p className="ss-caption-note ss-container">
+          Last updated <time dateTime={lastUpdated}>{lastUpdated}</time>
+        </p>
       </main>
       <SiteFooter config={config} />
     </>
