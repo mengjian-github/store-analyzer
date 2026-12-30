@@ -1,0 +1,216 @@
+{
+  "title": "Shopify Markup Check: Problems and Recovery | Store Analyzer",
+  "description": "See which problems a public Shopify markup check can settle, what each label means, and how to recover from a refused address or a robots.txt disallow.",
+  "h1": "Public Shopify markup check: what it can settle, and how to recover when it fails",
+  "heroText": "A Shopify markup check reads public HTTPS storefront markup only. It works from the response a storefront serves to an ordinary request, and it shows the snippet behind each row so you can verify the reading. This page covers the questions that fit inside that boundary, the places a run can stop, and the recovery path for each one before you take the result to a client.",
+  "ctas": [
+    {
+      "label": "Run a free store check",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Open the theme detector",
+      "href": "/shopify-theme-detector/"
+    },
+    {
+      "label": "Read the methodology",
+      "href": "/methodology/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-check-settles",
+      "title": "What a public markup check can settle",
+      "body": "The reading boundary is public HTTPS storefront markup: the page response a storefront serves to an ordinary request. Inside that boundary, a Shopify markup check can settle five practical questions. Every row that answers them carries Observed, Likely or Unknown, and the snippet beside the row is the evidence to read before you quote it. Observed means the markup states the finding. Likely means the markup points at the product or service without naming it outright. Unknown means the fetched response held no evidence for that finding. The list below is the scope; anything outside it is covered in the limits section.",
+      "items": [
+        {
+          "title": "Platform",
+          "body": "Observed when theme or storefront meta tags, or Shopify script and asset hosts, identify the platform. Likely when only shared asset paths point to it. Unknown when the response carries none of those signals. The report quotes the attribute or URL it matched so the row can be checked against the source, not accepted on trust."
+        },
+        {
+          "title": "Theme name and version signals",
+          "body": "Observed when the theme's own meta tag names a theme and a version. Likely when a theme name appears only inside an asset path. Unknown when the fetched response contains no theme signal. A missing theme tag becomes Unknown rather than a guessed theme name."
+        },
+        {
+          "title": "Public app evidence",
+          "body": "Observed when a script or linked asset is served from an app vendor's own host. Likely when a shared host points at an app without naming it. Unknown when the response shows no app evidence. The report states the evidence it found; it does not claim what the app does on the page."
+        },
+        {
+          "title": "Prices and currency",
+          "body": "Observed from structured product data, with the currency meta tag as a fallback. Unknown where no price or currency signal was served. The report quotes the value it read so the row can be compared with the source."
+        },
+        {
+          "title": "Product links the sample covered",
+          "body": "Observed as the count of product links the sample followed, alongside how many prices were read. The figure describes the sample's coverage, not the whole catalog, and the report never presents it as a store total."
+        }
+      ]
+    },
+    {
+      "id": "what-stays-unknown",
+      "title": "What stays Unknown by design",
+      "body": "Some questions sit outside the response altogether. A public Shopify markup check cannot see orders, revenue, visitors, or apps that the fetched markup never mentions. Those rows remain Unknown, and the report does not imply analytics access, admin access, or a hidden view of the store. Treat a missing private metric as out of scope rather than as a zero.",
+      "items": [
+        {
+          "title": "Orders and revenue",
+          "body": "These live in the store's own admin, not in public markup. No fetch used here can reach them, so no label is assigned and no estimate is made from indirect signs."
+        },
+        {
+          "title": "Visitors and traffic",
+          "body": "Visitor counts are not part of the storefront response. A report cannot confirm traffic volume, and a quiet or busy storefront page tells you nothing reliable about it."
+        },
+        {
+          "title": "Apps absent from the fetched markup",
+          "body": "An app injected after the first response, or one whose evidence is not in the fetched markup, stays Unknown. The report records what the response showed; it does not complete the list by assumption."
+        },
+        {
+          "title": "No analytics or admin view",
+          "body": "The check does not present itself as a dashboard, does not open admin screens and does not ask for credentials. Its claims stay inside the public response it read."
+        }
+      ]
+    },
+    {
+      "id": "three-starts",
+      "title": "Three ways to start, with no login",
+      "body": "There are three starts, and none of them asks you to create an account. Choose the input path that matches what you already have. Each start leads to the same Shopify markup check output and the same labels; only the source of the response changes.",
+      "items": [
+        {
+          "title": "Public store URL",
+          "body": "Enter a public storefront address. The server fetches it once and reads the returned markup. This is the direct route when you have a live URL and the page is publicly reachable."
+        },
+        {
+          "title": "Pasted HTML",
+          "body": "Paste page source into the pasted-HTML start and the analysis runs in your browser. Use a copy the merchant may share, and keep the source as complete as you received it so rows are not lost to a partial paste."
+        },
+        {
+          "title": "Built-in sample",
+          "body": "The built-in sample is analyzed in the browser and gives a fixed result, so you can compare a report with a known input. It is also the editable example on this page for checking label behaviour."
+        }
+      ]
+    },
+    {
+      "id": "refused-address",
+      "title": "If the address is refused",
+      "body": "A refused address is a boundary check, not a statement about the shop. The fetcher refuses an address that is private, local, carries credentials, or is not HTTPS. When that happens, no page was read and there are no rows to interpret. Recover by giving the public HTTPS storefront address, or by switching to the pasted-HTML start with source the merchant may share.",
+      "items": [
+        {
+          "title": "Use the public HTTPS storefront address",
+          "body": "Check that the address begins with HTTPS and points at the storefront the shop publishes. Remove any username, password or credential-like part of the URL before trying again, and do not replace a public host with a private or local one."
+        },
+        {
+          "title": "Switch to pasted HTML",
+          "body": "If the public address is not available to you, paste page source into the pasted-HTML start. That keeps the same report structure while avoiding a fetch the tool is not allowed to make."
+        }
+      ]
+    },
+    {
+      "id": "robots-disallow",
+      "title": "If robots.txt disallows the path",
+      "body": "When a Shopify markup check meets a robots.txt disallow, it skips that path and does not substitute another one behind your back. The run may stop before a page response is read, so no finding should be inferred from the empty result. Recovery is to use a path the file allows, or to paste HTML the merchant may share. The robots rule applies to the requested path; it is not a verdict on the theme, apps or prices.",
+      "items": [
+        {
+          "title": "Use a path the file allows",
+          "body": "Choose a public storefront path that robots.txt does not disallow, then run the check again. The report will describe only what that allowed response contains."
+        },
+        {
+          "title": "Use merchant-shared HTML",
+          "body": "When no allowed path gives you the page you need, ask for an HTML copy the merchant may share and use the pasted-HTML start. That is a different input path, not a way around the crawl rule."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: the built-in sample, end to end",
+      "body": "The built-in sample is a fixed storefront shipped with the tool. It gives the same result each time, which makes it the editable example for a Shopify markup check: compare the report against the source, then change one line and see the row move. Start from the [free store check](/) and choose the built-in sample, or copy the sample source into the pasted-HTML start if you want an editable copy in the browser.",
+      "items": [
+        {
+          "title": "Input",
+          "body": "Built-in sample, analyzed in the browser. For the editable variant, copy the sample's page source into the pasted-HTML start and remove one of the app script tags in your copy. The edit is made in your pasted source, not in the fixed sample."
+        },
+        {
+          "title": "Checked output",
+          "body": "Platform is Observed as Shopify. Theme is Observed as Dawn 4.2.1 with theme id 133845456913 beside the meta tag that names it. Public apps are Observed as Klaviyo and Judge.me, each quoted from its script URL. Prices and currency are Observed as three USD prices read from structured product data. The coverage line reports the product-link count the sample followed."
+        },
+        {
+          "title": "Verification difference",
+          "body": "Before the edit, both app lines are present. After you remove one script tag from the pasted copy, the matching app line changes from Observed to Unknown; the other app, theme and price lines stay as they were. If a different row changes, compare the pasted source with the sample before drawing a conclusion."
+        },
+        {
+          "title": "Limitations",
+          "body": "The sample verifies the reading and the label behaviour. It does not describe a live shop, does not prove what an app does on the page, and does not turn the product-link count into a catalog total. A live run is a snapshot of the response at fetch time."
+        },
+        {
+          "title": "Troubleshooting",
+          "body": "If the output differs from the checked output, run the built-in sample again to confirm the baseline, then check that the pasted HTML is the sample's complete page source and that the tag you removed is the one you meant to remove. If a live address was refused or disallowed, use the recovery paths above rather than editing the URL to look private or nonstandard."
+        }
+      ]
+    },
+    {
+      "id": "unknown-evidence",
+      "title": "What Unknown really means",
+      "body": "When a Shopify markup check returns Unknown, the fetched response held no evidence for that finding. It is not proof that the shop removed a theme or uninstalled an app. Read the snippet beside the row first, then look at the source area it came from before you write a client note. For a theme that lands Unknown, the next check is the [theme detector](/shopify-theme-detector/), which focuses on theme name and version signals.",
+      "items": [
+        {
+          "title": "Read the snippet",
+          "body": "The snippet shows what the response did and did not contain. Phrase the finding as 'no public evidence in this fetch' rather than 'not installed', and keep the label beside that sentence when you quote it."
+        },
+        {
+          "title": "Use the theme-only follow-up",
+          "body": "When the theme is the only line you need, open the [theme detector](/shopify-theme-detector/) for a focused check. It uses the same public evidence boundary rather than a broader claim."
+        }
+      ]
+    },
+    {
+      "id": "coverage-and-export",
+      "title": "Coverage and exporting the report",
+      "body": "The coverage figure is a sample of product links, not the whole catalog. A store with many products returns a count of links the sample followed and prices read; do not present that as inventory or as a total product count. When the report is finished, a Shopify markup check exports as JSON or CSV so the labels, snippets and coverage line travel with the evidence.",
+      "items": [
+        {
+          "title": "How to describe coverage",
+          "body": "Say 'product links sampled' and keep the figure attached to its label. That keeps a proposal sentence honest when the catalog is larger than the sample."
+        },
+        {
+          "title": "How to use the export",
+          "body": "JSON carries structured fields for a tool or a filing step. CSV gives a flat sheet for a proposal appendix. Both carry the finished report; the export is not a second scan."
+        }
+      ]
+    },
+    {
+      "id": "next-checks",
+      "title": "Next checks and related pages",
+      "body": "Use the page that matches the next decision. These are the existing entry points, not alternate versions of this guide.",
+      "items": [
+        {
+          "title": "Run a store again",
+          "body": "Return to the [free store check](/) when you have a public HTTPS address or a pasted page source ready."
+        },
+        {
+          "title": "Check the method",
+          "body": "The [methodology](/methodology/) explains the labels, fetch rules and limits behind every row in this report."
+        },
+        {
+          "title": "Theme-only check",
+          "body": "Open the [theme detector](/shopify-theme-detector/) when theme name and version signals are the finding you need."
+        },
+        {
+          "title": "App-only check",
+          "body": "Open the [app detector](/shopify-app-detector/) when public app evidence is the question."
+        },
+        {
+          "title": "Store checklist",
+          "body": "Use the [store checker](/shopify-store-checker/) when you want the checklist view across the same evidence."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if my browser shows scripts the report does not mention?",
+      "answer": "The Shopify markup check does not execute page scripts and reads the fetched markup. A script loaded only after a browser session starts may not appear in that response. Read the quoted snippet first, and if the merchant may share the page source, use the pasted-HTML start to analyze that copy."
+    },
+    {
+      "question": "Which page should I open if I only need one finding?",
+      "answer": "Use the [theme detector](/shopify-theme-detector/) for theme name and version signals, the [app detector](/shopify-app-detector/) for public app evidence, or the [store checker](/shopify-store-checker/) for the checklist view. Return to the [free store check](/) for a fresh full report."
+    }
+  ]
+}

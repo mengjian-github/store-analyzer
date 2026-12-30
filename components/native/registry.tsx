@@ -16,6 +16,7 @@ import ShopifyStoreCheckerPage from "./ShopifyStoreCheckerPage";
 import ShopifyThemeDetectorPage from "./ShopifyThemeDetectorPage";
 import TermsPage from "./TermsPage";
 import MethodologyPage from "./MethodologyPage";
+import ProblemsPage from "./ProblemsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -40,5 +41,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/shopify-theme-detector/": ShopifyThemeDetectorPage,
   "/terms/": TermsPage,
   "/methodology/": MethodologyPage,
+  "/problems/": ProblemsPage,
 };
 

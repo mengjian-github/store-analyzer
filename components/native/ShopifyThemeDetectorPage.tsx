@@ -1,6 +1,6 @@
 // /shopify-theme-detector/ — Shopify Theme Detector: which theme a store runs.
 
-import { HeroTool } from "@/components/Layout";
+import { HeroTool, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { EvidenceTool } from "./EvidenceTool";
@@ -19,6 +19,13 @@ export default function ShopifyThemeDetectorPage({ route, content, config }: Pag
           <EvidenceTool variant="theme" t={t} id="theme-tool-panel" />
         </HeroTool>
         <ContentSections content={content} />
+        <Section id="check-problems" title="When a check fails">
+          <p>
+            Refused address, robots.txt disallow or an Unknown row? The{" "}
+            <a href="/problems/" data-prose-link="">problems and recovery guide</a>{" "}
+            explains each outcome and the next step.
+          </p>
+        </Section>
         <ToolClosing
           href="#theme-tool"
           title="Detect another store's theme"

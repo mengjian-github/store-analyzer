@@ -1,6 +1,6 @@
 // /shopify-app-detector/ — Shopify App Detector: which apps a store loads.
 
-import { HeroTool } from "@/components/Layout";
+import { HeroTool, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { EvidenceTool } from "./EvidenceTool";
@@ -19,6 +19,13 @@ export default function ShopifyAppDetectorPage({ route, content, config }: PageP
           <EvidenceTool variant="apps" t={t} id="apps-tool-panel" />
         </HeroTool>
         <ContentSections content={content} />
+        <Section id="check-problems" title="When a check fails">
+          <p>
+            Refused address, robots.txt disallow or an Unknown row? The{" "}
+            <a href="/problems/" data-prose-link="">problems and recovery guide</a>{" "}
+            explains each outcome and the next step.
+          </p>
+        </Section>
         <ToolClosing
           href="#apps-tool"
           title="Run the next store through the detector"

@@ -352,12 +352,27 @@
       "copyContractRef": "copy:2bcd87cf466c9190ca08bf85d5ccc93998ac40ca495e9ab4fafff0d53d669305",
       "verdict": "not_applicable",
       "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/problems/",
+      "contentKey": "problems",
+      "role": "guide",
+      "title": "Shopify Markup Check: Problems and Recovery | Store Analyzer",
+      "description": "See which problems a public Shopify markup check can settle, what each label means, and how to recover from a refused address or a robots.txt disallow.",
+      "index": true,
+      "navLabel": "Check problems",
+      "lastModified": "2026-12-30",
+      "canonical": "/problems/"
     }
   ],
   "nav": [
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Check problems",
+      "href": "/problems/"
     }
   ],
   "navGroups": [
@@ -379,6 +394,10 @@
         {
           "label": "Store Checker",
           "href": "/shopify-store-checker/"
+        },
+        {
+          "label": "Check problems",
+          "href": "/problems/"
         }
       ]
     }
@@ -2210,6 +2229,10 @@
         {
           "label": "Methodology",
           "href": "/methodology/"
+        },
+        {
+          "label": "Check problems",
+          "href": "/problems/"
         },
         {
           "label": "Pricing",
