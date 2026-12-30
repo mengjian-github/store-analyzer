@@ -1,5 +1,5 @@
 {
-  "title": "Shopify Theme Detector: Free Theme Name and Version Check | Store Analyzer",
+  "title": "Shopify Theme Detector: Name & Version | Store Analyzer",
   "description": "Free Shopify theme detector: enter a public store URL and see the theme name, its base theme and version, each finding labeled observed, likely or unknown with the markup snippet behind it.",
   "h1": "Shopify Theme Detector",
   "heroText": "Store Analyzer's Shopify theme detector reads a public storefront's markup and reports the theme name, the base theme it was built from, and the theme version, each finding labeled observed, likely or unknown and shown with the snippet that supports it. It is free, needs no account, and runs on the URL you paste; if the URL cannot be fetched you can paste the page HTML or run the built-in sample instead.",

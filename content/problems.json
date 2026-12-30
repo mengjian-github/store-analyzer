@@ -22,7 +22,7 @@
     {
       "id": "what-the-check-settles",
       "title": "What a public markup check can settle",
-      "body": "The reading boundary is public HTTPS storefront markup: the page response a storefront serves to an ordinary request. Inside that boundary, a Shopify markup check can settle five practical questions. Every row that answers them carries Observed, Likely or Unknown, and the snippet beside the row is the evidence to read before you quote it. Observed means the markup states the finding. Likely means the markup points at the product or service without naming it outright. Unknown means the fetched response held no evidence for that finding. The list below is the scope; anything outside it is covered in the limits section.",
+      "body": "The reading boundary is public HTTPS storefront markup: the page response a storefront serves to an ordinary request. Inside that boundary, a Shopify markup check can settle five practical questions. Every row that answers them carries Observed, Likely or Unknown, and the snippet beside the row is the evidence to read before you quote it. Observed means the markup states the finding. Likely means the markup points at the product or service without naming it outright. The list below is the scope; anything outside it is covered in the limits section. Read each label beside its evidence snippet and coverage note rather than on its own: the snippet shows the exact markup fragment behind a label, and the coverage note records which pages produced it.",
       "items": [
         {
           "title": "Platform",
@@ -163,7 +163,7 @@
     {
       "id": "coverage-and-export",
       "title": "Coverage and exporting the report",
-      "body": "The coverage figure is a sample of product links, not the whole catalog. A store with many products returns a count of links the sample followed and prices read; do not present that as inventory or as a total product count. When the report is finished, a Shopify markup check exports as JSON or CSV so the labels, snippets and coverage line travel with the evidence.",
+      "body": "The coverage figure is a sample of product links, not the whole catalog. When the report is finished, a Shopify markup check exports as JSON or CSV so the labels, snippets and coverage line travel with the evidence. If you only need evidence for a few specific items, run the check on those product pages directly rather than relying on collection pages alone, since a storefront can list an item in its sitemap long before its navigation reaches it. Save the JSON or CSV beside your theme notes and keep the run time with them, so a later comparison shows whether a label changed because the shop edited its template or because a different set of pages was fetched.",
       "items": [
         {
           "title": "How to describe coverage",

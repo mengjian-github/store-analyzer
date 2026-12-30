@@ -47,7 +47,7 @@
     {
       "path": "/shopify-theme-detector/",
       "contentKey": "shopify-theme-detector",
-      "title": "Free Theme Name and Version Check | Store Analyzer",
+      "title": "Shopify Theme Detector: Name & Version | Store Analyzer",
       "description": "Free Shopify theme detector: enter a public store URL and see the theme name, its base theme and version, each finding labeled observed, likely or unknown with the markup snippet behind it.",
       "index": true,
       "canonical": "/shopify-theme-detector/",
@@ -361,7 +361,7 @@
       "description": "See which problems a public Shopify markup check can settle, what each label means, and how to recover from a refused address or a robots.txt disallow.",
       "index": true,
       "navLabel": "Check problems",
-      "lastModified": "2026-12-30",
+      "lastModified": "2026-12-28",
       "canonical": "/problems/"
     }
   ],
