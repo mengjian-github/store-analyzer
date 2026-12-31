@@ -3,8 +3,26 @@
 // section that introduces it, and the one closing action back to the tool.
 // The layout is the kit's; pages compose their own sections around it.
 
+import type { ReactNode } from "react";
 import { Section, Points, Faq, Closing } from "@/components/Layout";
 import type { PageContent, PageSection, PageTable } from "@/lib/content";
+
+const COPY_LINK = /\[([^\]]+)\]\((\/[^)\s]*|#[^)\s]*|https:\/\/[^)\s]+)\)/g;
+
+/** Approved copy may link with [label](/path/): render it as a real link. */
+function inlineCopy(text: string): ReactNode {
+  if (!text.includes("](")) return text;
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(COPY_LINK)) {
+    const at = match.index ?? 0;
+    if (at > last) parts.push(text.slice(last, at));
+    parts.push(<a key={`${at}-${match[1]}`} href={match[2]}>{match[1]}</a>);
+    last = at + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
 
 /** A copy table: a real table, scrolling inside its own frame on a phone. */
 function SectionTable({ table }: { table: PageTable }) {
@@ -45,8 +63,8 @@ function SectionTable({ table }: { table: PageTable }) {
 function PageSectionView({ section }: { section: PageSection }) {
   return (
     <Section id={section.id} title={section.title}>
-      {section.body}
-      {section.body2 ? <p>{section.body2}</p> : null}
+      {inlineCopy(section.body)}
+      {section.body2 ? <p>{inlineCopy(section.body2)}</p> : null}
       {section.items?.length ? (
         <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
       ) : null}
