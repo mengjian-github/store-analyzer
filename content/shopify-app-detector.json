@@ -75,7 +75,7 @@
         }
       ],
       "image": {
-        "src": "/images/slots/app-detector-labels.svg",
+        "src": "/images/slots/app-detector-labels.png",
         "alt": "Three stacked labels — observed, likely, unknown — each beside an example markup clue and the snippet it quotes",
         "credit": "Store Analyzer, drawn in code from the tool's evidence labels",
         "sourceUrl": "https://store-analyzer.com/methodology/"
@@ -737,7 +737,7 @@
     ]
   },
   "hero": {
-    "src": "/images/slots/app-detector-report.svg",
+    "src": "/images/slots/app-detector-report.png",
     "alt": "A compact evidence report listing Shopify app rows, each labeled observed, likely or unknown beside the markup snippet that supports it",
     "credit": "Store Analyzer, drawn in code from the tool's own report layout",
     "sourceUrl": "https://store-analyzer.com/shopify-app-detector/"
