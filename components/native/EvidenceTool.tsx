@@ -101,6 +101,19 @@ type EvidenceToolProps = {
 
 const STAGES = (t: UiStrings) => [t.workingFetch, t.workingParse, t.workingMatch];
 
+// The built-in sample, analyzed by the same local engine in this tab: a visible
+// working output the visitor can check before running their own input.
+const SAMPLE_REPORTS: Partial<Record<Variant, Report>> = {};
+function sampleReport(variant: Variant): Report | null {
+  if (!SAMPLE_REPORTS[variant]) {
+    try {
+      const next = analyzePages([{ url: SAMPLE_STORE_URL, html: SAMPLE_STORE_HTML }], { variant }) as Report;
+      if (next?.rows?.length) SAMPLE_REPORTS[variant] = next;
+    } catch { /* no sample output */ }
+  }
+  return SAMPLE_REPORTS[variant] ?? null;
+}
+
 export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToolProps) {
   const [mode, setMode] = useState<"url" | "paste" | "file">("url");
   const [source, setSource] = useState<"url" | "paste" | "file">("url");
@@ -269,6 +282,7 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
   }, [variant]);
 
   const jtbdProps = { "data-jtbd-action": "analyze" } as const;
+  const sample = sampleReport(variant);
   const ready = mode === "url" ? url.trim().length > 0 : mode === "paste" ? paste.trim().length > 0 : Boolean(file);
   const slug = report?.sourceUrl?.replace(/^https?:\/\//, "").replace(/[^\w.-]+/g, "-") || "report";
 
@@ -336,15 +350,18 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
                 {!ready ? "Enter a store URL" : state === "working" ? t.runPending : t.runLabel}
               </PrimaryAction>
             </div>
-            <button
-              type="button"
-              className="sa-linklike sa-sample"
-              data-shipsite-sample="url"
-              data-demo-sample
-              onClick={() => { if (state === "working") return; invalidate(); setSource("url"); setMode("url"); setUrl(SAMPLE_PUBLIC_URL); void runUrl(SAMPLE_PUBLIC_URL); }}
-            >
-              {t.sampleUrlLabel}
-            </button>
+            <div className="sa-sample-row">
+              <span className="sa-sample-tag">Sample</span>
+              <button
+                type="button"
+                className="sa-linklike sa-sample"
+                data-shipsite-sample="url"
+                data-demo-sample
+                onClick={() => { if (state === "working") return; invalidate(); setSource("url"); setMode("url"); setUrl(SAMPLE_PUBLIC_URL); void runUrl(SAMPLE_PUBLIC_URL); }}
+              >
+                {t.sampleUrlLabel}
+              </button>
+            </div>
             <p className="sa-hint">{t.urlHint}</p>
           </div>
 
@@ -381,15 +398,18 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
             >
               {!ready ? "Paste page HTML first" : state === "working" ? t.runPending : t.runLabel}
             </PrimaryAction>
-            <button
-              type="button"
-              className="sa-linklike sa-sample"
-              data-shipsite-sample="paste"
-              data-demo-sample
-              onClick={() => { if (state === "working") return; invalidate(); setMode("paste"); setSource("paste"); setPaste(SAMPLE_STORE_HTML); runHtml("paste", SAMPLE_STORE_HTML, SAMPLE_STORE_URL); }}
-            >
-              {t.samplePasteLabel ?? "Try the sample page"}
-            </button>
+            <div className="sa-sample-row">
+              <span className="sa-sample-tag">Sample</span>
+              <button
+                type="button"
+                className="sa-linklike sa-sample"
+                data-shipsite-sample="paste"
+                data-demo-sample
+                onClick={() => { if (state === "working") return; invalidate(); setMode("paste"); setSource("paste"); setPaste(SAMPLE_STORE_HTML); runHtml("paste", SAMPLE_STORE_HTML, SAMPLE_STORE_URL); }}
+              >
+                {t.samplePasteLabel ?? "Try the sample page"}
+              </button>
+            </div>
             <p className="sa-hint">Analyzed in this tab. Your HTML stays on this device.</p>
           </form>
 
@@ -457,6 +477,21 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
             <button type="button" className="sa-linklike" onClick={() => { setError(null); setState("idle"); setProgress(0); }}>
               {t.retryLabel}
             </button>
+          </div>
+        ) : null}
+
+        {state !== "result" && sample ? (
+          <div className="sa-sample-out" data-demo-result="sample">
+            <p className="sa-report-source">Sample output · built-in sample storefront, analyzed in this tab</p>
+            <ul className="sa-sample-rows">
+              {sample.rows.map((row) => (
+                <li key={row.area}>
+                  <span className={`sa-chip sa-chip-${row.confidence}`}>{row.label}</span>{" "}
+                  <span className="sa-finding">{row.finding}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="sa-hint">This is the fixed sample, not your input. Run your own URL, HTML or file above to see your report here.</p>
           </div>
         ) : null}
 
