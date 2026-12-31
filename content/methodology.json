@@ -172,7 +172,7 @@
       "steps": [
         {
           "title": "Start from a known input",
-          "body": "Choose the HTML input and select Try the sample page. Your browser analyzes a copy of the sample markup, which you can edit and run again. Run the same analysis from the [store checker](/shopify-store-checker/) if you would rather start from a live address, or open the [theme detector](/shopify-theme-detector/) when the theme is the only line you care about."
+          "body": "Choose the HTML input and select Try the sample page. Your browser analyzes a copy of the sample markup, which you can edit and run again. Run the same analysis from the [shopify store checker](/shopify-store-checker/) if you would rather start from a live address, or open the [theme detector](/shopify-theme-detector/) when the theme is the only line you care about."
         },
         {
           "title": "Read the theme line",

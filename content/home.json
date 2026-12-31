@@ -113,7 +113,7 @@
         },
         {
           "title": "Run the whole checklist",
-          "body": "Send the same URL through the [Shopify store checker](/shopify-store-checker/) for platform, theme, apps, prices and coverage in one pass."
+          "body": "Send the same URL through the [shopify store checker](/shopify-store-checker/) for platform, theme, apps, prices and coverage in one pass."
         }
       ],
       "table": {
