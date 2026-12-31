@@ -14,7 +14,7 @@
     {
       "id": "tool",
       "title": "What the detector returns",
-      "body": "Whatever you give it — a URL, a pasted page or the sample — the detector returns one short evidence report with the same row structure.",
+      "body": "Whatever you give it — a URL, a pasted page or the sample — the Shopify app detector returns one short evidence report with the same row structure.",
       "items": [
         {
           "title": "Script tags",
@@ -41,15 +41,15 @@
     {
       "id": "how-it-reads",
       "title": "How the detector reads a storefront",
-      "body": "The detector fetches the storefront's public HTTPS page once, the way a browser would, and reads it without executing anything. It scans script tags, meta tags and linked assets, then labels each match by how much evidence points to it and quotes the snippet that supports the label.",
+      "body": "The Shopify app detector fetches the storefront's public HTTPS page once, the way a browser would, and reads it without executing anything. It scans script tags, meta tags and linked assets, then labels each match by how much evidence points to it and quotes the snippet that supports the label.",
       "items": [
         {
           "title": "Observed",
-          "body": "The markup itself names the app: a script source under the vendor's CDN, an /apps/ path, or a meta tag in the vendor's namespace. The quoted snippet lets you confirm it."
+          "body": "A known vendor marker can appear in a script address or elsewhere in the markup. Open the quoted snippet to see whether it is a reference to an active feature or just a mention."
         },
         {
           "title": "Likely",
-          "body": "No single signal is conclusive but several point the same way, such as a vendor asset plus a matching meta tag. The report names the signals so you can judge."
+          "body": "An asset under /apps/ or /extensions/ can indicate an integration without identifying the vendor. Check the address and ask the merchant before attributing it to a particular app."
         },
         {
           "title": "Unknown",
@@ -75,7 +75,7 @@
         }
       ],
       "image": {
-        "src": "/images/slots/app-detector-labels.svg",
+        "src": "/images/slots/app-detector-labels.png",
         "alt": "Three stacked labels — observed, likely, unknown — each beside an example markup clue and the snippet it quotes",
         "credit": "Store Analyzer, drawn in code from the tool's evidence labels",
         "sourceUrl": "https://store-analyzer.com/methodology/"
@@ -178,7 +178,7 @@
     {
       "id": "worked-sample",
       "title": "A real run on the sample store",
-      "body": "Press the sample button above and the tool loads the shop sample-store.example.com, a small hand-built storefront page, and runs it through the same scan a URL run uses. Prefer your own input? Switch to Paste HTML, edit the sample text — delete the Klaviyo script tag, say — and run it again: the apps row changes with your edit.",
+      "body": "Choose HTML in the Shopify app detector and select Try the sample page. The sample opens in the text box. Remove the script tag containing static.klaviyo.com and run it again to see four app rows become three.",
       "items": [
         {
           "title": "What the sample shows",
@@ -234,7 +234,7 @@
     {
       "id": "troubleshooting",
       "title": "If the report looks thin",
-      "body": "Most thin reports come from the page the detector was given, not from the detector. Here is what to check before you conclude a store runs nothing.",
+      "body": "If the Shopify app detector returns a short list, check the page you supplied. A sign-in screen or a product page with a stripped-down layout may contain very little storefront markup.",
       "items": [
         {
           "title": "The page is behind a bot check",
@@ -257,7 +257,7 @@
     {
       "id": "keep-and-share",
       "title": "Keep the report, share the evidence",
-      "body": "The report is yours to file, compare or hand to someone else. Every export carries the same labels and snippets as the screen, so a colleague sees exactly what you saw.",
+      "body": "The report is yours to file, compare or hand to someone else. Each Shopify app detector export carries the same labels and snippets as the screen, so a colleague sees exactly what you saw.",
       "items": [
         {
           "title": "JSON",
@@ -265,7 +265,7 @@
         },
         {
           "title": "CSV",
-          "body": "A flat table with one row per app signal, which opens in any spreadsheet tool."
+          "body": "One row per finding, including a separate row for each recognized app. Open the CSV in a spreadsheet to filter these rows by name."
         },
         {
           "title": "Store locally",
@@ -303,7 +303,7 @@
     {
       "id": "what-counts-as-evidence",
       "title": "Does a theme preview change the app list",
-      "body": "A preview link often serves a different template from the public store, so the two can disagree. Where the templates differ, expect different app rows.",
+      "body": "Run the Shopify app detector on the public page your customer actually visits. A theme preview can use different templates, so its app list can differ even when both pages belong to the same store.",
       "items": [
         {
           "title": "Draft themes hide most apps",
@@ -349,11 +349,11 @@
     {
       "id": "reading-a-row",
       "title": "Where a row's source URL comes from",
-      "body": "Every row prints the address the markup pointed at, so the same file can be opened and compared. The URL is copied exactly as the page served it, with query strings intact where they carry the app's identity.",
+      "body": "The Shopify app detector shows the source page beside each snippet. The address in a script tag may point to a different host. Use the page address to reproduce the check and the snippet to locate the matching code.",
       "items": [
         {
-          "title": "One file, one row",
-          "body": "If two tags point at the same file, the row is one row. If two different files point at the same vendor, both are shown."
+          "title": "One row per recognized app",
+          "body": "Two files from one recognized app share a row. A repeated script tag on one page contributes a single example for that name."
         },
         {
           "title": "Paths without a file",
@@ -361,7 +361,7 @@
         },
         {
           "title": "What is hidden inside the snippet",
-          "body": "Long values are trimmed to the part that identifies the app. Tokens that look like keys are omitted instead of printed in full."
+          "body": "A snippet quotes nearby markup and may include identifiers or query parameters. Review the text for private details before sharing it."
         },
         {
           "title": "The shared host",
@@ -395,7 +395,7 @@
     {
       "id": "before-you-quote-it",
       "title": "Testing the report with your own edits",
-      "body": "The fastest way to trust the report is to change one input and watch one result change. That is what the paste path is for.",
+      "body": "Test a Shopify app detector finding by changing a single line in a saved copy of the page. Keep the original open so you can restore the line and verify that the same row returns.",
       "steps": [
         {
           "title": "Paste a saved page",
@@ -483,7 +483,7 @@
     {
       "id": "comparing-two-reports",
       "title": "Comparing two app reports",
-      "body": "Two exports of the same store, taken at different times, are the simplest way to see what changed. Both files carry the same row structure, so a diff is a matter of lining up the label and snippet columns.",
+      "body": "When comparing two Shopify app detector exports, line up the rows by app name. A new script can change the order of the rows even when every earlier app is still present.",
       "steps": [
         {
           "title": "Run the detector twice",
@@ -506,7 +506,7 @@
     {
       "id": "running-a-check-on-a-client-store",
       "title": "Running the detector on a store you do not own",
-      "body": "The detector only reads what the public storefront serves, so it reaches the same evidence a shopper or a partner could see. Treat that as the boundary of the report.",
+      "body": "The Shopify app detector only reads what the public storefront serves, so it reaches the same evidence a shopper or a partner could see. Treat that as the boundary of the report.",
       "items": [
         {
           "title": "Stay with public evidence",
@@ -525,7 +525,7 @@
     {
       "id": "choosing-a-storefront-page",
       "title": "Which page to point the detector at",
-      "body": "App evidence is richest on pages that load the full theme layout. Some URLs on a store deliberately serve less, so the choice of page changes the row list.",
+      "body": "The Shopify app detector usually finds more evidence on pages that load the full theme layout. Some URLs on a store deliberately serve less, so the choice of page changes the row list.",
       "items": [
         {
           "title": "The home page",
@@ -548,15 +548,15 @@
     {
       "id": "reading-the-labels",
       "title": "Why a row is observed rather than likely",
-      "body": "The two labels differ in how many signals agree, not in how big or famous an app is. A small app with one clear script tag earns observed; a large one with only a generic asset stays likely.",
+      "body": "A Shopify app detector label describes the evidence available for a finding. A small vendor can leave a clear script signature, while a widely used service might appear only as a generic asset path.",
       "items": [
         {
           "title": "One clear signal is enough for observed",
           "body": "When the markup itself names the app, as with a vendor's own script path, the row is quoted and labeled observed."
         },
         {
-          "title": "Several partial signals make likely",
-          "body": "Where no single tag is conclusive but two or more point to the same vendor, the row is labeled likely and both signals are listed."
+          "title": "A generic asset can be Likely",
+          "body": "A link to an app asset can support a Likely finding. Check the path in the snippet before assigning it to a vendor."
         },
         {
           "title": "Unknown when the page is silent",
@@ -613,7 +613,7 @@
     {
       "id": "how-many-apps",
       "title": "How many apps a typical report shows",
-      "body": "Most storefronts carry a dozen or more integrations, but only a few write markup into the page. The report stays short because it lists only what the markup proves.",
+      "body": "Compare Shopify app detector results from the homepage and a product page before you estimate the size of a store’s app list. Count a repeated name once and ask the merchant about tools used only in the admin area.",
       "items": [
         {
           "title": "Review and email apps",
@@ -737,7 +737,7 @@
     ]
   },
   "hero": {
-    "src": "/images/slots/app-detector-report.svg",
+    "src": "/images/slots/app-detector-report.png",
     "alt": "A compact evidence report listing Shopify app rows, each labeled observed, likely or unknown beside the markup snippet that supports it",
     "credit": "Store Analyzer, drawn in code from the tool's own report layout",
     "sourceUrl": "https://store-analyzer.com/shopify-app-detector/"

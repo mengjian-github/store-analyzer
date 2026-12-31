@@ -46,7 +46,7 @@
         },
         {
           "title": "Coverage is a count, not the store",
-          "body": "The report says how many product links it followed and how many prices it read. A large catalog returns a sample, and the figure is coverage, not the store's total."
+          "body": "Coverage counts the pages read for this report. A single product page can display several prices, and one price can appear in both a label and a structured offer. Neither count tells you how many products are in the catalog."
         },
         {
           "title": "Absence is not a verdict",
@@ -102,8 +102,8 @@
             "cells": [
               "Platform",
               "Theme and storefront meta tags, Shopify script and asset hosts",
-              "Observed",
-              "Confirmed by the built-in sample"
+              "Observed or Likely",
+              "Likely in the sample, based on one Shopify marker"
             ],
             "status": "working",
             "recordKey": "signal-platform",
@@ -116,7 +116,7 @@
           {
             "cells": [
               "Theme name and version",
-              "The theme's own meta tag, then theme asset paths",
+              "Theme settings in page scripts or a theme meta tag",
               "Observed or Likely",
               "Confirmed by the built-in sample"
             ],
@@ -138,7 +138,7 @@
           {
             "cells": [
               "Price and currency",
-              "Structured product data, falling back to the currency meta tag",
+              "Product offers, printed prices and explicit currency codes",
               "Observed",
               "Confirmed by the built-in sample"
             ],
@@ -168,27 +168,27 @@
     {
       "id": "worked-sample",
       "title": "A reading, seen end to end",
-      "body": "The built-in sample is a fixed storefront the tool ships with, so a result can be compared with a known answer. It serves a Dawn 4.2.1 theme, Klaviyo and Judge.me scripts, and three USD prices.",
+      "body": "Use the built-in sample to check your reading against a known page. It contains a theme declaration, four app signatures and three price labels. Open the evidence under each finding to see which parts the page states directly.",
       "steps": [
         {
           "title": "Start from a known input",
-          "body": "The sample is one page at a fixed address and is fetched the same way as a live URL. Nothing about it is special-cased after the response arrives. Run the same analysis from the [store checker](/shopify-store-checker/) if you would rather start from a live address, or open the [theme detector](/shopify-theme-detector/) when the theme is the only line you care about."
+          "body": "Choose the HTML input and select Try the sample page. Your browser analyzes a copy of the sample markup, which you can edit and run again. Run the same analysis from the [shopify store checker](/shopify-store-checker/) if you would rather start from a live address, or open the [theme detector](/shopify-theme-detector/) when the theme is the only line you care about."
         },
         {
           "title": "Read the theme line",
-          "body": "The report shows Dawn 4.2.1 beside the meta tag that names it and the theme id 133845456913. That is Observed: the markup states the name, the version and the id directly."
+          "body": "Platform is Likely because there is one Shopify marker. The separate Theme row is Observed. Open it to find Dawn 4.2.1 and theme ID 133845456913 in the page’s Shopify settings."
         },
         {
           "title": "Read the app lines",
-          "body": "Klaviyo and Judge.me appear as script URLs on their own hosts. Each is Observed with the URL quoted, and the report does not claim what each app does on the page."
+          "body": "Open the rows for Klaviyo, Judge.me, Google Analytics 4 and Meta Pixel. Each snippet shows where the script name or address appeared. A script reference alone cannot tell you whether it ran."
         },
         {
           "title": "Read the money lines",
-          "body": "The three structured prices 68.00, 24.00 and 18.50 are reported with USD, the currency the page declares, not one inferred from a symbol."
+          "body": "The bag and hooks have structured offers of 68.00 USD and 24.00 USD. The page also prints $68.00, $24.00 and $18.50. The notebook has only the $18.50 label, so the report leaves its currency unspecified."
         },
         {
           "title": "Say what the sample proves",
-          "body": "It proves the reader finds theme, app and price signals in markup that carries them. It does not prove any store carries them, since a custom theme makes the same run return Unknown."
+          "body": "Remove the Klaviyo script tag and run the report again. You should see three app rows while the two offers stay the same. That test shows how a change in a single page affects the report."
         }
       ]
     },
@@ -268,7 +268,7 @@
       "items": [
         {
           "title": "One page per report",
-          "body": "The tool fetches the address you give it and follows the product links it finds up to a fixed count. It does not walk the sitemap or queue the rest of the catalog."
+          "body": "Start with a public page you can inspect. The check can request a sample of product data from a Shopify storefront. It does not walk the sitemap or queue the rest of the catalog."
         },
         {
           "title": "A polite request signature",

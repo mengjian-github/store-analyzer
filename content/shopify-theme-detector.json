@@ -186,7 +186,7 @@
     {
       "id": "read-a-result",
       "title": "Reading a theme report line by line",
-      "body": "A report is a short table, and its shape is the same whether the theme came from a live URL, pasted HTML or the built-in sample. Read the fields in order and the label last, because the label only says how well the snippet supports the value beside it.",
+      "body": "A Shopify theme detector report is a short table, and its shape is the same whether the theme came from a live URL, pasted HTML or the built-in sample. Read the fields in order and the label last, because the label only says how well the snippet supports the value beside it.",
       "steps": [
         {
           "title": "Start with the platform row",
@@ -228,7 +228,7 @@
     {
       "id": "worked-sample",
       "title": "What the built-in sample returns",
-      "body": "The sample is a fixed storefront the detector ships with, so you can see a full report before you enter a URL of your own. Its readings are real markup, not invented numbers, and they are the same on every visit.",
+      "body": "Start with the HTML sample in the Shopify theme detector. It gives you a theme name and a version to look for in the page source. You can change the name in the sample and see which row changes.",
       "items": [
         {
           "title": "Theme row",
@@ -236,22 +236,22 @@
         },
         {
           "title": "Platform row",
-          "body": "The same page identifies Shopify in its markup, so the platform row reads observed and the theme rows below it can be trusted as coming from a Shopify storefront."
+          "body": "The Platform row is Likely because the sample has one Shopify marker. The theme name and version come directly from the theme settings, so the Theme row is Observed."
         },
         {
           "title": "App evidence differs",
-          "body": "The sample also carries app script signals, which belong to the app reading rather than the theme one. The [Shopify app detector](/shopify-app-detector/) is where those get their own rows and snippets."
+          "body": "The Shopify theme detector also lists app signatures separately. For a closer look, open the [Shopify app detector](/shopify-app-detector/) and inspect the same four rows there."
         },
         {
           "title": "Prices are not this page's job",
-          "body": "The sample's product prices and currency appear in the full report because the same evidence report powers every reading. The theme detector shows the theme rows from it."
+          "body": "For the sample’s price labels and currency code, open the full report. This view includes the platform, theme and app evidence."
         }
       ]
     },
     {
       "id": "export-and-compare",
       "title": "Taking the report with you",
-      "body": "The finished report downloads as JSON or CSV and can be kept beside your notes. Exporting is part of the free report; history and comparison between stores are paid features.",
+      "body": "Keep a copy of the Shopify theme detector report before a redesign. Download JSON for the snippets or CSV for a spreadsheet. Select “Use this as the comparison” to keep the current result in your browser for the next run.",
       "items": [
         {
           "title": "JSON for an exact copy",
