@@ -14,12 +14,12 @@
     {
       "id": "tool",
       "title": "The checker",
-      "body": "Paste a public store address, or drop in a saved page when you already have the HTML. The checker reads that page's public storefront data and returns the report below."
+      "body": "Choose HTML on a narrow screen or Paste page HTML on a wide one. Select Try the sample page to run a Shopify store checker report on the demonstration store. For your own store, use its public address, paste a permitted copy of the page source or select a local HTML file. Leave private account pages out of the check."
     },
     {
       "id": "how-it-reads",
       "title": "How it reads a store",
-      "body": "A checker earns trust by showing its working, so every row carries the snippet it came from. Nothing is inferred where the markup is silent, and nothing is reported as fact unless the page states it.",
+      "body": "For each Shopify store checker finding, open its evidence and find the same text in the original page. The coverage summary counts the areas you checked and has no snippet of its own.",
       "items": [
         {
           "title": "Platform",
@@ -59,7 +59,7 @@
             "cells": [
               "Platform",
               "Shopify markers in the page source",
-              "Observed"
+              "Observed, likely or unknown"
             ],
             "status": "working",
             "recordKey": "checker-platform",
@@ -87,7 +87,7 @@
             "cells": [
               "Apps",
               "Script tags, meta tags, linked app assets",
-              "Observed, likely"
+              "Observed, likely or unknown"
             ],
             "status": "working",
             "recordKey": "checker-apps",
@@ -100,8 +100,8 @@
           {
             "cells": [
               "Prices and currency",
-              "Structured product data in the page",
-              "Observed"
+              "Structured offers, price labels and currency codes",
+              "Observed, likely or unknown"
             ],
             "status": "working",
             "recordKey": "checker-prices",
@@ -115,7 +115,7 @@
             "cells": [
               "Sample coverage",
               "Public pages actually read",
-              "Observed count"
+              "Page count with a separate Unknown label"
             ],
             "status": "working",
             "recordKey": "checker-coverage",
@@ -132,7 +132,7 @@
     {
       "id": "labels",
       "title": "Observed, likely, unknown",
-      "body": "The three labels are a promise about how well the claim is backed. A row's label is decided by the evidence, never by how confident the page looks.",
+      "body": "Read the label beside each Shopify store checker result before relying on it. One page can name a theme directly while offering only a weak clue about the underlying platform.",
       "items": [
         {
           "title": "Observed",
@@ -193,7 +193,7 @@
     {
       "id": "who-it-is-for",
       "title": "Who uses a store check",
-      "body": "Most checks are run before a decision that costs money or a migration. The report is written for the person who has to defend that decision.",
+      "body": "Before quoting a migration, attach the Shopify store checker report to the scope of work. Ask the merchant to confirm any private integrations that the public page cannot show.",
       "items": [
         {
           "title": "Agencies before a proposal",
@@ -212,7 +212,7 @@
     {
       "id": "public-storefront-data",
       "title": "What public storefront data can say",
-      "body": "A product price shown to search engines lives in Google's product structured data, which is why a price in the markup is a readable fact rather than a guess.",
+      "body": "Look at the price labels and product offers separately in the Shopify store checker. A visible price can appear without a matching offer in the page’s structured data.",
       "items": [
         {
           "title": "Price and availability",
@@ -250,23 +250,23 @@
     {
       "id": "worked-sample",
       "title": "A worked check",
-      "body": "The built-in sample is a demonstration storefront with known markup, so you can see the report's shape without spending a check on a stranger's store.",
+      "body": "Try this Shopify store checker example before you bring a client page. The sample lets you follow a finding back to its source and see how the report changes when you edit a single line.",
       "steps": [
         {
           "title": "Run the sample",
-          "body": "The sample page identifies Shopify and a theme marker reading Dawn 4.2.1, with the theme identifier shown beside the name."
+          "body": "Choose HTML and select Try the sample page. The Shopify store checker marks Platform as Likely because it finds one Shopify marker. The theme settings give direct evidence of Dawn 4.2.1, so Theme is Observed."
         },
         {
           "title": "Read the app evidence",
-          "body": "Two integrations leave public traces in the sample markup, Klaviyo and Judge.me, and each one is listed with the script, meta tag or asset that led to it."
+          "body": "Look for four rows covering Klaviyo, Judge.me, Google Analytics 4 and Meta Pixel. Remove the Klaviyo script tag from the sample and run it again. The other three names should still appear."
         },
         {
           "title": "Read the prices",
-          "body": "Structured product data in the sample carries three prices in USD: 68.00, 24.00 and 18.50. The report shows the currency code and how many product links supported the read."
+          "body": "The sample includes two product offers, 68.00 USD and 24.00 USD. It also displays three price labels, $68.00, $24.00 and $18.50. The notebook displays $18.50 without a matching offer. The symbol alone does not establish its currency."
         },
         {
           "title": "Check the coverage",
-          "body": "The sample's coverage line tells you how many pages were read. A real store that returns a thin coverage line is telling you to trust the report less."
+          "body": "Coverage reports one page read, four areas observed, one likely and none unknown. The four app rows count as one area. Coverage itself has an Unknown label because it summarizes the report instead of quoting a storefront signal."
         }
       ]
     },
@@ -296,7 +296,7 @@
     {
       "id": "export-and-share",
       "title": "Export, compare, share",
-      "body": "A report you cannot take with you is a screenshot. The checker exports its own rows and keeps your comparisons on your device.",
+      "body": "Download the Shopify store checker report as CSV for a spreadsheet or JSON for the full evidence entries. Save a comparison in this browser before editing your input.",
       "items": [
         {
           "title": "JSON and CSV export",

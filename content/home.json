@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "What the tool reads and returns",
-      "body": "The analyzer reads only the public HTTPS markup of the store you point it at. It runs no scripts and requests no page behind a login. A pasted page, an uploaded HTML file and the built-in sample are analysed entirely in your browser, so nothing leaves your device; only a store URL is fetched once by our server, which returns the report in one request and keeps no copy of the input.",
+      "body": "Store Analyzer reads only the public HTTPS markup of the store you point it at. It runs no scripts and requests no page behind a login. A pasted page, an uploaded HTML file and the built-in sample are analysed entirely in your browser, so nothing leaves your device; only a store URL is fetched once by our server, which returns the report in one request and keeps no copy of the input.",
       "items": [
         {
           "title": "Three ways to start",
@@ -27,7 +27,7 @@
         },
         {
           "title": "What each finding carries",
-          "body": "Platform, visible theme name and version signals, public app evidence, prices with their currency, product links and sample coverage. Each row is observed, likely or unknown, with the source snippet beside it."
+          "body": "Check the platform, visible theme settings, app signatures, prices and currency. The coverage summary tells you how many pages were read. Look at the evidence for each finding before interpreting a missing signal."
         },
         {
           "title": "Take the report with you",
@@ -157,7 +157,7 @@
     {
       "id": "limits",
       "title": "What the report does not claim",
-      "body": "The report stops where the public markup stops. It never claims a store's sales, traffic or full catalog, and a custom theme or missing signal comes back unknown rather than guessed.",
+      "body": "Store Analyzer stops where the public markup stops. It never claims a store's sales, traffic or full catalog, and a custom theme or missing signal comes back unknown rather than guessed.",
       "items": [
         {
           "title": "Public evidence only",
@@ -180,11 +180,11 @@
     {
       "id": "how-to-read-money",
       "title": "Prices and currency from structured product data",
-      "body": "Prices are read from the store's structured product data, not from scraping a price line off the page. That keeps the figure tied to the currency the store declared beside it.",
+      "body": "Store Analyzer separates structured offers from price labels in the page. When you see a dollar sign, check whether the same product has an offer with an explicit currency code before quoting a price.",
       "items": [
         {
           "title": "What a price row shows",
-          "body": "The amount and the currency the structure declared, with the field it came from as the snippet."
+          "body": "The sample lists two offers with currency codes. Its third price label, $18.50, appears only in the page markup."
         },
         {
           "title": "Why currency detection matters",
@@ -199,7 +199,7 @@
     {
       "id": "who-it-is-for",
       "title": "Who runs this report",
-      "body": "Designers and small agencies run it before a redesign proposal, a migration quote or a client check-in, and they need lines they can paste into a deck. A single URL, one pass, one export.",
+      "body": "Designers and small agencies use Store Analyzer before a redesign proposal, a migration quote or a client check-in, and they need lines they can paste into a deck. A single URL, one pass, one export.",
       "items": [
         {
           "title": "You are quoting a client",
@@ -218,19 +218,19 @@
     {
       "id": "worked-sample",
       "title": "Run the sample, then break it on purpose",
-      "body": "The sample store is a hand-built storefront page that the tool analyzes exactly as it would a live URL. Editing a copy of it is the quickest way to learn what a signal looks like.",
+      "body": "Use the HTML sample in Store Analyzer to see how a small edit changes the result. Keep a copy of the original report for comparison, then remove just one script tag.",
       "steps": [
         {
           "title": "Press the sample button",
-          "body": "The tool loads sample-store.example.com and runs it through the same engine a URL run uses."
+          "body": "Choose HTML, then select Try the sample page. The example loads into the text box for you to inspect."
         },
         {
-          "title": "Read the apps row",
-          "body": "The unedited sample returns four apps from the markup, each with the script or meta tag that surfaced it."
+          "title": "Read the four app rows",
+          "body": "Find Klaviyo, Judge.me, Google Analytics 4 and Meta Pixel. Open the evidence in each row and locate its script address in the sample."
         },
         {
           "title": "Switch to Paste HTML and delete one tag",
-          "body": "Remove the Klaviyo script tag from the sample text and run it again. The apps row changes with your edit and the deleted app disappears."
+          "body": "Delete the line containing static.klaviyo.com and run Store Analyzer again. The Klaviyo row disappears. The other three app rows stay in place."
         },
         {
           "title": "Compare the two reports",
@@ -241,7 +241,7 @@
     {
       "id": "where-it-runs",
       "title": "Where the analysis runs and what it keeps",
-      "body": "Pasted HTML, a local saved page and the sample are parsed in your browser. A URL request goes to our analyzer, which fetches the public page and returns the report in a single response.",
+      "body": "Pasted HTML, a local saved page and the sample are parsed in your browser. A URL request goes to Store Analyzer, which fetches the public page and returns the report in a single response.",
       "items": [
         {
           "title": "Nothing is stored from a free run",
@@ -283,11 +283,11 @@
     {
       "id": "export-and-share",
       "title": "Using the JSON and CSV export",
-      "body": "Both exports carry the same rows as the screen, with the label and the snippet attached to each one. Pick the format by where the report is going next.",
+      "body": "Both Store Analyzer exports carry the same rows as the screen, with the label and the snippet attached to each one. Pick the format by where the report is going next.",
       "items": [
         {
           "title": "CSV for the deck or the sheet",
-          "body": "One row per checklist area, one column per label and snippet. Paste it into a proposal, a spreadsheet or a client email and the wording stays the report's."
+          "body": "Each finding has a row, including a separate row for each named app. Use the evidence column to trace a finding back to its source."
         },
         {
           "title": "JSON for the next script",
@@ -302,7 +302,7 @@
     {
       "id": "same-answer",
       "title": "What anyone else could see",
-      "body": "Every row comes from markup that is public to any browser. That is why the report is safe to share and why a partner or client can reproduce it.",
+      "body": "Review the snippets before sharing a Store Analyzer export. If you pasted a private copy of a page, the report may include details that a client cannot reproduce from the public URL.",
       "items": [
         {
           "title": "It is not a private look",

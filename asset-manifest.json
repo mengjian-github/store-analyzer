@@ -1,8 +1,8 @@
 {
   "available": [
     "/images/official/og-1.png",
-    "/images/slots/app-detector-labels.svg",
-    "/images/slots/app-detector-report.svg",
+    "/images/slots/app-detector-labels.png",
+    "/images/slots/app-detector-report.png",
     "/images/vision-manifest.json",
     "/images/entities/platform.svg",
     "/images/entities/theme.svg",
