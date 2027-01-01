@@ -480,21 +480,6 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
           </div>
         ) : null}
 
-        {state !== "result" && sample ? (
-          <div className="sa-sample-out" data-demo-result="sample">
-            <p className="sa-report-source">Sample output · built-in sample storefront, analyzed in this tab</p>
-            <ul className="sa-sample-rows">
-              {sample.rows.map((row) => (
-                <li key={row.area}>
-                  <span className={`sa-chip sa-chip-${row.confidence}`}>{row.label}</span>{" "}
-                  <span className="sa-finding">{row.finding}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="sa-hint">This is the fixed sample, not your input. Run your own URL, HTML or file above to see your report here.</p>
-          </div>
-        ) : null}
-
         {state === "result" && report ? (
           <div className="sa-result" ref={resultRef} data-tool-output="report">
             <div className="sa-report-head">
@@ -602,6 +587,20 @@ export function EvidenceTool({ variant, t, id, after, moreOptions }: EvidenceToo
           </details>
         ) : null}
       </section>
+      {state !== "result" && sample ? (
+        <div className="sa-sample-out" data-demo-result="sample">
+          <p className="sa-report-source">Sample output · built-in sample storefront, analyzed in this tab</p>
+          <ul className="sa-sample-rows">
+            {sample.rows.map((row) => (
+              <li key={row.area}>
+                <span className={`sa-chip sa-chip-${row.confidence}`}>{row.label}</span>{" "}
+                <span className="sa-finding">{row.finding}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="sa-hint">This is the fixed sample, not your input. Run your own URL, HTML or file above to see your report here.</p>
+        </div>
+      ) : null}
       {after}
     </div>
   );
