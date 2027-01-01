@@ -194,7 +194,7 @@
         },
         {
           "title": "App-only check",
-          "body": "Open the [app detector](/shopify-app-detector/) when public app evidence is the question."
+          "body": "Open the [shopify app detector](/shopify-app-detector/) when public app evidence is the question."
         },
         {
           "title": "Store checklist",
@@ -210,7 +210,7 @@
     },
     {
       "question": "Which page should I open if I only need one finding?",
-      "answer": "Use the [theme detector](/shopify-theme-detector/) for theme name and version signals, the [app detector](/shopify-app-detector/) for public app evidence, or the [store checker](/shopify-store-checker/) for the checklist view. Return to the [free store check](/) for a fresh full report."
+      "answer": "Use the [theme detector](/shopify-theme-detector/) for theme name and version signals, the [shopify app detector](/shopify-app-detector/) for public app evidence, or the [store checker](/shopify-store-checker/) for the checklist view. Return to the [free store check](/) for a fresh full report."
     }
   ]
 }
