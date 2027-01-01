@@ -284,7 +284,7 @@
       "items": [
         {
           "title": "Theme evidence",
-          "body": "The [Shopify theme detector](/shopify-theme-detector/) reads theme name and version signals from the same public page, each labeled and sourced the same way."
+          "body": "The [shopify theme detector](/shopify-theme-detector/) reads theme name and version signals from the same public page, each labeled and sourced the same way."
         },
         {
           "title": "Whole-store checklist",
