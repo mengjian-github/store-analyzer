@@ -575,3 +575,5 @@ main .ss-tool .sa-sample-tag { font-size:.78em; font-weight:700; letter-spacing:
 main .ss-tool .sa-sample-out { display:grid; grid-template-columns:minmax(0,1fr); gap:.6rem; margin-block-start:1.25rem; padding:1rem; border:1px dashed color-mix(in srgb,currentColor 35%,transparent); border-radius:var(--radius-control,6px); overflow-wrap:anywhere; }
 main .ss-tool .sa-sample-out p { margin:0; }
 main .ss-tool .sa-sample-out .sa-sample-rows { display:grid; gap:.45rem; margin:0; padding:0; list-style:none; }
+
+main:has(#apps-tool-panel) #limits td:nth-child(3):last-child { overflow-wrap: normal; }
