@@ -2,7 +2,7 @@
   "title": "Shopify Markup Check: Problems and Recovery | Store Analyzer",
   "description": "See which problems a public Shopify markup check can settle, what each label means, and how to recover from a refused address or a robots.txt disallow.",
   "h1": "Public Shopify markup check: what it can settle, and how to recover when it fails",
-  "heroText": "A Shopify markup check reads public HTTPS storefront markup only. It works from the response a storefront serves to an ordinary request, and it shows the snippet behind each row so you can verify the reading. This page covers the questions that fit inside that boundary, the places a run can stop, and the recovery path for each one before you take the result to a client.",
+  "heroText": "A Shopify markup check reads public HTTPS storefront markup only. It works from the response a storefront serves to an ordinary request, and it shows the snippet behind each row so you can verify the reading. This page covers the questions that fit inside that boundary, the places a run can stop, and the recovery path for each one before you take the result to a client. For the checklist view across the same evidence, open the [shopify store checker](/shopify-store-checker/).",
   "ctas": [
     {
       "label": "Run a free store check",
