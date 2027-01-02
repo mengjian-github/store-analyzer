@@ -40,7 +40,9 @@ export default function MethodologyPage({ route, content, config }: PageProps) {
           <p>
             When a store address is refused, blocked by robots.txt or comes back Unknown, the{" "}
             <a href="/problems/" data-prose-link="">problems and recovery guide</a>{" "}
-            explains each outcome and the next step.
+            explains each outcome and the next step. To re-run the reading against a live address,
+            open the{" "}
+            <a href="/shopify-store-checker/" data-prose-link="">shopify store checker</a>.{" "}
           </p>
         </Section>
         {firstCta ? (
