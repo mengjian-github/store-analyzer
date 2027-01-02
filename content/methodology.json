@@ -167,7 +167,7 @@
     {
       "id": "worked-sample",
       "title": "A reading, seen end to end",
-      "body": "Use the built-in sample to check your reading against a known page. It contains a theme declaration, four app signatures and three price labels. Open the evidence under each finding to see which parts the page states directly.",
+      "body": "Use the built-in sample to check your reading against a known page. It contains a theme declaration, four app signatures and three price labels. Open the evidence under each finding to see which parts the page states directly. The [shopify store analyzer](/) runs the same reading on any public storefront address when you want to check a live page instead of the sample.",
       "steps": [
         {
           "title": "Start from a known input",
